@@ -955,6 +955,158 @@
     }
   }
 
+
+  // ---------- 13. shorten a link ----------
+
+  var SHORT_SERVER = 'https://filesaathi-bot.vercel.app';
+
+  function setupShorten() {
+    var input = document.getElementById('short-url');
+    var make = document.getElementById('short-make');
+    var copy = document.getElementById('short-copy');
+    var out = document.getElementById('short-out');
+    var shortStatus = document.getElementById('short-status');
+    var history = document.getElementById('short-history');
+    if (!input || !make || !out) return;
+
+    var made = [];
+
+    function say(line) { shortStatus.textContent = line; }
+
+    function keyHeader() {
+      var key = '';
+      try { key = window.localStorage.getItem('bth-tts-key') || ''; } catch (err) { key = ''; }
+      return key ? { 'x-api-key': key } : {};
+    }
+
+    function renderHistory() {
+      if (!history) return;
+      history.innerHTML = '';
+      if (!made.length) {
+        var empty = document.createElement('li');
+        empty.className = 'empty';
+        empty.textContent = 'Nothing yet.';
+        history.appendChild(empty);
+        return;
+      }
+      made.forEach(function (entry) {
+        var li = document.createElement('li');
+        var text = document.createElement('p');
+        text.textContent = entry.short + ' from ' + entry.long;
+        var actions = document.createElement('p');
+        actions.className = 'actions';
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'secondary';
+        button.textContent = 'Copy ' + entry.short;
+        button.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(entry.short).then(function () {
+              say('Copied ' + entry.short + '.');
+            }, function () {
+              say('The browser would not copy it. The short link is in the box above.');
+            });
+          } else {
+            say('This browser cannot copy for you. The short link is in the box above.');
+          }
+        });
+        actions.appendChild(button);
+        li.appendChild(text);
+        li.appendChild(actions);
+        history.appendChild(li);
+      });
+    }
+
+    function readAnswer(response) {
+      return response.text().then(function (body) {
+        var data = null;
+        try { data = JSON.parse(body); } catch (err) { data = null; }
+        if (!data) {
+          if (/^https?:\/\/\S+$/.test(body.trim())) return { short: body.trim(), provider: 'the service' };
+          throw new Error('not-a-link');
+        }
+        var short = data.short || data.shortUrl || data.short_url || data.url || data.link || '';
+        if (!short) throw new Error('not-a-link');
+        return { short: short, provider: data.provider || data.service || data.via || 'the service' };
+      });
+    }
+
+    make.addEventListener('click', function () {
+      var value = input.value.trim();
+      if (!value) { say('Paste a link to shorten first. Nothing was sent.'); return; }
+      if (!/^https?:\/\//i.test(value)) {
+        value = 'https://' + value;
+        input.value = value;
+      }
+      if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(value)) {
+        say('That does not look like a link. It should look like https://example.com/page. Nothing was sent.');
+        return;
+      }
+      out.value = '';
+      say('Asking the FileSaathi bot for a short link...');
+      make.disabled = true;
+      var headers = Object.assign({ 'Content-Type': 'application/json' }, keyHeader());
+      fetch(SHORT_SERVER + '/api/short', { method: 'POST', headers: headers, body: JSON.stringify({ url: value }) })
+        .then(function (response) {
+          if (response.status === 404 || response.status === 405) {
+            return fetch(SHORT_SERVER + '/api/short?url=' + encodeURIComponent(value), { headers: keyHeader() })
+              .then(function (second) { return { response: second }; });
+          }
+          return { response: response };
+        })
+        .then(function (bundle) {
+          var response = bundle.response;
+          if (response.status === 401) {
+            var keyError = new Error('needs-key');
+            keyError.needsKey = true;
+            throw keyError;
+          }
+          if (!response.ok) throw new Error('The FileSaathi bot answered ' + response.status + '.');
+          return readAnswer(response);
+        })
+        .then(function (result) {
+          out.value = result.short;
+          made.unshift({ short: result.short, long: value });
+          made = made.slice(0, 5);
+          renderHistory();
+          say('Done. ' + result.short + ' was made by ' + result.provider + '. It is in the box above, and in the list below for as long as this page is open.');
+        })
+        .catch(function (err) {
+          if (err && err.needsKey) {
+            say('No short link was made. The FileSaathi bot wants his key: paste it in the FileSaathi key box in the text to audio tool above and try again.');
+            return;
+          }
+          if (err && err.message === 'not-a-link') {
+            say('No short link was made. The FileSaathi bot answered, but not with a short link, so nothing is shown. Try again in a moment.');
+            return;
+          }
+          if (err && /^The FileSaathi bot answered/.test(err.message)) {
+            say('No short link was made. ' + err.message + ' Nothing was saved.');
+            return;
+          }
+          say('No short link was made. The FileSaathi bot could not be reached from this page, so it may be down or the browser may have blocked the request. Your link is still in the box.');
+        })
+        .then(function () { make.disabled = false; });
+    });
+
+    if (copy) {
+      copy.addEventListener('click', function () {
+        if (!out.value) { say('There is no short link yet. Shorten a link first.'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out.value).then(function () {
+            say('Copied ' + out.value + '.');
+          }, function () {
+            out.select();
+            say('The browser would not copy it. The box is selected: use your normal copy command.');
+          });
+        } else {
+          out.select();
+          say('The box is selected: use your normal copy command.');
+        }
+      });
+    }
+  }
+
   function setup() {
     statuses = Array.prototype.slice.call(document.querySelectorAll('#toolbar-status, .status'));
 
@@ -1016,6 +1168,7 @@
     setupTts();
     setupPassword();
     setupQr();
+    setupShorten();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
