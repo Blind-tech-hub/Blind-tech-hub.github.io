@@ -46,7 +46,7 @@ try {
 </section>
 <main id="main" tabindex="-1">
 <h1>Tools</h1>
-<p class="lede">Tools that run entirely in your browser. Nothing you type or paste is sent anywhere, and they work offline once the page has loaded.</p>
+<p class="lede">Tools that run in your browser. Most of them keep everything on your device and work offline; the text to audio tool is the exception, and it says so.</p>
 
 <h2>1. Clean up copied text</h2>
 <p>Paste text that came from a PDF, a website or an email, and get clean plain text back: no formatting marks, no stray spaces, no curly quotes.</p>
@@ -149,6 +149,102 @@ try {
 <li>The second Tab reaches the <strong>Reading options</strong>: bigger text, dark mode, and read aloud.</li>
 <li>In a text box, your screen reader's own reading keys still work; the page never takes them away.</li>
 </ul>
+
+<h2>8. Lock text with a passphrase, and unlock it again</h2>
+<p>Type text, choose a passphrase, and get locked text back that looks like a line of letters and numbers. Paste it here later with the same passphrase to get your words back.</p>
+<p class="note"><strong>The passphrase is never sent anywhere and never stored.</strong> It stays in this page while you use it. If you lose it, the text cannot be unlocked, by you or by anyone else, so keep it somewhere safe.</p>
+<div class="field">
+<label for="lock-text">Text to lock, or locked text to unlock</label>
+<textarea id="lock-text" rows="6"></textarea>
+</div>
+<div class="field">
+<label for="lock-pass">Passphrase</label>
+<input type="password" id="lock-pass" autocomplete="off" spellcheck="false" aria-describedby="lock-pass-help">
+<p id="lock-pass-help" class="meta">Any words you will remember. A sentence is stronger than one word.</p>
+</div>
+<p class="actions">
+<button type="button" id="lock-encrypt">Lock the text</button>
+<button type="button" id="lock-decrypt">Unlock the text</button>
+<button type="button" id="lock-copy" class="secondary">Copy the result</button>
+</p>
+<div class="field">
+<label for="lock-out">Result</label>
+<textarea id="lock-out" rows="6" readonly></textarea>
+</div>
+<p id="lock-status" role="status" aria-live="polite" class="status"></p>
+
+<h2>9. Make a short tune</h2>
+<p>Choose a few settings and hear a short tune played by this page. The same settings always give the same tune, so you can come back to one you liked.</p>
+<p class="meta">This is a pattern of notes played on your phone, not a song, and there is no file to save. It plays through the phone's own sound.</p>
+<div class="field">
+<label for="music-key">Key</label>
+<select id="music-key">
+<option value="C">C</option>
+<option value="D">D</option>
+<option value="E">E</option>
+<option value="F">F</option>
+<option value="G" selected>G</option>
+<option value="A">A</option>
+<option value="B">B</option>
+</select>
+</div>
+<div class="field">
+<label for="music-scale">Scale</label>
+<select id="music-scale">
+<option value="major" selected>Major, bright</option>
+<option value="minor">Minor, darker</option>
+<option value="pentatonic">Pentatonic, five notes, hard to get wrong</option>
+</select>
+</div>
+<div class="field">
+<label for="music-sound">Sound</label>
+<select id="music-sound">
+<option value="soft" selected>Soft and round</option>
+<option value="pluck">Plucked and short</option>
+<option value="bell">Bell, with a ring</option>
+</select>
+</div>
+<div class="field">
+<label for="music-tempo">Speed</label>
+<select id="music-tempo">
+<option value="70">Slow, 70 beats a minute</option>
+<option value="100" selected>Medium, 100 beats a minute</option>
+<option value="130">Fast, 130 beats a minute</option>
+</select>
+</div>
+<div class="field">
+<label for="music-bars">Length</label>
+<select id="music-bars">
+<option value="4">4 bars, short</option>
+<option value="8" selected>8 bars</option>
+<option value="16">16 bars, longer</option>
+</select>
+</div>
+<p class="actions">
+<button type="button" id="music-play">Play the tune</button>
+<button type="button" id="music-stop" class="secondary">Stop</button>
+</p>
+<p id="music-status" role="status" aria-live="polite" class="status"></p>
+
+<h2>10. Turn text into an audio file</h2>
+<p>Type or paste text, choose a Microsoft voice, and get an audio file you can play here or save to your phone.</p>
+<p class="note"><strong>Making the file needs Mezab's FileSaathi voice server to be reachable.</strong> The text goes to that server to be spoken. If it is not answering, this page says so in words and nothing is lost.</p>
+<div class="field">
+<label for="tts-text">Text to speak</label>
+<textarea id="tts-text" rows="6" aria-describedby="tts-text-help"></textarea>
+<p id="tts-text-help" class="meta">Up to 5,000 characters at a time.</p>
+</div>
+<div class="field">
+<label for="tts-voice">Voice</label>
+<select id="tts-voice" aria-describedby="tts-voice-help"></select>
+<p id="tts-voice-help" class="meta">Microsoft voices. The list is checked against the voice server when the page opens.</p>
+</div>
+<p class="actions">
+<button type="button" id="tts-make">Make the audio file</button>
+<button type="button" id="tts-clear" class="secondary">Clear</button>
+</p>
+<p id="tts-status" role="status" aria-live="polite" class="status"></p>
+<div id="tts-result"></div>
 
 <noscript>
 <p class="empty"><strong>These tools need JavaScript</strong>, because they work on text inside your browser. Nothing else on this site needs it.</p>

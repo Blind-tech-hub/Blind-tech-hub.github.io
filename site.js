@@ -366,6 +366,397 @@
 
   /* ---------- wire it up ---------- */
 
+
+  // ---------- 8. lock and unlock text ----------
+
+  function bytesToBase64(bytes) {
+    var binary = '';
+    for (var i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }
+
+  function base64ToBytes(text) {
+    var binary = atob(text);
+    var out = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i += 1) out[i] = binary.charCodeAt(i);
+    return out;
+  }
+
+  function lockKey(passphrase, salt) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      });
+  }
+
+  function setupLock() {
+    var text = document.getElementById('lock-text');
+    var pass = document.getElementById('lock-pass');
+    var out = document.getElementById('lock-out');
+    var lockStatus = document.getElementById('lock-status');
+    var encrypt = document.getElementById('lock-encrypt');
+    var decrypt = document.getElementById('lock-decrypt');
+    var copy = document.getElementById('lock-copy');
+    if (!text || !pass || !out || !encrypt || !decrypt) return;
+
+    function say(line) { lockStatus.textContent = line; }
+
+    if (!(window.crypto && window.crypto.subtle)) {
+      encrypt.disabled = true;
+      decrypt.disabled = true;
+      say('This browser cannot lock text, because it is missing the secure part of the browser this needs. Nothing you typed has been sent anywhere.');
+      return;
+    }
+
+    encrypt.addEventListener('click', function () {
+      var words = text.value;
+      var phrase = pass.value;
+      if (!words) { say('There is no text to lock yet. Nothing happened.'); return; }
+      if (phrase.length < 8) { say('Use a passphrase of at least 8 characters. Nothing was locked.'); return; }
+      say('Locking the text...');
+      var salt = crypto.getRandomValues(new Uint8Array(16));
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      lockKey(phrase, salt)
+        .then(function (key) {
+          return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(words));
+        })
+        .then(function (locked) {
+          var all = new Uint8Array(16 + 12 + locked.byteLength);
+          all.set(salt, 0);
+          all.set(iv, 16);
+          all.set(new Uint8Array(locked), 28);
+          out.value = 'BTH1:' + bytesToBase64(all);
+          say('Locked. The result is in the Result box: copy it and keep it with the passphrase. Without the passphrase it cannot be read again.');
+        })
+        .catch(function () {
+          say('The text could not be locked. Nothing was changed.');
+        });
+    });
+
+    decrypt.addEventListener('click', function () {
+      var locked = text.value.trim();
+      var phrase = pass.value;
+      if (!locked) { say('Paste the locked text into the first box, then unlock it. Nothing happened.'); return; }
+      if (locked.indexOf('BTH1:') !== 0) {
+        say('That does not look like text locked on this page: it should start with BTH1:. Nothing was unlocked.');
+        return;
+      }
+      if (!phrase) { say('Type the passphrase you used. Nothing was unlocked.'); return; }
+      var all;
+      try {
+        all = base64ToBytes(locked.slice(5));
+      } catch (err) {
+        say('That locked text has been damaged: part of it is missing or changed. Nothing was unlocked.');
+        return;
+      }
+      if (all.length < 29) { say('That locked text is too short to be complete. Nothing was unlocked.'); return; }
+      var salt = all.slice(0, 16);
+      var iv = all.slice(16, 28);
+      var body = all.slice(28);
+      say('Unlocking...');
+      lockKey(phrase, salt)
+        .then(function (key) {
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, body);
+        })
+        .then(function (plain) {
+          out.value = new TextDecoder().decode(plain);
+          say('Unlocked. Your text is in the Result box.');
+        })
+        .catch(function () {
+          say('That passphrase does not unlock this text, or the locked text has been changed. Nothing was unlocked.');
+        });
+    });
+
+    if (copy) {
+      copy.addEventListener('click', function () {
+        if (!out.value) { say('There is nothing in the Result box to copy yet.'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out.value).then(function () {
+            say('Copied. The Result box still holds it.');
+          }, function () {
+            out.select();
+            say('The browser would not copy it. The Result box is selected: use your normal copy command.');
+          });
+        } else {
+          out.select();
+          say('The Result box is selected: use your normal copy command.');
+        }
+      });
+    }
+  }
+
+  // ---------- 9. a short tune ----------
+
+  var NOTE_NAMES = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'];
+  var SCALES = {
+    major: [0, 2, 4, 5, 7, 9, 11],
+    minor: [0, 2, 3, 5, 7, 8, 10],
+    pentatonic: [0, 2, 4, 7, 9],
+  };
+  var KEY_OFFSETS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  var SOUND_WORDS = { soft: 'soft and round', pluck: 'plucked and short', bell: 'a bell with a ring' };
+
+  function seededRandom(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a += 0x6d2b79f5;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function setupMusic() {
+    var keyPick = document.getElementById('music-key');
+    var scalePick = document.getElementById('music-scale');
+    var soundPick = document.getElementById('music-sound');
+    var tempoPick = document.getElementById('music-tempo');
+    var barsPick = document.getElementById('music-bars');
+    var play = document.getElementById('music-play');
+    var stop = document.getElementById('music-stop');
+    var musicStatus = document.getElementById('music-status');
+    if (!keyPick || !play) return;
+
+    var context = null;
+
+    function say(line) { musicStatus.textContent = line; }
+
+    function stopTune(quiet) {
+      if (context) {
+        try { context.close(); } catch (err) {}
+        context = null;
+      }
+      if (!quiet) say('Stopped.');
+    }
+
+    play.addEventListener('click', function () {
+      var Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) {
+        say('This browser cannot play sound from a page. Nothing was made.');
+        return;
+      }
+      stopTune(true);
+      var key = keyPick.value;
+      var scale = scalePick.value;
+      var sound = soundPick.value;
+      var tempo = Number(tempoPick.value) || 100;
+      var bars = Number(barsPick.value) || 8;
+      var degrees = SCALES[scale];
+      var root = KEY_OFFSETS[key];
+      var beat = 60 / tempo;
+      var settings = key + scale + sound + tempo + bars;
+      var seed = 0;
+      for (var c = 0; c < settings.length; c += 1) seed = (seed * 31 + settings.charCodeAt(c)) >>> 0;
+      var random = seededRandom(seed);
+      var count = bars * 4;
+      var notes = [];
+      var used = {};
+      for (var i = 0; i < count; i += 1) {
+        var degree = degrees[Math.floor(random() * degrees.length)];
+        var octave = random() < 0.12 ? 12 : 0;
+        var semitone = (root + degree + octave) % 12;
+        used[semitone] = true;
+        notes.push({ at: i * beat, midi: 48 + root + degree + octave });
+      }
+      var seconds = Math.round(count * beat);
+      context = new Audio();
+      var master = context.createGain();
+      master.gain.value = 0.16;
+      master.connect(context.destination);
+      var now = context.currentTime + 0.1;
+      notes.forEach(function (note) {
+        var freq = 440 * Math.pow(2, (note.midi - 69) / 12);
+        var osc = context.createOscillator();
+        var gain = context.createGain();
+        osc.frequency.value = freq;
+        if (sound === 'soft') {
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.0001, now + note.at);
+          gain.gain.exponentialRampToValueAtTime(0.9, now + note.at + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + note.at + beat * 1.6);
+        } else if (sound === 'pluck') {
+          osc.type = 'triangle';
+          gain.gain.setValueAtTime(0.9, now + note.at);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + note.at + beat * 0.55);
+        } else {
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.0001, now + note.at);
+          gain.gain.exponentialRampToValueAtTime(0.8, now + note.at + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + note.at + beat * 2.4);
+          var ring = context.createOscillator();
+          var ringGain = context.createGain();
+          ring.frequency.value = freq * 2.01;
+          ringGain.gain.value = 0.25;
+          ring.connect(ringGain);
+          ringGain.connect(gain);
+          ring.start(now + note.at);
+          ring.stop(now + note.at + beat * 2.4);
+        }
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(now + note.at);
+        osc.stop(now + note.at + beat * 2.6);
+      });
+      var names = Object.keys(used).map(function (s) { return NOTE_NAMES[s]; }).sort();
+      var scaleWords = scale === 'major' ? 'major' : scale === 'minor' ? 'minor' : 'pentatonic';
+      say('Playing a tune of ' + count + ' notes over ' + bars + ' bars, about ' + seconds + ' seconds, in ' + key + ' ' + scaleWords + ' at ' + tempo + ' beats a minute, with a ' + SOUND_WORDS[sound] + ' sound. The notes it uses are ' + names.join(', ') + '.');
+      setTimeout(function () {
+        if (context) {
+          stopTune(true);
+          say('The tune has finished. About ' + seconds + ' seconds, in ' + key + ' ' + scaleWords + ', with a ' + SOUND_WORDS[sound] + ' sound. Play it again, or change a setting for a different one.');
+        }
+      }, (seconds + 1) * 1000);
+    });
+
+    if (stop) stop.addEventListener('click', function () { stopTune(false); });
+  }
+
+  // ---------- 10. text to an audio file ----------
+
+  var TTS_SERVER = 'https://filesaathi-bot.vercel.app';
+  var TTS_VOICES = [
+    { id: 'en-IN-PrabhatNeural', label: 'English, India, male: Prabhat' },
+    { id: 'en-IN-NeerjaNeural', label: 'English, India, female: Neerja' },
+    { id: 'en-GB-RyanNeural', label: 'English, Britain, male: Ryan' },
+    { id: 'en-GB-SoniaNeural', label: 'English, Britain, female: Sonia' },
+    { id: 'en-US-AndrewNeural', label: 'English, America, male: Andrew' },
+    { id: 'en-US-AriaNeural', label: 'English, America, female: Aria' },
+    { id: 'en-US-GuyNeural', label: 'English, America, male: Guy' },
+    { id: 'en-US-JennyNeural', label: 'English, America, female: Jenny' },
+    { id: 'hi-IN-MadhurNeural', label: 'Hindi, male: Madhur' },
+    { id: 'hi-IN-SwaraNeural', label: 'Hindi, female: Swara' }
+  ];
+
+  function setupTts() {
+    var text = document.getElementById('tts-text');
+    var pick = document.getElementById('tts-voice');
+    var make = document.getElementById('tts-make');
+    var clear = document.getElementById('tts-clear');
+    var ttsStatus = document.getElementById('tts-status');
+    var result = document.getElementById('tts-result');
+    if (!text || !pick || !make) return;
+
+    function say(line) { ttsStatus.textContent = line; }
+
+    function fill(list) {
+      pick.innerHTML = '';
+      list.forEach(function (voice) {
+        var option = document.createElement('option');
+        option.value = voice.id;
+        option.textContent = voice.label;
+        pick.appendChild(option);
+      });
+      if (list.some(function (v) { return v.id === 'en-IN-PrabhatNeural'; })) pick.value = 'en-IN-PrabhatNeural';
+    }
+
+    fill(TTS_VOICES);
+
+    // Ask the voice server what it offers. If it does not answer, the list above
+    // still works, and making a file will say plainly that the server is not there.
+    fetch(TTS_SERVER + '/api/voices', { method: 'GET' })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var ids = [];
+        if (Array.isArray(data)) ids = data;
+        else if (Array.isArray(data.voices)) ids = data.voices;
+        else if (data.voices && typeof data.voices === 'object') ids = Object.keys(data.voices);
+        ids = ids.map(function (entry) { return typeof entry === 'string' ? entry : entry.id || entry.name || ''; })
+          .filter(function (id) { return /Neural$/.test(id); });
+        if (!ids.length) return;
+        fill(ids.map(function (id) {
+          var known = TTS_VOICES.filter(function (v) { return v.id === id; })[0];
+          return { id: id, label: known ? known.label : id };
+        }));
+      })
+      .catch(function () {
+        say('The voice server did not answer, so the voice list is the one built into this page. Making a file will say whether it is reachable.');
+      });
+
+    make.addEventListener('click', function () {
+      var words = text.value.trim();
+      if (!words) { say('There is no text to speak yet. Nothing was sent.'); return; }
+      if (words.length > 5000) { say('That is ' + words.length + ' characters. Shorten it to 5,000 or fewer and try again. Nothing was sent.'); return; }
+      result.innerHTML = '';
+      say('Sending the text to the voice server to be spoken...');
+      make.disabled = true;
+      fetch(TTS_SERVER + '/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: words, voice: pick.value })
+      })
+        .then(function (response) {
+          var type = response.headers.get('content-type') || '';
+          if (!response.ok) {
+            return response.text().then(function (body) {
+              var detail = '';
+              try { detail = (JSON.parse(body).error || JSON.parse(body).message || ''); } catch (err) { detail = ''; }
+              throw new Error('The voice server answered ' + response.status + (detail ? ': ' + detail : '') + '.');
+            });
+          }
+          if (type.indexOf('audio/') === 0) return response.blob();
+          return response.text().then(function (body) {
+            var data = null;
+            try { data = JSON.parse(body); } catch (err) { data = null; }
+            if (data && data.audio) {
+              var binary = atob(data.audio);
+              var bytes = new Uint8Array(binary.length);
+              for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+              return new Blob([bytes], { type: data.mime || 'audio/wav' });
+            }
+            if (data && (data.url || data.audio_url)) {
+              return fetch(data.url || data.audio_url).then(function (r) {
+                if (!r.ok) throw new Error('The voice server gave a file address that does not answer.');
+                return r.blob();
+              });
+            }
+            throw new Error('The voice server answered, but not with an audio file.');
+          });
+        })
+        .then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var audio = document.createElement('audio');
+          audio.controls = true;
+          audio.src = url;
+          audio.setAttribute('aria-label', 'The audio file you made');
+          var line = document.createElement('p');
+          line.className = 'meta';
+          line.textContent = 'Your audio is ready: ' + Math.round(blob.size / 1024) + ' KB. Play it below, or save it to your phone.';
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'speech.wav';
+          link.className = 'button';
+          link.textContent = 'Save the audio file';
+          var actions = document.createElement('p');
+          actions.className = 'actions';
+          actions.appendChild(link);
+          result.appendChild(line);
+          result.appendChild(audio);
+          result.appendChild(actions);
+          say('The audio file is ready. Play it above, or choose Save the audio file.');
+        })
+        .catch(function (err) {
+          say('No file was made. ' + (err && err.message ? err.message : '') + ' The voice server could not be reached from this page, so the text was not spoken. Try again in a moment.');
+        })
+        .then(function () { make.disabled = false; });
+    });
+
+    if (clear) {
+      clear.addEventListener('click', function () {
+        text.value = '';
+        result.innerHTML = '';
+        say('Cleared.');
+      });
+    }
+  }
+
   function setup() {
     statuses = Array.prototype.slice.call(document.querySelectorAll('#toolbar-status, .status'));
 
@@ -422,6 +813,9 @@
     setupSearch();
     setupTools();
     setupMoreTools();
+    setupLock();
+    setupMusic();
+    setupTts();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
