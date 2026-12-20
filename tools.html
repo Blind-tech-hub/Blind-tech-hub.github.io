@@ -66,9 +66,15 @@ try {
 <input type="text" id="short-out" readonly autocomplete="off">
 </div>
 <p id="short-status" role="status" aria-live="polite" class="status"></p>
-<h3>Short links made on this page</h3>
-<p class="meta">This list lives only in this browser tab and is gone when the page is closed.</p>
+<h3>Short links you have made</h3>
+<p class="meta">The list is saved only in this browser, and it is never sent anywhere. It keeps the last twenty links, survives a reload and closing the tab, and stays until you clear it.</p>
 <ul id="short-history"><li class="empty">Nothing yet.</li></ul>
+<p class="actions"><button type="button" id="short-clear" class="secondary">Clear the list</button></p>
+<div id="short-clear-confirm" hidden>
+<p>Clear the whole list? The short links themselves keep working; only this list is wiped. This cannot be undone.</p>
+<p class="actions"><button type="button" id="short-clear-yes">Yes, clear the list</button> <button type="button" id="short-clear-no" class="secondary">Keep it</button></p>
+</div>
+<p id="short-list-status" role="status" aria-live="polite" class="status"></p>
 
 <noscript>
 <p class="empty" id="tools-need-js"><strong>The tools on this page need JavaScript.</strong> Each one works on text inside your browser, so with JavaScript turned off the boxes and buttons below will not do anything. Every other page on this site, and every download, works without it.</p>

@@ -976,8 +976,40 @@
     if (!input || !make || !out) return;
 
     var made = [];
+    var storageOk = true;
+    var STORE_KEY = 'bth-short-history';
+    var MAX_KEPT = 20;
+    var listStatus = document.getElementById('short-list-status');
+    var clearButton = document.getElementById('short-clear');
+    var confirmBox = document.getElementById('short-clear-confirm');
 
     function say(line) { shortStatus.textContent = line; }
+
+    function sayList(line) { if (listStatus) listStatus.textContent = line; }
+
+    function loadSaved() {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          made = parsed.filter(function (entry) { return entry && entry.short; }).slice(0, MAX_KEPT);
+        }
+      } catch (err) {
+        storageOk = false;
+        made = [];
+      }
+    }
+
+    function saveSaved() {
+      if (!storageOk) return;
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(made));
+      } catch (err) {
+        storageOk = false;
+        sayList('This browser will not let the page save the list, so it will only last while this page is open.');
+      }
+    }
 
     function keyHeader() {
       var key = '';
@@ -997,6 +1029,7 @@
       }
       made.forEach(function (entry) {
         var li = document.createElement('li');
+        li.className = 'saved';
         var text = document.createElement('p');
         text.textContent = entry.short + ' from ' + entry.long + ', made by ' + entry.provider;
         var actions = document.createElement('p');
@@ -1091,8 +1124,12 @@
         .then(function (result) {
           out.value = result.short;
           made.unshift({ short: result.short, long: value, provider: result.provider });
-          made = made.slice(0, 5);
+          made = made.slice(0, MAX_KEPT);
+          saveSaved();
           renderHistory();
+          sayList(storageOk
+            ? 'Added to the list. ' + made.length + (made.length === 1 ? ' link' : ' links') + ' kept, saved in this browser only.'
+            : 'Added to the list for this page only, because this browser will not let the page save it.');
           say('Done. ' + result.short + ' was made by ' + result.provider + '. It is in the box above, and in the list below for as long as this page is open.');
         })
         .catch(function (err) {
@@ -1105,6 +1142,43 @@
         })
         .then(function () { make.disabled = false; });
     });
+
+    loadSaved();
+    renderHistory();
+    if (!storageOk) {
+      sayList('This browser will not let the page save the list, so it will only last while this page is open.');
+    } else if (made.length) {
+      sayList('Loaded ' + made.length + ' short ' + (made.length === 1 ? 'link' : 'links') + ' saved in this browser.');
+    }
+
+    if (clearButton && confirmBox) {
+      clearButton.addEventListener('click', function () {
+        if (!made.length) { sayList('There is nothing in the list to clear.'); return; }
+        confirmBox.hidden = false;
+        sayList('Asking whether to clear the list of ' + made.length + ' ' + (made.length === 1 ? 'link' : 'links') + '.');
+        var yes = document.getElementById('short-clear-yes');
+        if (yes) yes.focus();
+      });
+      var yesButton = document.getElementById('short-clear-yes');
+      var noButton = document.getElementById('short-clear-no');
+      if (yesButton) {
+        yesButton.addEventListener('click', function () {
+          made = [];
+          try { window.localStorage.removeItem(STORE_KEY); } catch (err) {}
+          renderHistory();
+          confirmBox.hidden = true;
+          sayList('The list is cleared. The short links themselves still work. Nothing was sent anywhere.');
+          clearButton.focus();
+        });
+      }
+      if (noButton) {
+        noButton.addEventListener('click', function () {
+          confirmBox.hidden = true;
+          sayList('The list was not cleared.');
+          clearButton.focus();
+        });
+      }
+    }
 
     if (copy) {
       copy.addEventListener('click', function () {
