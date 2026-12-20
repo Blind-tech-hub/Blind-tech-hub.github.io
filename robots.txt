@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /site-admin/
+
+Sitemap: https://blind-tech-hub.github.io/sitemap.xml

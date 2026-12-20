@@ -50,9 +50,9 @@ window.BTH_SEARCH = [
     "text": "contact issue github report problem feature email"
   },
   {
-    "title": "Text tools",
+    "title": "Tools",
     "url": "tools.html",
-    "text": "clean text plain text strip formatting word count characters counter"
+    "text": "tools clean text plain text strip formatting word count characters case find replace speak aloud contrast keyboard shortcuts"
   },
   {
     "title": "Search",
