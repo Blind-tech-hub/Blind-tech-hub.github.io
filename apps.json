@@ -83,6 +83,27 @@
         "Tones and vibration replace spoken announcements, so recordings stay clean."
       ],
       "warn": ""
+    },
+    {
+      "slug": "test-upload",
+      "name": "Test upload",
+      "what": "A temporary test app that is deleted straight away.",
+      "who": "Nobody: this is a test.",
+      "want": "You want a temporary test app that is deleted straight away",
+      "version": "1.0",
+      "versionCode": 1,
+      "package": "com.blindtechhub.filesaathi",
+      "size": 78419,
+      "minSdk": 26,
+      "android": "Android 8.0 or later",
+      "apk": "Testupload.apk",
+      "does": [
+        "One line of what it does."
+      ],
+      "news": [
+        "First test build."
+      ],
+      "warn": ""
     }
   ]
 }

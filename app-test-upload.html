@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test upload 1.0 - download for Android - Blind Tech Hub</title>
+<meta name="description" content="Test upload 1.0, 0.1 MB, Android 8.0 or later. A temporary test app that is deleted straight away.">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Blind Tech Hub</p>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="jieshuo.html">Jieshuo resources</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="https://blind-tech-hub.github.io/csr-resource-library/admin/" aria-label="Admin: upload files to the CSR resource library">Admin</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="a11y-label" data-toolbar hidden>
+<p class="toolbar-label" id="a11y-label">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="a11y-label">
+<li><button type="button" data-text-size="up">Bigger text</button></li>
+<li><button type="button" data-text-size="down">Smaller text</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+<li><button type="button" data-speak="play">Read this page aloud</button></li>
+<li><button type="button" data-speak="pause">Pause reading</button></li>
+<li><button type="button" data-speak="stop">Stop reading</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<h1>Test upload</h1>
+<p class="lede">A temporary test app that is deleted straight away.</p>
+<dl class="facts">
+<dt>Version</dt><dd>1.0 (build 1)</dd>
+<dt>Size</dt><dd>0.1 MB (78,419 bytes)</dd>
+<dt>Works on</dt><dd>Android 8.0 or later</dd>
+<dt>Package name</dt><dd><code>com.blindtechhub.filesaathi</code></dd>
+</dl>
+<p><a class="button" href="Testupload.apk" download>Download Testupload.apk (0.1 MB)</a></p>
+<p class="meta">The file installs straight from this page. <a href="install.html">Step-by-step install help</a>, including what to do if Android refuses it.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>One line of what it does.</li>
+</ul>
+<h2>Who it is for</h2>
+<p>Nobody: this is a test.</p>
+<h2>What is new in 1.0</h2>
+<ul>
+<li>First test build.</li>
+</ul>
+<h2>If it will not install</h2>
+<p>Android can refuse a build for a few ordinary reasons: installs from the browser are not allowed yet, the file is still downloading, or an older version with a higher version number is already on the phone. <a href="install.html">The install help page</a> walks through each one in order.</p>
+<p><a href="apps.html">All apps</a> &middot; <a href="index.html">Home</a></p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
+</footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
