@@ -637,6 +637,7 @@
   function setupTts() {
     var text = document.getElementById('tts-text');
     var pick = document.getElementById('tts-voice');
+    var keyBox = document.getElementById('tts-key');
     var make = document.getElementById('tts-make');
     var clear = document.getElementById('tts-clear');
     var ttsStatus = document.getElementById('tts-status');
@@ -644,6 +645,19 @@
     if (!text || !pick || !make) return;
 
     function say(line) { ttsStatus.textContent = line; }
+
+    var savedKey = '';
+    try { savedKey = window.localStorage.getItem('bth-tts-key') || ''; } catch (err) { savedKey = ''; }
+    if (keyBox && savedKey) keyBox.value = savedKey;
+
+    function keyHeaders() {
+      var key = keyBox ? keyBox.value.trim() : '';
+      if (key) {
+        try { window.localStorage.setItem('bth-tts-key', key); } catch (err) {}
+        return { 'x-api-key': key };
+      }
+      return {};
+    }
 
     function fill(list) {
       pick.innerHTML = '';
@@ -660,7 +674,7 @@
 
     // Ask the voice server what it offers. If it does not answer, the list above
     // still works, and making a file will say plainly that the server is not there.
-    fetch(TTS_SERVER + '/api/voices', { method: 'GET' })
+    fetch(TTS_SERVER + '/api/voices', { method: 'GET', headers: keyHeaders() })
       .then(function (response) { return response.ok ? response.json() : null; })
       .then(function (data) {
         if (!data) return;
@@ -689,12 +703,17 @@
       make.disabled = true;
       fetch(TTS_SERVER + '/api/tts', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: Object.assign({ 'Content-Type': 'application/json' }, keyHeaders()),
         body: JSON.stringify({ text: words, voice: pick.value })
       })
         .then(function (response) {
           var type = response.headers.get('content-type') || '';
           if (!response.ok) {
+            if (response.status === 401) {
+              var keyError = new Error('needs-key');
+              keyError.needsKey = true;
+              throw keyError;
+            }
             return response.text().then(function (body) {
               var detail = '';
               try { detail = (JSON.parse(body).error || JSON.parse(body).message || ''); } catch (err) { detail = ''; }
@@ -743,7 +762,15 @@
           say('The audio file is ready. Play it above, or choose Save the audio file.');
         })
         .catch(function (err) {
-          say('No file was made. ' + (err && err.message ? err.message : '') + ' The voice server could not be reached from this page, so the text was not spoken. Try again in a moment.');
+          if (err && err.needsKey) {
+            say('No file was made. The voice server wants his FileSaathi key: paste it in the FileSaathi key box above and choose Make the audio file again. Nothing else was sent anywhere.');
+            return;
+          }
+          if (err && /answered/.test(err.message)) {
+            say('No file was made. ' + err.message + ' Nothing was saved.');
+            return;
+          }
+          say('No file was made. The voice server could not be reached from this page, so the text was not spoken. It may be down, or the browser may have blocked the request. Nothing was lost: your text is still in the box.');
         })
         .then(function () { make.disabled = false; });
     });
