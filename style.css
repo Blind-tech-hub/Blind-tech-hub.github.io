@@ -104,3 +104,95 @@ code {
   padding-bottom: 2rem;
   border-top: 2px solid var(--line);
 }
+
+/* Text size steps, chosen by the visitor and remembered in the browser. */
+html.text-large { font-size: 150%; }
+html.text-xlarge { font-size: 175%; }
+
+/* Dark mode. Same contrast rules, swapped colours. */
+html.dark {
+  --ink: #f2f5f9;
+  --paper: #12161c;
+  --line: #93a1b5;
+  --accent: #9ec1ff;
+  --accent-ink: #0b1220;
+}
+html.dark code { background: #1d2530; }
+html.dark .button { color: #0b1220; }
+
+/* Reading options bar. */
+.toolbar {
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.5rem;
+}
+.toolbar-label { font-weight: 700; margin: 0 0 0.5rem; }
+.toolbar-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.35rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button.secondary {
+  background: var(--paper);
+  color: var(--accent);
+}
+button:disabled { opacity: 0.65; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Forms. */
+.filters, .field { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input[type="search"], input[type="text"], textarea, select {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+textarea { min-height: 6rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+.status { min-height: 1.5rem; }
+
+/* App facts, warnings, cards and result lists. */
+.facts { margin: 0 0 1.25rem; }
+.facts dt { font-weight: 700; margin-top: 0.5rem; }
+.facts dd { margin: 0; }
+
+.warn {
+  border-left: 6px solid var(--accent);
+  padding: 0.75rem 1rem;
+  background: rgba(11, 61, 145, 0.06);
+}
+html.dark .warn { background: rgba(158, 193, 255, 0.12); }
+
+.card { border-top: 2px solid var(--line); padding: 1rem 0; }
+.card:last-child { border-bottom: 2px solid var(--line); }
+.card h3 { margin: 0 0 0.35rem; }
+.more { margin-left: 0.75rem; }
+
+.items { list-style: none; padding: 0; margin: 0; }
+.item { border-top: 2px solid var(--line); padding: 0.85rem 0; }
+.item h3 { margin: 0 0 0.25rem; }
+
+.empty { border: 2px dashed var(--line); padding: 1rem; }

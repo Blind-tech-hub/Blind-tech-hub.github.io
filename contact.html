@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact - Blind Tech Hub</title>
-<meta name="description" content="How to reach Blind Tech Hub.">
+<meta name="description" content="How to reach Blind Tech Hub: open an issue on GitHub.">
 <link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,24 +30,23 @@
 </ul>
 </nav>
 </header>
+
 <main id="main" tabindex="-1">
 <h1>Contact</h1>
 <p class="lede">The quickest way to reach Blind Tech Hub is to open an issue on GitHub. It is public, it is free, and nothing gets lost.</p>
-
 <h2>Report a problem or ask for a feature</h2>
 <p><a class="button" href="https://github.com/Blind-tech-hub/Blind-tech-hub.github.io/issues/new" rel="noopener">Open an issue on GitHub</a></p>
-<p>Say which app and which phone you use, and what you expected to happen. If it is a recording problem, say which screen reader you were running.</p>
-
+<p>Say which app and which phone you use, and what you expected to happen. If it is a recording problem, say which screen reader you were running. If it is an install problem, copy the exact words Android showed you.</p>
 <h2>What happens next</h2>
 <p>Every issue is read. If something is broken, it is fixed in the next build, and the app tells you when the new build is ready.</p>
-
 <h2>Email</h2>
 <p>No email address is published here yet. If you need one, ask in an issue and it will be added.</p>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
-<p>Android apps are published under the package name com.blindtechhub.</p>
 <p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
 </footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>

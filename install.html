@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install help - Blind Tech Hub</title>
+<meta name="description" content="How to install a Blind Tech Hub app from this site: allowing installs from your browser, and fixing a refused install.">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Blind Tech Hub</p>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="jieshuo.html">Jieshuo resources</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="https://blind-tech-hub.github.io/csr-resource-library/admin/" aria-label="Admin: upload files to the CSR resource library">Admin</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="main" tabindex="-1">
+<h1>Install help</h1>
+<p class="lede">These apps install straight from this site, without a store. Android asks for permission the first time, and there are two or three places it can refuse. This page takes them in order.</p>
+<h2>Before you start</h2>
+<ul>
+<li>Check which Android version your phone runs: Settings, then About phone, then Android version. Each app page says which version it needs.</li>
+<li>Make sure the whole file has downloaded. A part-downloaded file will not install.</li>
+</ul>
+<h2>Step by step</h2>
+<ol>
+<li>On the app's page, choose the download button. The file saves to your Downloads folder.</li>
+<li>Open your Downloads. In most browsers the file is also listed in the browser's own downloads, with an Open button.</li>
+<li>Tap the file. Android says that your browser is not allowed to install unknown apps yet.</li>
+<li>Choose Settings on that message. On the next screen, turn on "Allow from this source", then go back. The exact words vary by phone, but the switch is always called something like that.</li>
+<li>Tap the file again, then choose Install.</li>
+<li>Play Protect may warn that the app is not from the Play Store. Choose "Install anyway" if you trust the file, which came from this site.</li>
+<li>When it finishes, choose Open. The app appears in your app list with its own name.</li>
+</ol>
+<h2>If Android refuses the install</h2>
+<ul>
+<li><strong>"App not installed"</strong> - usually an older version with a higher version number is already on the phone. Remove the older app first, then install this one.</li>
+<li><strong>"Blocked by Play Protect"</strong> - open the Play Store, go to Play Protect, choose Settings, and turn off "Scan apps with Play Protect" for the install, then turn it back on afterwards.</li>
+<li><strong>"There was a problem parsing the package"</strong> - the download is incomplete or the file was renamed. Delete it and download again.</li>
+<li><strong>Nothing happens when you tap the file</strong> - open it from a file manager instead of the browser, and check that "Install unknown apps" is allowed for that file manager too.</li>
+<li><strong>Not enough space</strong> - free some storage, then try again. Settings, Storage tells you what is using space.</li>
+</ul>
+<h2>If a permission is asked for</h2>
+<p>Each app asks only for what its features need: the microphone for voice recording, the camera for the talking camera and scanners, screen capture for recording, and notifications so it can tell you what is happening. If you refuse one, the rest of the app still works; the feature that needs it will say what is missing.</p>
+<h2>Still stuck</h2>
+<p><a href="contact.html">Tell us what happened</a>, and say which phone, which Android version, and the exact words on the screen.</p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
+</footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -6,6 +6,13 @@
 <title>About - Blind Tech Hub</title>
 <meta name="description" content="Blind Tech Hub is the app brand of Mezab Ali: Android apps for blind and low vision users.">
 <link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,27 +30,30 @@
 </ul>
 </nav>
 </header>
+
 <main id="main" tabindex="-1">
 <h1>About</h1>
 <p class="lede">Blind Tech Hub is the app brand of Mezab Ali. It builds Android apps for blind and low vision users.</p>
 <p>The apps are built with a screen reader running from the first line of code, not adapted afterwards. They are tested with TalkBack and Jieshuo, the two screen readers people here actually use.</p>
 <p>Everything is published under the package name <code>com.blindtechhub</code>, so the apps stay recognisable as one family.</p>
-
 <h2>What that means in practice</h2>
 <ul>
 <li>Every control has a name a screen reader can read out.</li>
 <li>Nothing important is said only by colour, or only by a sound you cannot repeat.</li>
 <li>Recording tools use tones and vibration instead of speech, so recordings stay clean.</li>
-<li>Pages on this site are plain HTML and CSS. Nothing here needs JavaScript to be read.</li>
+<li>Pages on this site are plain HTML and CSS. Nothing here needs JavaScript to be read; the reading options and the text tools are extras on top.</li>
+<li>No accounts, no adverts, no tracking, and no paid services behind any button on this site.</li>
 </ul>
-
 <h2>This site</h2>
-<p>The site is served by GitHub Pages, is free to read, and has no tracking and no adverts. It is at <a href="https://github.com/Blind-tech-hub" rel="noopener">github.com/Blind-tech-hub</a>.</p>
+<p>The site is served by GitHub Pages and is free to read. The code and the app downloads live at <a href="https://github.com/Blind-tech-hub" rel="noopener">github.com/Blind-tech-hub</a>.</p>
+<h2>Downloads are the real files</h2>
+<p>Each app page states the exact version, build number, size and package name of the file it offers, read from the file itself. If the page and the file ever disagree, that is a bug: <a href="contact.html">tell us</a>.</p>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
-<p>Android apps are published under the package name com.blindtechhub.</p>
 <p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
 </footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>

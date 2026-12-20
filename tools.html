@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text tools - Blind Tech Hub</title>
+<meta name="description" content="Two text tools that run in your browser: clean copied text into plain text, and count words and characters.">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Blind Tech Hub</p>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="jieshuo.html">Jieshuo resources</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="https://blind-tech-hub.github.io/csr-resource-library/admin/" aria-label="Admin: upload files to the CSR resource library">Admin</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="main" tabindex="-1">
+<h1>Text tools</h1>
+<p class="lede">Two tools that run entirely in your browser. Nothing you paste is sent anywhere, and they work offline once the page has loaded.</p>
+
+<h2>1. Clean up copied text</h2>
+<p>Paste text that came from a PDF, a website or an email, and get clean plain text back: no formatting marks, no stray spaces, no curly quotes.</p>
+<div class="field">
+<label for="dirty">Text to clean</label>
+<textarea id="dirty" rows="8" aria-describedby="dirty-help"></textarea>
+<p id="dirty-help" class="meta">Paste with the normal paste command. Your screen reader will say when the text is in the box.</p>
+</div>
+<p class="actions">
+<button type="button" id="clean">Clean the text</button>
+<button type="button" id="copy-clean" class="secondary">Copy the clean text</button>
+</p>
+<div class="field">
+<label for="clean-out">Clean text</label>
+<textarea id="clean-out" rows="8" readonly></textarea>
+</div>
+<p id="clean-status" role="status" aria-live="polite" class="status"></p>
+
+<h2>2. Count words and characters</h2>
+<div class="field">
+<label for="counter">Text to count</label>
+<textarea id="counter" rows="6"></textarea>
+</div>
+<p id="counts" role="status" aria-live="polite" class="status">Nothing typed yet.</p>
+
+<noscript>
+<p class="empty"><strong>These tools need JavaScript</strong>, because they work on text inside your browser. Nothing else on this site needs it.</p>
+</noscript>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
+</footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

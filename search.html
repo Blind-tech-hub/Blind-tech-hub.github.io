@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search - Blind Tech Hub</title>
+<meta name="description" content="Search every page, app and guide on the Blind Tech Hub site.">
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Blind Tech Hub</p>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="jieshuo.html">Jieshuo resources</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="https://blind-tech-hub.github.io/csr-resource-library/admin/" aria-label="Admin: upload files to the CSR resource library">Admin</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="main" tabindex="-1">
+<h1>Search</h1>
+<p class="lede">Search every page on this site: apps, guides, install help and answers.</p>
+<div class="filters">
+<div class="field">
+<label for="q">What are you looking for?</label>
+<input type="search" id="q" name="q" autocomplete="off" aria-describedby="q-help">
+<p id="q-help" class="meta">Type a word or two. Results appear below as you type.</p>
+</div>
+</div>
+<p id="status" role="status" aria-live="polite" class="status"></p>
+<h2 id="count">Nothing searched yet</h2>
+<ul class="items" id="results"></ul>
+<noscript>
+<p class="empty"><strong>Search needs JavaScript.</strong> Every page is still listed here, so you can go straight to it:</p>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="jieshuo.html">Jieshuo resources</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search</a></li>
+<li><a href="tools.html">Text tools</a></li>
+<li><a href="app-blind-tech-hub.html">Blind Tech Hub</a></li>
+<li><a href="app-reed-reader.html">Reed Reader</a></li>
+<li><a href="app-ultra-screen-recorder.html">Ultra Screen Recorder</a></li>
+</ul>
+</noscript>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
+</footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

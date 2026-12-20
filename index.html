@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blind Tech Hub - apps for blind and low vision Android users</title>
-<meta name="description" content="Android apps for blind and low vision users, built with screen readers from the first line.">
+<meta name="description" content="Android apps for blind and low vision users: Blind Tech Hub, Reed Reader and Ultra Screen Recorder. Download, install, and read the guides.">
 <link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,31 +30,63 @@
 </ul>
 </nav>
 </header>
+
 <main id="main" tabindex="-1">
 <h1>Blind Tech Hub</h1>
 <p class="lede">Android apps for blind and low vision users, built with a screen reader from the first line, not adapted afterwards.</p>
 <p>Blind Tech Hub is made by Mezab Ali, who uses a screen reader every day. Everything here is tested with TalkBack and Jieshuo.</p>
-
-<h2>The app</h2>
-<p>Blind Tech Hub is one app that does several jobs: it records the screen with the phone's own sound, records your voice, reads PDFs aloud including scanned ones, turns text into speech, tells you the time, and describes what the camera is pointed at.</p>
-<p>It also updates itself: when a newer build is on this site, the app tells you and walks you through installing it.</p>
-<p><strong>Version 1.0 &middot; 25.8 MB &middot; Android 8 or later &middot; 64-bit phones</strong></p>
-<p><a class="button" href="BlindTechHub.apk" download>Download BlindTechHub.apk (25.8 MB)</a></p>
-<p class="meta">The file installs straight from this page. Android will ask you to allow installs from your browser the first time.</p>
-
-<h2>Start here</h2>
+<div class="toolbar" data-toolbar hidden>
+<p class="toolbar-label" id="a11y-label">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="a11y-label">
+<li><button type="button" data-text-size="up">Bigger text</button></li>
+<li><button type="button" data-text-size="down">Smaller text</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+<li><button type="button" data-speak="play">Read this page aloud</button></li>
+<li><button type="button" data-speak="pause">Pause reading</button></li>
+<li><button type="button" data-speak="stop">Stop reading</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</div>
+<h2>Apps</h2>
 <ul class="cards">
-<li><a href="apps.html">Apps</a> - what each app does, and how to get it.</li>
+<li class="card">
+<h3><a href="app-blind-tech-hub.html">Blind Tech Hub</a></h3>
+<p>One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more.</p>
+<p class="meta">Version 1.0 &middot; 25.8 MB &middot; Android 8.0 or later</p>
+<p><a class="button" href="BlindTechHub.apk" download>Download Blind Tech Hub (25.8 MB)</a> <a class="more" href="app-blind-tech-hub.html">What it does</a></p>
+</li>
+<li class="card">
+<h3><a href="app-reed-reader.html">Reed Reader</a></h3>
+<p>A speech engine you can choose as your screen reader's voice. The voice is called Reed.</p>
+<p class="meta">Version 1.0 &middot; 17.4 MB &middot; Android 6.0 or later</p>
+<p><a class="button" href="ReedReader.apk" download>Download Reed Reader (17.4 MB)</a> <a class="more" href="app-reed-reader.html">What it does</a></p>
+</li>
+<li class="card">
+<h3><a href="app-ultra-screen-recorder.html">Ultra Screen Recorder</a></h3>
+<p>A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button.</p>
+<p class="meta">Version 1.0 &middot; 9.5 MB &middot; Android 8.0 or later</p>
+<p><a class="button" href="UltraScreenRecorder.apk" download>Download Ultra Screen Recorder (9.5 MB)</a> <a class="more" href="app-ultra-screen-recorder.html">What it does</a></p>
+</li>
+</ul>
+<h2>Start here</h2>
+<ul>
+<li><a href="install.html">Install help</a> - allowing installs from your browser, and what to do if Android refuses the file.</li>
+<li><a href="search.html">Search this site</a> - find a page, a guide or an app by name.</li>
+<li><a href="tools.html">Text tools</a> - clean up copied text, and count words and characters.</li>
 <li><a href="jieshuo.html">Jieshuo resources</a> - where to get Jieshuo, and how these apps work with it.</li>
 <li><a href="tutorials.html">Tutorials</a> - step by step: your screen reader's voice, screen recording, reading a PDF aloud.</li>
-<li><a href="about.html">About</a> - who makes this, and how it is built.</li>
-<li><a href="contact.html">Contact</a> - how to reach us.</li>
+<li><a href="about.html">About</a> and <a href="contact.html">Contact</a>.</li>
 </ul>
+<noscript>
+<p class="empty">The reading options above (bigger text, dark mode, read aloud) need JavaScript. The rest of the site does not: every page, every guide and every download works with JavaScript turned off.</p>
+</noscript>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
-<p>Android apps are published under the package name com.blindtechhub.</p>
 <p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
 </footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>

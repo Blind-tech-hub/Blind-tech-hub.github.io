@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found - Blind Tech Hub</title>
+<meta name="description" content="That page is not here.">
 <link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,12 +30,14 @@
 </ul>
 </nav>
 </header>
+
 <main id="main" tabindex="-1">
 <h1>That page is not here</h1>
-<p>The address may be wrong, or the page may have moved.</p>
-<ul class="cards">
+<p class="lede">The address may be wrong, or the page may have moved.</p>
+<ul>
 <li><a href="index.html">Home</a></li>
-<li><a href="apps.html">Apps</a></li>
+<li><a href="apps.html">All apps</a></li>
+<li><a href="search.html">Search this site</a></li>
 <li><a href="contact.html">Contact</a></li>
 </ul>
 </main>
@@ -35,5 +45,7 @@
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
 <p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
 </footer>
+<script src="search-index.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
