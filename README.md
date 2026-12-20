@@ -85,9 +85,10 @@ Then open <http://localhost:8000/>. Any static file server works; no build step 
   links. The site only calls it, and the tools say so on the page.
 - **The Android app source code is not here.** Only the built APK files are, so that the
   download buttons serve exactly the build described on the page.
-- **No secrets.** There are no tokens, keys or passwords in this repository or in its
-  history. The admin page's token exists only in the browser of whoever is using it.
+- **No secrets.** There are no tokens, keys or passwords in this repository. The admin page's token exists only in the browser of whoever is using it.
 
-## Licence
+## Use of this code
 
-MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Mezab Ali.
+This repository is published only so that GitHub Pages can serve the site. It is
+visible, not open source: no permission is granted to reuse, copy or redistribute any
+part of it. The apps themselves, and their names, belong to Mezab Ali.
