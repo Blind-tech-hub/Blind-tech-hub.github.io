@@ -40,6 +40,21 @@ window.BTH_SEARCH = [
     "text": "about mezab ali blind tech hub packages com.blindtechhub"
   },
   {
+    "title": "Privacy",
+    "url": "privacy.html",
+    "text": "privacy policy no accounts no analytics no cookies what is stored on your device hosting github pages"
+  },
+  {
+    "title": "Cookies",
+    "url": "cookies.html",
+    "text": "cookies policy no cookies local storage reading options"
+  },
+  {
+    "title": "Terms",
+    "url": "terms.html",
+    "text": "terms and conditions apps tools warranty content copyright"
+  },
+  {
     "title": "Contact",
     "url": "contact.html",
     "text": "contact issue github report problem feature email"

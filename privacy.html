@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy - Blind Tech Hub</title>
+<meta name="description" content="What this site does with your information: nothing. No accounts, no analytics, no cookies, and only two tools that send anything, both named here.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<p class="site-name">Blind Tech Hub</p>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="tools.html" aria-current="page">Tools</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="a11y-label" data-toolbar hidden>
+<p class="toolbar-label" id="a11y-label">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="a11y-label">
+<li><button type="button" data-text-size="up">Bigger text</button></li>
+<li><button type="button" data-text-size="down">Smaller text</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+<li><button type="button" data-speak="play">Read this page aloud</button></li>
+<li><button type="button" data-speak="pause">Pause reading</button></li>
+<li><button type="button" data-speak="stop">Stop reading</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<h1>Privacy</h1>
+<p class="lede">What this site does with your information, in plain words: nothing. There are no accounts, no sign-up, no analytics and no tracking, and nothing you type is sent to Mezab.</p>
+
+<h2>What the site collects</h2>
+<p>Nothing. There is no account to make, no form that sends anything to the site's owner, no analytics service, no advertising, no tracking pixels and no fingerprinting. The pages are plain files served by GitHub Pages.</p>
+
+<h2>What stays on your own device</h2>
+<p>A few things are saved in your browser's own storage so the site works the way you left it. None of it is sent to the site's owner, and none of it is a cookie.</p>
+<ul>
+<li>Your reading options: the text size you chose, and whether dark mode is on.</li>
+<li>The short links you have made, if you used the link shortener, so the list is still there next time.</li>
+<li>The FileSaathi key, only if you pasted one into the text to audio tool. It is used to ask that voice server for audio, and for nothing else.</li>
+</ul>
+<p>Clearing your browser's site data removes all of it.</p>
+
+<h2>What leaves your device, and when</h2>
+<p>Only two tools send anything anywhere, and only when you use them:</p>
+<ul>
+<li><strong>Text to audio</strong> sends the text you typed, and the voice you chose, to the FileSaathi voice server, which speaks it and sends back an audio file. Nothing else about you is sent.</li>
+<li><strong>The link shortener</strong> sends the link you pasted to is.gd, and to v.gd if is.gd does not answer, so they can make a short link.</li>
+</ul>
+<p>Every other tool works entirely inside your browser and sends nothing at all. The password maker, the QR maker, the Braille translator, the text tools and the lock tool never use the network.</p>
+
+<h2>Hosting</h2>
+<p>This site is hosted by GitHub Pages. Like any web server, GitHub receives the request that fetches a page, which includes your IP address, and GitHub keeps its own logs under its own privacy statement at <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. That logging is GitHub's, not this site's, and this site has no access to it.</p>
+
+<h2>Downloads</h2>
+<p>The apps are plain files served from this site. Downloading one tells the site nothing beyond that request. Installing an app is between you, your phone and Google's own protection for installs.</p>
+
+<h2>Children</h2>
+<p>Nothing here is directed at children, and nothing here collects information from anyone of any age.</p>
+
+<h2>Changes</h2>
+<p>If this ever changes, for example if a visitor counter is added, this page will say so plainly and say what it counts. Nothing will be added quietly.</p>
+
+<h2>Questions</h2>
+<p>Use the <a href="contact.html">contact page</a>.</p>
+<p class="meta">Last updated 20 December 2026.</p>
+
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<p class="footer-links"><a href="privacy.html">Privacy</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="terms.html">Terms</a></p>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="search-index.js" defer></script>
+<script src="qr.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
