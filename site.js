@@ -784,6 +784,177 @@
     }
   }
 
+
+  // ---------- 11. make a password ----------
+
+  function randomIntBelow(max) {
+    // Unbiased: throw away the tail of the range instead of using modulo.
+    var limit = Math.floor(4294967296 / max) * max;
+    var buffer = new Uint32Array(1);
+    var value;
+    do {
+      crypto.getRandomValues(buffer);
+      value = buffer[0];
+    } while (value >= limit);
+    return value % max;
+  }
+
+  function setupPassword() {
+    var out = document.getElementById('pass-out');
+    var make = document.getElementById('pass-make');
+    var again = document.getElementById('pass-again');
+    var copy = document.getElementById('pass-copy');
+    var lengthBox = document.getElementById('pass-length');
+    var lengthRange = document.getElementById('pass-length-range');
+    var strength = document.getElementById('pass-strength');
+    var upper = document.getElementById('pass-upper');
+    var digits = document.getElementById('pass-digits');
+    var symbols = document.getElementById('pass-symbols');
+    if (!out || !make) return;
+
+    var LOWER = 'abcdefghijkmnopqrstuvwxyz';
+    var UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    var DIGITS = '23456789';
+    var SYMBOLS = '!@#$%^&*()-_=+[]{};:,.?/';
+    var last = '';
+
+    function say(line) { strength.textContent = line; }
+
+    function clampLength() {
+      var value = parseInt(lengthBox.value, 10);
+      if (!value || value < 8) value = 8;
+      if (value > 64) value = 64;
+      lengthBox.value = value;
+      lengthRange.value = value;
+      return value;
+    }
+
+    if (lengthRange) {
+      lengthRange.addEventListener('input', function () { lengthBox.value = lengthRange.value; });
+    }
+    if (lengthBox) {
+      lengthBox.addEventListener('input', function () {
+        var value = parseInt(lengthBox.value, 10);
+        if (value >= 8 && value <= 64) lengthRange.value = value;
+      });
+    }
+
+    function build() {
+      var length = clampLength();
+      var groups = [{ set: LOWER, on: true }];
+      if (upper.checked) groups.push({ set: UPPER, on: true });
+      if (digits.checked) groups.push({ set: DIGITS, on: true });
+      if (symbols.checked) groups.push({ set: SYMBOLS, on: true });
+      var alphabet = groups.map(function (group) { return group.set; }).join('');
+      var chars = [];
+      // One from each chosen group first, so every kind really is in there.
+      groups.forEach(function (group) { chars.push(group.set.charAt(randomIntBelow(group.set.length))); });
+      while (chars.length < length) chars.push(alphabet.charAt(randomIntBelow(alphabet.length)));
+      for (var i = chars.length - 1; i > 0; i -= 1) {
+        var j = randomIntBelow(i + 1);
+        var swap = chars[i];
+        chars[i] = chars[j];
+        chars[j] = swap;
+      }
+      return { password: chars.join(''), alphabet: alphabet.length, length: length };
+    }
+
+    function describe(result) {
+      var bits = Math.round(result.length * Math.log(result.alphabet) / Math.LN2);
+      var words;
+      if (bits < 50) words = 'weak';
+      else if (bits < 70) words = 'fair';
+      else if (bits < 95) words = 'strong';
+      else words = 'very strong';
+      return 'About ' + bits + ' bits of randomness, so this one is ' + words + '. It is ' + result.length + ' characters long, chosen from ' + result.alphabet + ' possible characters.';
+    }
+
+    function makeOne(forceDifferent) {
+      var result = build();
+      var tries = 0;
+      while (forceDifferent && result.password === last && tries < 20) {
+        result = build();
+        tries += 1;
+      }
+      last = result.password;
+      out.value = result.password;
+      say(describe(result) + ' It is in the box above; copy it somewhere safe. Nothing was saved or sent.');
+    }
+
+    make.addEventListener('click', function () { makeOne(false); });
+    if (again) again.addEventListener('click', function () { makeOne(true); });
+
+    if (copy) {
+      copy.addEventListener('click', function () {
+        if (!out.value) { say('There is no password yet. Choose Make a password first.'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out.value).then(function () {
+            say('Copied. The box still shows it. Nothing was saved or sent.');
+          }, function () {
+            out.select();
+            say('The browser would not copy it. The box is selected: use your normal copy command.');
+          });
+        } else {
+          out.select();
+          say('The box is selected: use your normal copy command.');
+        }
+      });
+    }
+  }
+
+  // ---------- 12. a QR code ----------
+
+  function setupQr() {
+    var text = document.getElementById('qr-text');
+    var make = document.getElementById('qr-make');
+    var clear = document.getElementById('qr-clear');
+    var canvas = document.getElementById('qr-canvas');
+    var download = document.getElementById('qr-download');
+    var qrStatus = document.getElementById('qr-status');
+    var contents = document.getElementById('qr-contents');
+    if (!text || !make || !canvas) return;
+
+    function say(line) { qrStatus.textContent = line; }
+
+    function hideCode() {
+      canvas.hidden = true;
+      if (download) download.hidden = true;
+      if (contents) contents.textContent = '';
+    }
+
+    make.addEventListener('click', function () {
+      var value = text.value.trim();
+      if (!value) { say('There is no text to put in a code yet. Nothing was made.'); hideCode(); return; }
+      if (!window.BTHQR) { say('The QR code maker did not load, so no code was made. Reload the page and try again.'); return; }
+      var result = window.BTHQR.encode(value);
+      if (!result.ok) { say(result.message); hideCode(); return; }
+      var total = result.size + 8;
+      var pixel = Math.max(4, Math.min(14, Math.floor(720 / total)));
+      window.BTHQR.draw(canvas, result, pixel);
+      canvas.hidden = false;
+      canvas.setAttribute('aria-label', 'QR code holding: ' + (value.length > 120 ? value.slice(0, 120) + ' and more' : value));
+      if (contents) contents.textContent = 'The code holds: ' + value;
+      if (download) {
+        try {
+          download.href = canvas.toDataURL('image/png');
+          download.download = 'qr-code.png';
+          download.hidden = false;
+        } catch (err) {
+          download.hidden = true;
+        }
+      }
+      say('The QR code is ready: ' + result.bytes + ' bytes, ' + result.size + ' squares across. It holds the text written above it. Nothing was sent anywhere.');
+    });
+
+    if (clear) {
+      clear.addEventListener('click', function () {
+        text.value = '';
+        hideCode();
+        say('Cleared.');
+      });
+    }
+  }
+
   function setup() {
     statuses = Array.prototype.slice.call(document.querySelectorAll('#toolbar-status, .status'));
 
@@ -843,6 +1014,8 @@
     setupLock();
     setupMusic();
     setupTts();
+    setupPassword();
+    setupQr();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);

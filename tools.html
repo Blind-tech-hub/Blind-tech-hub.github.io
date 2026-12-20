@@ -252,6 +252,50 @@ try {
 <p id="tts-status" role="status" aria-live="polite" class="status"></p>
 <div id="tts-result"></div>
 
+<h2>11. Make a password</h2>
+<p>Choose how long it should be and what to include, and get a password made by your phone's own random number generator.</p>
+<p class="note"><strong>Nothing is stored and nothing is sent.</strong> The password exists only in the box below until you leave the page, so copy it somewhere safe.</p>
+<div class="field">
+<label for="pass-length">Length in characters</label>
+<input type="number" id="pass-length" min="8" max="64" step="1" value="20" aria-describedby="pass-length-help">
+<input type="range" id="pass-length-range" min="8" max="64" step="1" value="20" aria-label="Length in characters, slider">
+<p id="pass-length-help" class="meta">8 to 64. Longer is stronger: length matters more than any other setting here.</p>
+</div>
+<fieldset>
+<legend>What to include</legend>
+<p><input type="checkbox" id="pass-lower" checked> <label for="pass-lower">Small letters, always included</label></p>
+<p><input type="checkbox" id="pass-upper" checked> <label for="pass-upper">Capital letters</label></p>
+<p><input type="checkbox" id="pass-digits" checked> <label for="pass-digits">Numbers</label></p>
+<p><input type="checkbox" id="pass-symbols" checked> <label for="pass-symbols">Symbols</label></p>
+</fieldset>
+<p class="actions">
+<button type="button" id="pass-make">Make a password</button>
+<button type="button" id="pass-again" class="secondary">Make another</button>
+<button type="button" id="pass-copy" class="secondary">Copy it</button>
+</p>
+<div class="field">
+<label for="pass-out">Your password</label>
+<input type="text" id="pass-out" readonly autocomplete="off" spellcheck="false" aria-describedby="pass-strength">
+</div>
+<p id="pass-strength" role="status" aria-live="polite" class="status"></p>
+
+<h2>12. Make a QR code from text or a link</h2>
+<p>Type or paste a link or some text, and this page draws the QR code for it. Nothing is fetched from a QR service: the code is made inside this page, so the text never leaves your phone.</p>
+<div class="field">
+<label for="qr-text">Text or link for the code</label>
+<textarea id="qr-text" rows="3" aria-describedby="qr-text-help"></textarea>
+<p id="qr-text-help" class="meta">Up to about 200 characters. A short link makes a code that is easier for a camera to read.</p>
+</div>
+<p class="actions">
+<button type="button" id="qr-make">Make the QR code</button>
+<button type="button" id="qr-clear" class="secondary">Clear</button>
+</p>
+<p id="qr-status" role="status" aria-live="polite" class="status"></p>
+<p id="qr-contents" class="meta"></p>
+<p><canvas id="qr-canvas" role="img" aria-label="QR code" hidden></canvas></p>
+<p class="actions"><a id="qr-download" class="button" href="#" download="qr-code.png" hidden>Save the QR code as a picture</a></p>
+<p class="meta">A QR code is a picture, so a screen reader cannot read it. The text it holds is written out above it, and that text is what the code contains.</p>
+
 <noscript>
 <p class="empty"><strong>These tools need JavaScript</strong>, because they work on text inside your browser. Nothing else on this site needs it.</p>
 </noscript>
@@ -260,6 +304,7 @@ try {
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
 </footer>
 <script src="search-index.js" defer></script>
+<script src="qr.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>
