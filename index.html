@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blind Tech Hub - apps for blind and low vision Android users</title>
+<!-- bth:meta start -->
 <meta name="description" content="Android apps for blind and low vision users: Blind Tech Hub, Reed Reader and Ultra Screen Recorder. Download, install, and read the guides.">
+<!-- bth:meta end -->
 <link rel="stylesheet" href="style.css">
 <script>
 try {
@@ -26,7 +28,7 @@ try {
 <li><a href="tutorials.html">Tutorials</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
-<li><a href="https://blind-tech-hub.github.io/csr-resource-library/admin/" aria-label="Admin: upload files to the CSR resource library">Admin</a></li>
+<li><a href="https://blind-tech-hub.github.io/site-admin/" aria-label="Admin: change the apps and the words on this site">Admin</a></li>
 </ul>
 </nav>
 </header>
@@ -45,10 +47,11 @@ try {
 <p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
 </section>
 <main id="main" tabindex="-1">
-<h1>Blind Tech Hub</h1>
-<p class="lede">Android apps for blind and low vision users, built with a screen reader from the first line, not adapted afterwards.</p>
-<p>Blind Tech Hub is made by Mezab Ali, who uses a screen reader every day. Everything here is tested with TalkBack and Jieshuo.</p>
-<h2>Apps</h2>
+<h1 data-edit="index.t1" data-edit-label="H1 1, under Blind Tech Hub">Blind Tech Hub</h1>
+<p class="lede" data-edit="index.t2" data-edit-label="P 2, under Blind Tech Hub">Android apps for blind and low vision users, built with a screen reader from the first line, not adapted afterwards.</p>
+<p data-edit="index.t3" data-edit-label="P 3, under Blind Tech Hub">Blind Tech Hub is made by Mezab Ali, who uses a screen reader every day. Everything here is tested with TalkBack and Jieshuo.</p>
+<h2 data-edit="index.t4" data-edit-label="H2 4, under Apps">Apps</h2>
+<!-- bth:cards start -->
 <ul class="cards">
 <li class="card">
 <h3><a href="app-blind-tech-hub.html">Blind Tech Hub</a></h3>
@@ -69,7 +72,8 @@ try {
 <p><a class="button" href="UltraScreenRecorder.apk" download>Download Ultra Screen Recorder (9.5 MB)</a> <a class="more" href="app-ultra-screen-recorder.html">What it does</a></p>
 </li>
 </ul>
-<h2>Start here</h2>
+<!-- bth:cards end -->
+<h2 data-edit="index.t5" data-edit-label="H2 5, under Start here">Start here</h2>
 <ul>
 <li><a href="install.html">Install help</a> - allowing installs from your browser, and what to do if Android refuses the file.</li>
 <li><a href="search.html">Search this site</a> - find a page, a guide or an app by name.</li>
@@ -79,12 +83,11 @@ try {
 <li><a href="about.html">About</a> and <a href="contact.html">Contact</a>.</li>
 </ul>
 <noscript>
-<p class="empty">The reading options above (bigger text, dark mode, read aloud) need JavaScript. The rest of the site does not: every page, every guide and every download works with JavaScript turned off.</p>
+<p class="empty" data-edit="index.t6" data-edit-label="P 6, under Start here">The reading options above (bigger text, dark mode, read aloud) need JavaScript. The rest of the site does not: every page, every guide and every download works with JavaScript turned off.</p>
 </noscript>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
-<p>Admin page: <a href="https://blind-tech-hub.github.io/csr-resource-library/admin/">upload and delete files in the CSR resource library</a>.</p>
 </footer>
 <script src="search-index.js" defer></script>
 <script src="site.js" defer></script>
