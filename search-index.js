@@ -52,7 +52,72 @@ window.BTH_SEARCH = [
   {
     "title": "Tools",
     "url": "tools.html",
-    "text": "tools clean text plain text strip formatting word count characters case find replace speak aloud contrast keyboard shortcuts"
+    "text": "tools index list clean text word count case find replace read aloud contrast keyboard lock passphrase tune music audio password qr shorten link"
+  },
+  {
+    "title": "Clean up copied text",
+    "url": "tool-clean-text.html",
+    "text": "Clean up copied text Turns text copied from a PDF, a website or an email into clean plain text. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Count words and characters",
+    "url": "tool-word-count.html",
+    "text": "Count words and characters Counts words, characters and sentences as you type. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Change letter case",
+    "url": "tool-change-case.html",
+    "text": "Change letter case Changes text to all capitals, all lowercase, sentence case or title case. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Find and replace",
+    "url": "tool-find-replace.html",
+    "text": "Find and replace Finds a word in your text and replaces it, with a count of how many changed. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Read my text aloud",
+    "url": "tool-read-aloud.html",
+    "text": "Read my text aloud Reads your text in your phone's own voice, at the speed you choose. Your phone's speech engine. Nothing is sent anywhere. tool"
+  },
+  {
+    "title": "Check contrast between two colours",
+    "url": "tool-contrast.html",
+    "text": "Check contrast between two colours Gives the contrast ratio between two colours and says whether it passes the usual rules. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Keyboard shortcuts",
+    "url": "tool-keyboard.html",
+    "text": "Keyboard shortcuts How to move around this site with the keyboard and a screen reader. Nothing at all: this page needs no JavaScript. tool"
+  },
+  {
+    "title": "Lock text with a passphrase",
+    "url": "tool-lock-text.html",
+    "text": "Lock text with a passphrase Locks text with a passphrase and unlocks it again. Losing the passphrase loses the text. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Make a short tune",
+    "url": "tool-tune.html",
+    "text": "Make a short tune Plays a short tune from a pattern you choose, and says in words what it made. Sound turned on, and a browser that can play it. tool"
+  },
+  {
+    "title": "Turn text into an audio file",
+    "url": "tool-text-to-audio.html",
+    "text": "Turn text into an audio file Makes an audio file of your text with a Microsoft voice, to play or save. Mezab's FileSaathi bot, and his FileSaathi key. tool"
+  },
+  {
+    "title": "Make a password",
+    "url": "tool-password.html",
+    "text": "Make a password Makes a random password with your browser's own random numbers, and says how strong it is. Nothing else: it runs in this page. tool"
+  },
+  {
+    "title": "Make a QR code",
+    "url": "tool-qr.html",
+    "text": "Make a QR code Draws a real QR code for a link or some text, inside this page with no service. Nothing else: nothing leaves this page. tool"
+  },
+  {
+    "title": "Shorten a link",
+    "url": "tool-shorten.html",
+    "text": "Shorten a link Makes a short link with is.gd, then v.gd if that fails. is.gd or v.gd to be reachable; his FileSaathi bot is the last resort. tool"
   },
   {
     "title": "Search",

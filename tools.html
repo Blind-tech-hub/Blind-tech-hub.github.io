@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools - Blind Tech Hub</title>
-<meta name="description" content="Tools that run in your browser: clean copied text into plain text, count words and characters, change case, find and replace, read text aloud, and check colour contrast.">
+<meta name="description" content="Thirteen tools that run in your browser: clean text, count words, change case, find and replace, read aloud, contrast, keyboard help, lock text, a tune, text to audio, passwords, QR codes and a link shortener.">
 <meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
 <link rel="stylesheet" href="style.css">
 <script>
@@ -47,288 +47,23 @@ try {
 </section>
 <main id="main" tabindex="-1">
 <h1>Tools</h1>
-<p class="lede">Tools that run in your browser. Most keep everything on your device and work offline. Two of them send something out: text to audio needs Mezab's FileSaathi bot, and the link shortener sends the link to is.gd. Both say so in plain words.</p>
-
-<h2>13. Shorten a link</h2>
-<p>Paste a long link and get a short one back, made by the is.gd service.</p>
-<p class="note"><strong>This works straight from this page, with no bot of ours needed.</strong> The link is sent to is.gd, and to v.gd if is.gd cannot be reached. If both fail, Mezab's FileSaathi bot is tried last. Only the link itself is sent, and nothing is saved on this site.</p>
-<div class="field">
-<label for="short-url">Long link</label>
-<input type="url" id="short-url" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="short-url-help">
-<p id="short-url-help" class="meta">For example https://blind-tech-hub.github.io/app-blind-tech-hub.html</p>
-</div>
-<p class="actions">
-<button type="button" id="short-make">Shorten the link</button>
-<button type="button" id="short-copy" class="secondary">Copy the short link</button>
-</p>
-<div class="field">
-<label for="short-out">Short link</label>
-<input type="text" id="short-out" readonly autocomplete="off">
-</div>
-<p id="short-status" role="status" aria-live="polite" class="status"></p>
-<h3>Short links you have made</h3>
-<p class="meta">The list is saved only in this browser, and it is never sent anywhere. It keeps the last twenty links, survives a reload and closing the tab, and stays until you clear it.</p>
-<ul id="short-history"><li class="empty">Nothing yet.</li></ul>
-<p class="actions"><button type="button" id="short-clear" class="secondary">Clear the list</button></p>
-<div id="short-clear-confirm" hidden>
-<p>Clear the whole list? The short links themselves keep working; only this list is wiped. This cannot be undone.</p>
-<p class="actions"><button type="button" id="short-clear-yes">Yes, clear the list</button> <button type="button" id="short-clear-no" class="secondary">Keep it</button></p>
-</div>
-<p id="short-list-status" role="status" aria-live="polite" class="status"></p>
-
-<noscript>
-<p class="empty" id="tools-need-js"><strong>The tools on this page need JavaScript.</strong> Each one works on text inside your browser, so with JavaScript turned off the boxes and buttons below will not do anything. Every other page on this site, and every download, works without it.</p>
-</noscript>
-<h2>1. Clean up copied text</h2>
-<p>Paste text that came from a PDF, a website or an email, and get clean plain text back: no formatting marks, no stray spaces, no curly quotes.</p>
-<div class="field">
-<label for="dirty">Text to clean</label>
-<textarea id="dirty" rows="8" aria-describedby="dirty-help"></textarea>
-<p id="dirty-help" class="meta">Paste with the normal paste command. Your screen reader will say when the text is in the box.</p>
-</div>
-<p class="actions">
-<button type="button" id="clean">Clean the text</button>
-<button type="button" id="copy-clean" class="secondary">Copy the clean text</button>
-</p>
-<div class="field">
-<label for="clean-out">Clean text</label>
-<textarea id="clean-out" rows="8" readonly></textarea>
-</div>
-<p id="clean-status" role="status" aria-live="polite" class="status"></p>
-
-<h2>2. Count words and characters</h2>
-<div class="field">
-<label for="counter">Text to count</label>
-<textarea id="counter" rows="6"></textarea>
-</div>
-<p id="counts" role="status" aria-live="polite" class="status">Nothing typed yet.</p>
-
-
-<h2>3. Change letter case</h2>
-<div class="field">
-<label for="case-text">Text to change</label>
-<textarea id="case-text" rows="5" aria-describedby="case-help"></textarea>
-<p id="case-help" class="meta">Paste or type, then choose one of the four buttons. The text in the box changes itself.</p>
-</div>
-<p class="actions">
-<button type="button" id="case-upper">ALL CAPITALS</button>
-<button type="button" id="case-lower">all lowercase</button>
-<button type="button" id="case-title">Title Case</button>
-<button type="button" id="case-sentence">Sentence case</button>
-</p>
-<p id="case-status" role="status" aria-live="polite" class="status"></p>
-
-<h2>4. Find and replace</h2>
-<div class="field">
-<label for="find-text">Text to work on</label>
-<textarea id="find-text" rows="6"></textarea>
-</div>
-<div class="field">
-<label for="find-what">Find</label>
-<input type="text" id="find-what" autocomplete="off">
-</div>
-<div class="field">
-<label for="replace-with">Replace with</label>
-<input type="text" id="replace-with" autocomplete="off" aria-describedby="replace-help">
-<p id="replace-help" class="meta">Leave this empty to delete every match instead of replacing it.</p>
-</div>
-<p class="actions"><button type="button" id="replace-all">Replace all</button></p>
-<p id="replace-status" role="status" aria-live="polite" class="status"></p>
-
-<h2>5. Read my text aloud</h2>
-<p>Paste text and hear it in your device's own voice, at the speed you choose. Nothing is sent anywhere.</p>
-<div class="field">
-<label for="speak-text">Text to read</label>
-<textarea id="speak-text" rows="6"></textarea>
-</div>
-<div class="field">
-<label for="speak-rate">Speed</label>
-<input type="range" id="speak-rate" min="0.5" max="2" step="0.1" value="1" aria-describedby="rate-help">
-<p id="rate-help" class="meta">0.5 is very slow, 1 is normal, 2 is fast. The number is announced as you move it.</p>
-</div>
-<p class="actions">
-<button type="button" id="speak-play">Read it</button>
-<button type="button" id="speak-pause">Pause or continue</button>
-<button type="button" id="speak-stop">Stop</button>
-</p>
-<p id="speak-status" role="status" aria-live="polite" class="status"></p>
-
-<h2>6. Check contrast between two colours</h2>
-<p>Type two colour codes, or pick them. You get the contrast ratio, and whether it passes the usual accessibility rules.</p>
-<div class="field">
-<label for="colour-one">First colour</label>
-<input type="text" id="colour-one" value="#14181f" autocomplete="off" aria-describedby="colour-one-help">
-<input type="color" id="colour-one-pick" value="#14181f" aria-label="Pick the first colour">
-<p id="colour-one-help" class="meta">Six characters, like #14181f. The small box next to it is a colour picker.</p>
-</div>
-<div class="field">
-<label for="colour-two">Second colour</label>
-<input type="text" id="colour-two" value="#ffffff" autocomplete="off">
-<input type="color" id="colour-two-pick" value="#ffffff" aria-label="Pick the second colour">
-</div>
-<p class="actions"><button type="button" id="contrast-check">Check the contrast</button></p>
-<p id="contrast-result" role="status" aria-live="polite" class="status"></p>
-
-<h2>7. Keyboard shortcuts</h2>
-<p>This site does not add any single-key shortcuts, so nothing here can clash with your screen reader's own keys. These standard keys do the work:</p>
-<ul>
-<li><strong>Tab</strong> moves to the next link, button or field. <strong>Shift and Tab</strong> moves back.</li>
-<li><strong>Enter</strong> follows a link, and presses a button.</li>
-<li><strong>Space</strong> presses a button, and ticks a checkbox.</li>
-<li><strong>Arrow keys</strong> move inside a menu or a slider.</li>
-<li>The first Tab on any page reaches <strong>Skip to main content</strong>, which jumps past the navigation.</li>
-<li>The second Tab reaches the <strong>Reading options</strong>: bigger text, dark mode, and read aloud.</li>
-<li>In a text box, your screen reader's own reading keys still work; the page never takes them away.</li>
+<p class="lede">Tools that run in your browser. Each one has its own page, so you can go straight to the one you want. Most keep everything on your device; the two that send something out say so on their own page.</p>
+<ul class="cards">
+<li><a href="tool-clean-text.html">Clean up copied text</a> - Turns text copied from a PDF, a website or an email into clean plain text. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-word-count.html">Count words and characters</a> - Counts words, characters and sentences as you type. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-change-case.html">Change letter case</a> - Changes text to all capitals, all lowercase, sentence case or title case. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-find-replace.html">Find and replace</a> - Finds a word in your text and replaces it, with a count of how many changed. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-read-aloud.html">Read my text aloud</a> - Reads your text in your phone&#x27;s own voice, at the speed you choose. <span class="meta">Needs: Your phone&#x27;s speech engine. Nothing is sent anywhere.</span></li>
+<li><a href="tool-contrast.html">Check contrast between two colours</a> - Gives the contrast ratio between two colours and says whether it passes the usual rules. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-keyboard.html">Keyboard shortcuts</a> - How to move around this site with the keyboard and a screen reader. <span class="meta">Needs: nothing at all. This page needs no JavaScript.</span></li>
+<li><a href="tool-lock-text.html">Lock text with a passphrase</a> - Locks text with a passphrase and unlocks it again. Losing the passphrase loses the text. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-tune.html">Make a short tune</a> - Plays a short tune from a pattern you choose, and says in words what it made. <span class="meta">Needs: Sound turned on, and a browser that can play it.</span></li>
+<li><a href="tool-text-to-audio.html">Turn text into an audio file</a> - Makes an audio file of your text with a Microsoft voice, to play or save. <span class="meta">Needs: Mezab&#x27;s FileSaathi bot, and his FileSaathi key.</span></li>
+<li><a href="tool-password.html">Make a password</a> - Makes a random password with your browser&#x27;s own random numbers, and says how strong it is. <span class="meta">Needs: nothing else. It runs in this page.</span></li>
+<li><a href="tool-qr.html">Make a QR code</a> - Draws a real QR code for a link or some text, inside this page with no service. <span class="meta">Needs: Nothing else: nothing leaves this page.</span></li>
+<li><a href="tool-shorten.html">Shorten a link</a> - Makes a short link with is.gd, then v.gd if that fails. <span class="meta">Needs: is.gd or v.gd to be reachable; his FileSaathi bot is the last resort.</span></li>
 </ul>
-
-<h2>8. Lock text with a passphrase, and unlock it again</h2>
-<p>Type text, choose a passphrase, and get locked text back that looks like a line of letters and numbers. Paste it here later with the same passphrase to get your words back.</p>
-<p class="note"><strong>The passphrase is never sent anywhere and never stored.</strong> It stays in this page while you use it. If you lose it, the text cannot be unlocked, by you or by anyone else, so keep it somewhere safe.</p>
-<div class="field">
-<label for="lock-text">Text to lock, or locked text to unlock</label>
-<textarea id="lock-text" rows="6"></textarea>
-</div>
-<div class="field">
-<label for="lock-pass">Passphrase</label>
-<input type="password" id="lock-pass" autocomplete="off" spellcheck="false" aria-describedby="lock-pass-help">
-<p id="lock-pass-help" class="meta">Any words you will remember. A sentence is stronger than one word.</p>
-</div>
-<p class="actions">
-<button type="button" id="lock-encrypt">Lock the text</button>
-<button type="button" id="lock-decrypt">Unlock the text</button>
-<button type="button" id="lock-copy" class="secondary">Copy the result</button>
-</p>
-<div class="field">
-<label for="lock-out">Result</label>
-<textarea id="lock-out" rows="6" readonly></textarea>
-</div>
-<p id="lock-status" role="status" aria-live="polite" class="status"></p>
-
-<h2>9. Make a short tune</h2>
-<p>Choose a few settings and hear a short tune played by this page. The same settings always give the same tune, so you can come back to one you liked.</p>
-<p class="meta">This is a pattern of notes played on your phone, not a song, and there is no file to save. It plays through the phone's own sound.</p>
-<div class="field">
-<label for="music-key">Key</label>
-<select id="music-key">
-<option value="C">C</option>
-<option value="D">D</option>
-<option value="E">E</option>
-<option value="F">F</option>
-<option value="G" selected>G</option>
-<option value="A">A</option>
-<option value="B">B</option>
-</select>
-</div>
-<div class="field">
-<label for="music-scale">Scale</label>
-<select id="music-scale">
-<option value="major" selected>Major, bright</option>
-<option value="minor">Minor, darker</option>
-<option value="pentatonic">Pentatonic, five notes, hard to get wrong</option>
-</select>
-</div>
-<div class="field">
-<label for="music-sound">Sound</label>
-<select id="music-sound">
-<option value="soft" selected>Soft and round</option>
-<option value="pluck">Plucked and short</option>
-<option value="bell">Bell, with a ring</option>
-</select>
-</div>
-<div class="field">
-<label for="music-tempo">Speed</label>
-<select id="music-tempo">
-<option value="70">Slow, 70 beats a minute</option>
-<option value="100" selected>Medium, 100 beats a minute</option>
-<option value="130">Fast, 130 beats a minute</option>
-</select>
-</div>
-<div class="field">
-<label for="music-bars">Length</label>
-<select id="music-bars">
-<option value="4">4 bars, short</option>
-<option value="8" selected>8 bars</option>
-<option value="16">16 bars, longer</option>
-</select>
-</div>
-<p class="actions">
-<button type="button" id="music-play">Play the tune</button>
-<button type="button" id="music-stop" class="secondary">Stop</button>
-</p>
-<p id="music-status" role="status" aria-live="polite" class="status"></p>
-
-<h2>10. Turn text into an audio file</h2>
-<p>Type or paste text, choose a Microsoft voice, and get an audio file you can play here or save to your phone.</p>
-<p class="note"><strong>Making the file needs Mezab's FileSaathi voice server to be reachable.</strong> The text goes to that server to be spoken. If it is not answering, this page says so in words and nothing is lost.</p>
-<div class="field">
-<label for="tts-text">Text to speak</label>
-<textarea id="tts-text" rows="6" aria-describedby="tts-text-help"></textarea>
-<p id="tts-text-help" class="meta">Up to 5,000 characters at a time.</p>
-</div>
-<div class="field">
-<label for="tts-key">FileSaathi key</label>
-<input type="password" id="tts-key" autocomplete="off" spellcheck="false" aria-describedby="tts-key-help">
-<p id="tts-key-help" class="meta">The voice server asks for Mezab's FileSaathi key. It is kept in this browser only, never on this site, and it is sent only to the voice server.</p>
-</div>
-<div class="field">
-<label for="tts-voice">Voice</label>
-<select id="tts-voice" aria-describedby="tts-voice-help"></select>
-<p id="tts-voice-help" class="meta">Microsoft voices. The list is checked against the voice server when the page opens.</p>
-</div>
-<p class="actions">
-<button type="button" id="tts-make">Make the audio file</button>
-<button type="button" id="tts-clear" class="secondary">Clear</button>
-</p>
-<p id="tts-status" role="status" aria-live="polite" class="status"></p>
-<div id="tts-result"></div>
-
-<h2>11. Make a password</h2>
-<p>Choose how long it should be and what to include, and get a password made by your phone's own random number generator.</p>
-<p class="note"><strong>Nothing is stored and nothing is sent.</strong> The password exists only in the box below until you leave the page, so copy it somewhere safe.</p>
-<div class="field">
-<label for="pass-length">Length in characters</label>
-<input type="number" id="pass-length" min="8" max="64" step="1" value="20" aria-describedby="pass-length-help">
-<input type="range" id="pass-length-range" min="8" max="64" step="1" value="20" aria-label="Length in characters, slider">
-<p id="pass-length-help" class="meta">8 to 64. Longer is stronger: length matters more than any other setting here.</p>
-</div>
-<fieldset>
-<legend>What to include</legend>
-<p><input type="checkbox" id="pass-lower" checked> <label for="pass-lower">Small letters, always included</label></p>
-<p><input type="checkbox" id="pass-upper" checked> <label for="pass-upper">Capital letters</label></p>
-<p><input type="checkbox" id="pass-digits" checked> <label for="pass-digits">Numbers</label></p>
-<p><input type="checkbox" id="pass-symbols" checked> <label for="pass-symbols">Symbols</label></p>
-</fieldset>
-<p class="actions">
-<button type="button" id="pass-make">Make a password</button>
-<button type="button" id="pass-again" class="secondary">Make another</button>
-<button type="button" id="pass-copy" class="secondary">Copy it</button>
-</p>
-<div class="field">
-<label for="pass-out">Your password</label>
-<input type="text" id="pass-out" readonly autocomplete="off" spellcheck="false" aria-describedby="pass-strength">
-</div>
-<p id="pass-strength" role="status" aria-live="polite" class="status"></p>
-
-<h2>12. Make a QR code from text or a link</h2>
-<p>Type or paste a link or some text, and this page draws the QR code for it. Nothing is fetched from a QR service: the code is made inside this page, so the text never leaves your phone.</p>
-<div class="field">
-<label for="qr-text">Text or link for the code</label>
-<textarea id="qr-text" rows="3" aria-describedby="qr-text-help"></textarea>
-<p id="qr-text-help" class="meta">Up to about 200 characters. A short link makes a code that is easier for a camera to read.</p>
-</div>
-<p class="actions">
-<button type="button" id="qr-make">Make the QR code</button>
-<button type="button" id="qr-clear" class="secondary">Clear</button>
-</p>
-<p id="qr-status" role="status" aria-live="polite" class="status"></p>
-<p id="qr-contents" class="meta"></p>
-<p><canvas id="qr-canvas" role="img" aria-label="QR code" hidden></canvas></p>
-<p class="actions"><a id="qr-download" class="button" href="#" download="qr-code.png" hidden>Save the QR code as a picture</a></p>
-<p class="meta">A QR code is a picture, so a screen reader cannot read it. The text it holds is written out above it, and that text is what the code contains.</p>
-
-<noscript>
-<p class="empty"><strong>These tools need JavaScript</strong>, because they work on text inside your browser. Nothing else on this site needs it.</p>
-</noscript>
+<p class="meta">The keyboard shortcuts page needs no JavaScript at all. Every other tool works on text inside your browser.</p>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
