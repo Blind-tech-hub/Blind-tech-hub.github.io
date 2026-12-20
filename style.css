@@ -200,3 +200,14 @@ html.dark .warn { background: rgba(158, 193, 255, 0.12); }
 /* Long package names and long words must wrap instead of pushing the page sideways. */
 code, .button, .facts dd, .facts dt, p, li, td, th { overflow-wrap: anywhere; }
 .button { max-width: 100%; }
+
+/* Legal pages in the footer: a real list, laid out in a row. */
+.footer-legal { margin: 0.75rem 0; }
+.footer-legal ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+}
