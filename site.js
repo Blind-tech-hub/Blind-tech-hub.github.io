@@ -958,7 +958,13 @@
 
   // ---------- 13. shorten a link ----------
 
-  var SHORT_SERVER = 'https://filesaathi-bot.vercel.app';
+  // is.gd and v.gd answer cross-origin requests from a web page; TinyURL and
+  // cleanuri do not, so they are not used here. His bot is the last resort.
+  var SHORT_SERVICES = [
+    { name: 'is.gd', endpoint: 'https://is.gd/create.php' },
+    { name: 'v.gd', endpoint: 'https://v.gd/create.php' },
+  ];
+  var SHORT_BOT = 'https://filesaathi-bot.vercel.app/api/short';
 
   function setupShorten() {
     var input = document.getElementById('short-url');
@@ -992,7 +998,7 @@
       made.forEach(function (entry) {
         var li = document.createElement('li');
         var text = document.createElement('p');
-        text.textContent = entry.short + ' from ' + entry.long;
+        text.textContent = entry.short + ' from ' + entry.long + ', made by ' + entry.provider;
         var actions = document.createElement('p');
         actions.className = 'actions';
         var button = document.createElement('button');
@@ -1017,18 +1023,45 @@
       });
     }
 
-    function readAnswer(response) {
-      return response.text().then(function (body) {
-        var data = null;
-        try { data = JSON.parse(body); } catch (err) { data = null; }
-        if (!data) {
-          if (/^https?:\/\/\S+$/.test(body.trim())) return { short: body.trim(), provider: 'the service' };
-          throw new Error('not-a-link');
-        }
-        var short = data.short || data.shortUrl || data.short_url || data.url || data.link || '';
-        if (!short) throw new Error('not-a-link');
-        return { short: short, provider: data.provider || data.service || data.via || 'the service' };
-      });
+    function direct(service, url) {
+      return fetch(service.endpoint + '?format=json&url=' + encodeURIComponent(url), { cache: 'no-store' })
+        .then(function (response) {
+          return response.text().then(function (body) {
+            var data = null;
+            try { data = JSON.parse(body); } catch (err) { data = null; }
+            if (data && data.shorturl) return { short: data.shorturl, provider: service.name };
+            if (data && data.errormessage) throw new Error(service.name + ' said: ' + data.errormessage);
+            if (/^https?:\/\/\S+$/.test(body.trim())) return { short: body.trim(), provider: service.name };
+            throw new Error(service.name + ' did not answer with a short link.');
+          });
+        });
+    }
+
+    function viaBot(url) {
+      var headers = Object.assign({ 'Content-Type': 'application/json' }, keyHeader());
+      return fetch(SHORT_BOT, { method: 'POST', headers: headers, body: JSON.stringify({ url: url }) })
+        .then(function (response) {
+          if (response.status === 404 || response.status === 405) {
+            return fetch(SHORT_BOT + '?url=' + encodeURIComponent(url), { headers: keyHeader() });
+          }
+          return response;
+        })
+        .then(function (response) {
+          if (response.status === 401) {
+            var keyError = new Error('his bot wants his key');
+            keyError.needsKey = true;
+            throw keyError;
+          }
+          if (!response.ok) throw new Error('his bot answered ' + response.status);
+          return response.text().then(function (body) {
+            var data = null;
+            try { data = JSON.parse(body); } catch (err) { data = null; }
+            var short = data && (data.short || data.shortUrl || data.short_url || data.url || data.link);
+            if (!short && /^https?:\/\/\S+$/.test(body.trim())) short = body.trim();
+            if (!short) throw new Error('his bot answered, but not with a short link');
+            return { short: short, provider: "Mezab's FileSaathi bot" };
+          });
+        });
     }
 
     make.addEventListener('click', function () {
@@ -1043,48 +1076,32 @@
         return;
       }
       out.value = '';
-      say('Asking the FileSaathi bot for a short link...');
+      say('Making the short link...');
       make.disabled = true;
-      var headers = Object.assign({ 'Content-Type': 'application/json' }, keyHeader());
-      fetch(SHORT_SERVER + '/api/short', { method: 'POST', headers: headers, body: JSON.stringify({ url: value }) })
-        .then(function (response) {
-          if (response.status === 404 || response.status === 405) {
-            return fetch(SHORT_SERVER + '/api/short?url=' + encodeURIComponent(value), { headers: keyHeader() })
-              .then(function (second) { return { response: second }; });
-          }
-          return { response: response };
-        })
-        .then(function (bundle) {
-          var response = bundle.response;
-          if (response.status === 401) {
-            var keyError = new Error('needs-key');
-            keyError.needsKey = true;
-            throw keyError;
-          }
-          if (!response.ok) throw new Error('The FileSaathi bot answered ' + response.status + '.');
-          return readAnswer(response);
+      var reasons = [];
+      var chain = Promise.reject(new Error('start'));
+      SHORT_SERVICES.forEach(function (service) {
+        chain = chain.catch(function () { return direct(service, value); });
+      });
+      chain
+        .catch(function (err) {
+          reasons.push(err && err.message ? err.message : 'a shortener failed');
+          return viaBot(value);
         })
         .then(function (result) {
           out.value = result.short;
-          made.unshift({ short: result.short, long: value });
+          made.unshift({ short: result.short, long: value, provider: result.provider });
           made = made.slice(0, 5);
           renderHistory();
           say('Done. ' + result.short + ' was made by ' + result.provider + '. It is in the box above, and in the list below for as long as this page is open.');
         })
         .catch(function (err) {
           if (err && err.needsKey) {
-            say('No short link was made. The FileSaathi bot wants his key: paste it in the FileSaathi key box in the text to audio tool above and try again.');
+            say('No short link was made. is.gd and v.gd could not be reached from this page, and Mezab\'s bot wants his key. Paste it in the FileSaathi key box in the text to audio tool above and try again.');
             return;
           }
-          if (err && err.message === 'not-a-link') {
-            say('No short link was made. The FileSaathi bot answered, but not with a short link, so nothing is shown. Try again in a moment.');
-            return;
-          }
-          if (err && /^The FileSaathi bot answered/.test(err.message)) {
-            say('No short link was made. ' + err.message + ' Nothing was saved.');
-            return;
-          }
-          say('No short link was made. The FileSaathi bot could not be reached from this page, so it may be down or the browser may have blocked the request. Your link is still in the box.');
+          reasons.push(err && err.message ? err.message : 'his bot failed');
+          say('No short link was made. is.gd, v.gd and Mezab\'s bot all failed (' + reasons.join('; ') + '). Your link is still in the box, and nothing was saved.');
         })
         .then(function () { make.disabled = false; });
     });
