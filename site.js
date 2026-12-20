@@ -1198,6 +1198,287 @@
     }
   }
 
+
+  // ---------- 14. braille ----------
+
+  var BRAILLE_LETTERS = {
+    a: '\u2801', b: '\u2803', c: '\u2809', d: '\u2819', e: '\u2811', f: '\u280b', g: '\u281b',
+    h: '\u2813', i: '\u280a', j: '\u281a', k: '\u2805', l: '\u2807', m: '\u280d', n: '\u281d',
+    o: '\u2815', p: '\u280f', q: '\u281f', r: '\u2817', s: '\u280e', t: '\u281e', u: '\u2825',
+    v: '\u2827', w: '\u283a', x: '\u282d', y: '\u283d', z: '\u2839',
+  };
+  var BRAILLE_DIGITS = {
+    1: '\u2801', 2: '\u2803', 3: '\u2809', 4: '\u2819', 5: '\u2811',
+    6: '\u280b', 7: '\u281b', 8: '\u2813', 9: '\u280a', 0: '\u281a',
+  };
+  var BRAILLE_PUNCT = {
+    ',': '\u2802', ';': '\u2806', ':': '\u2812', '.': '\u2832', '?': '\u2826', '!': '\u2816',
+    '-': '\u2824', "'": '\u2804', '/': '\u280c', '"': '\u2834', '&': '\u282f', '@': '\u2808',
+    '(': '\u2836', ')': '\u2836',
+  };
+  var BRAILLE_NUMBER = '\u283c';
+  var BRAILLE_CAPITAL = '\u2820';
+
+  function setupBraille() {
+    var text = document.getElementById('braille-text');
+    var out = document.getElementById('braille-out');
+    var to = document.getElementById('braille-to');
+    var from = document.getElementById('braille-from');
+    var copy = document.getElementById('braille-copy');
+    var brailleStatus = document.getElementById('braille-status');
+    if (!text || !out || !to || !from) return;
+
+    function say(line) { brailleStatus.textContent = line; }
+
+    to.addEventListener('click', function () {
+      var value = text.value;
+      if (!value) { say('There is no text to turn into Braille yet. Nothing was changed.'); return; }
+      var result = '';
+      var unknown = {};
+      var inNumber = false;
+      for (var i = 0; i < value.length; i += 1) {
+        var ch = value.charAt(i);
+        var lower = ch.toLowerCase();
+        if (ch === '\n') { inNumber = false; result += '\n'; continue; }
+        if (ch === ' ') { inNumber = false; result += ' '; continue; }
+        if (/[a-z]/i.test(ch) && BRAILLE_LETTERS[lower]) {
+          inNumber = false;
+          if (ch !== lower) result += BRAILLE_CAPITAL;
+          result += BRAILLE_LETTERS[lower];
+          continue;
+        }
+        if (/[0-9]/.test(ch)) {
+          if (!inNumber) { result += BRAILLE_NUMBER; inNumber = true; }
+          result += BRAILLE_DIGITS[ch];
+          continue;
+        }
+        if (BRAILLE_PUNCT[ch]) { inNumber = false; result += BRAILLE_PUNCT[ch]; continue; }
+        unknown[ch] = (unknown[ch] || 0) + 1;
+      }
+      out.value = result;
+      var missing = Object.keys(unknown);
+      if (missing.length) {
+        say('Done, but ' + missing.length + ' character' + (missing.length === 1 ? ' has' : 's have') + ' no Grade 1 Braille here and ' + (missing.length === 1 ? 'was' : 'were') + ' left out: ' + missing.map(function (c) { return '"' + c + '"'; }).join(', ') + '. Everything else was turned into Braille.');
+      } else {
+        say('Done. The Braille is in the Result box. It is Grade 1, uncontracted, with no line breaks added.');
+      }
+    });
+
+    from.addEventListener('click', function () {
+      var value = text.value;
+      if (!value) { say('There is no Braille to read back yet. Nothing was changed.'); return; }
+      var reverseLetters = {};
+      Object.keys(BRAILLE_LETTERS).forEach(function (letter) { reverseLetters[BRAILLE_LETTERS[letter]] = letter; });
+      var reverseDigits = {};
+      Object.keys(BRAILLE_DIGITS).forEach(function (digit) { reverseDigits[BRAILLE_DIGITS[digit]] = digit; });
+      var reversePunct = {};
+      Object.keys(BRAILLE_PUNCT).forEach(function (mark) { reversePunct[BRAILLE_PUNCT[mark]] = mark; });
+      var result = '';
+      var capital = false;
+      var digits = false;
+      var unknown = 0;
+      for (var i = 0; i < value.length; i += 1) {
+        var ch = value.charAt(i);
+        if (ch === ' ' || ch === '\n') { digits = false; capital = false; result += ch; continue; }
+        if (ch === BRAILLE_NUMBER) { digits = true; continue; }
+        if (ch === BRAILLE_CAPITAL) { capital = true; continue; }
+        if (digits && reverseDigits[ch] !== undefined) { result += reverseDigits[ch]; continue; }
+        if (reverseLetters[ch] !== undefined) {
+          digits = false;
+          result += capital ? reverseLetters[ch].toUpperCase() : reverseLetters[ch];
+          capital = false;
+          continue;
+        }
+        if (reversePunct[ch] !== undefined) { digits = false; capital = false; result += reversePunct[ch]; continue; }
+        if (ch.charCodeAt(0) >= 0x2800 && ch.charCodeAt(0) <= 0x28ff) { unknown += 1; continue; }
+        result += ch;
+      }
+      out.value = result;
+      say(unknown
+        ? 'Done, but ' + unknown + ' Braille sign' + (unknown === 1 ? '' : 's') + ' here ' + (unknown === 1 ? 'is' : 'are') + ' not part of Grade 1 English, so ' + (unknown === 1 ? 'it was' : 'they were') + ' left out. The rest is in the Result box.'
+        : 'Done. The text is in the Result box.');
+    });
+
+    if (copy) {
+      copy.addEventListener('click', function () {
+        if (!out.value) { say('There is nothing in the Result box to copy yet.'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out.value).then(function () {
+            say('Copied. The Result box still holds it.');
+          }, function () {
+            out.select();
+            say('The browser would not copy it. The Result box is selected: use your normal copy command.');
+          });
+        } else {
+          out.select();
+          say('The Result box is selected: use your normal copy command.');
+        }
+      });
+    }
+  }
+
+  // ---------- 15. numbers to words ----------
+
+  var ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+  function under100(n) {
+    if (n < 20) return ONES[n];
+    var tens = Math.floor(n / 10);
+    var ones = n % 10;
+    return TENS[tens] + (ones ? '-' + ONES[ones] : '');
+  }
+
+  function under1000(n) {
+    var hundreds = Math.floor(n / 100);
+    var rest = n % 100;
+    if (!hundreds) return under100(rest);
+    return ONES[hundreds] + ' hundred' + (rest ? ' and ' + under100(rest) : '');
+  }
+
+  function indianWords(n) {
+    if (n < 1000) return under1000(n);
+    var parts = [];
+    var crore = Math.floor(n / 10000000);
+    var rest = n % 10000000;
+    if (crore) parts.push(indianWords(crore) + ' crore');
+    var lakh = Math.floor(rest / 100000);
+    rest = rest % 100000;
+    if (lakh) parts.push(under100(lakh) + ' lakh');
+    var thousand = Math.floor(rest / 1000);
+    rest = rest % 1000;
+    if (thousand) parts.push(under100(thousand) + ' thousand');
+    if (rest) parts.push(under1000(rest));
+    return parts.join(' ');
+  }
+
+  function internationalWords(n) {
+    var names = ['', 'thousand', 'million', 'billion', 'trillion'];
+    if (n < 1000) return under1000(n);
+    var parts = [];
+    var index = 0;
+    while (n > 0) {
+      var chunk = n % 1000;
+      if (chunk) parts.unshift(under1000(chunk) + (names[index] ? ' ' + names[index] : ''));
+      n = Math.floor(n / 1000);
+      index += 1;
+    }
+    return parts.join(' ');
+  }
+
+  function groupIndian(text) {
+    var negative = text.charAt(0) === '-';
+    if (negative) text = text.slice(1);
+    if (text.length <= 3) return (negative ? '-' : '') + text;
+    var last3 = text.slice(-3);
+    var rest = text.slice(0, -3);
+    var groups = [];
+    while (rest.length > 2) {
+      groups.unshift(rest.slice(-2));
+      rest = rest.slice(0, -2);
+    }
+    if (rest) groups.unshift(rest);
+    return (negative ? '-' : '') + groups.join(',') + ',' + last3;
+  }
+
+  function setupNumbers() {
+    var input = document.getElementById('num-input');
+    var system = document.getElementById('num-system');
+    var make = document.getElementById('num-make');
+    var out = document.getElementById('num-out');
+    var numStatus = document.getElementById('num-status');
+    if (!input || !make || !out) return;
+
+    function say(line) { numStatus.textContent = line; }
+
+    make.addEventListener('click', function () {
+      var raw = input.value.replace(/[,\s]/g, '');
+      if (!raw) { say('Type a number first. Nothing was changed.'); return; }
+      if (!/^-?\d+$/.test(raw)) { say('That is not a whole number. Use digits only, with an optional minus sign at the front. Nothing was changed.'); return; }
+      var digits = raw.replace('-', '');
+      if (digits.length > 15) { say('That number has ' + digits.length + ' digits. This tool stops at 15, so the words would not be reliable. Nothing was changed.'); return; }
+      var negative = raw.charAt(0) === '-';
+      var value = Number(digits);
+      var words = system.value === 'indian' ? indianWords(value) : internationalWords(value);
+      var grouped = system.value === 'indian' ? groupIndian(digits) : value.toLocaleString('en-US');
+      out.value = (negative ? 'minus ' : '') + words;
+      say('Written as ' + (negative ? '-' : '') + grouped + ' in ' + (system.value === 'indian' ? 'Indian' : 'international') + ' grouping, and said out loud as: ' + (negative ? 'minus ' : '') + words + '.');
+    });
+  }
+
+  // ---------- 16. dates ----------
+
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function readDate(value) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!match) return null;
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    var day = Number(match[3]);
+    var probe = new Date(Date.UTC(year, month - 1, day));
+    if (probe.getUTCFullYear() !== year || probe.getUTCMonth() !== month - 1 || probe.getUTCDate() !== day) return null;
+    return { year: year, month: month, day: day };
+  }
+
+  function daysInMonth(year, month) {
+    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+  }
+
+  function dayWord(date) {
+    return WEEKDAYS[new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()];
+  }
+
+  function niceDate(date) {
+    return date.day + ' ' + MONTHS[date.month - 1] + ' ' + date.year;
+  }
+
+  function setupDates() {
+    var first = document.getElementById('date-a');
+    var second = document.getElementById('date-b');
+    var work = document.getElementById('date-work');
+    var dateStatus = document.getElementById('date-status');
+    if (!first || !second || !work) return;
+
+    function say(line) { dateStatus.textContent = line; }
+
+    work.addEventListener('click', function () {
+      var a = readDate(first.value);
+      var b = readDate(second.value);
+      if (!a || !b) { say('Choose both dates first. ' + (!a && first.value ? 'The first date is not a real date. ' : '') + (!b && second.value ? 'The second date is not a real date. ' : '') + 'Nothing was worked out.'); return; }
+      var earlier = a;
+      var later = b;
+      var swapped = false;
+      var aDays = Date.UTC(a.year, a.month - 1, a.day);
+      var bDays = Date.UTC(b.year, b.month - 1, b.day);
+      if (aDays > bDays) { earlier = b; later = a; swapped = true; }
+      var years = later.year - earlier.year;
+      var months = later.month - earlier.month;
+      var days = later.day - earlier.day;
+      if (days < 0) {
+        months -= 1;
+        var previousMonth = later.month - 1;
+        var previousYear = later.year;
+        if (previousMonth === 0) { previousMonth = 12; previousYear -= 1; }
+        days += daysInMonth(previousYear, previousMonth);
+      }
+      if (months < 0) { years -= 1; months += 12; }
+      var totalDays = Math.round((bDays - aDays) / 86400000);
+      var parts = [];
+      if (years) parts.push(years + (years === 1 ? ' year' : ' years'));
+      if (months) parts.push(months + (months === 1 ? ' month' : ' months'));
+      if (days || !parts.length) parts.push(days + (days === 1 ? ' day' : ' days'));
+      var line = (swapped ? 'The second date is earlier, so I counted from ' + niceDate(earlier) + ' to ' + niceDate(later) + '. ' : 'From ' + niceDate(earlier) + ' to ' + niceDate(later) + ' is ');
+      line += parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+      line += '.';
+      line += ' ' + niceDate(earlier) + ' was a ' + dayWord(earlier) + ', and ' + niceDate(later) + ' is a ' + dayWord(later) + '.';
+      line += ' That is ' + Math.abs(totalDays) + ' day' + (Math.abs(totalDays) === 1 ? '' : 's') + ' apart.';
+      say(line);
+    });
+  }
+
   function setup() {
     statuses = Array.prototype.slice.call(document.querySelectorAll('#toolbar-status, .status'));
 
@@ -1260,6 +1541,9 @@
     setupPassword();
     setupQr();
     setupShorten();
+    setupBraille();
+    setupNumbers();
+    setupDates();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);

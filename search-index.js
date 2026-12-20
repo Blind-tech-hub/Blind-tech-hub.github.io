@@ -120,6 +120,21 @@ window.BTH_SEARCH = [
     "text": "Shorten a link Makes a short link with is.gd, then v.gd if that fails. is.gd or v.gd to be reachable; his FileSaathi bot is the last resort. tool"
   },
   {
+    "title": "Braille translator",
+    "url": "tool-braille.html",
+    "text": "braille translator grade 1 uncontracted english text unicode dots back to text tool"
+  },
+  {
+    "title": "Numbers to words",
+    "url": "tool-numbers.html",
+    "text": "numbers to words lakh crore million billion indian international grouping say out loud tool"
+  },
+  {
+    "title": "Date and age calculator",
+    "url": "tool-dates.html",
+    "text": "date age calculator difference years months days day of the week tool"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"
