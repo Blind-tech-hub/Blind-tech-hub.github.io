@@ -211,3 +211,6 @@ code, .button, .facts dd, .facts dt, p, li, td, th { overflow-wrap: anywhere; }
   margin: 0;
   padding: 0;
 }
+
+/* A status line with nothing to say should not leave a blank gap. */
+.status:empty, p.status:empty { display: none; }
