@@ -31,6 +31,19 @@ try {
 </nav>
 </header>
 
+<div class="toolbar" data-toolbar hidden>
+<p class="toolbar-label" id="a11y-label">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="a11y-label">
+<li><button type="button" data-text-size="up">Bigger text</button></li>
+<li><button type="button" data-text-size="down">Smaller text</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+<li><button type="button" data-speak="play">Read this page aloud</button></li>
+<li><button type="button" data-speak="pause">Pause reading</button></li>
+<li><button type="button" data-speak="stop">Stop reading</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</div>
 <main id="main" tabindex="-1">
 <h1>Blind Tech Hub</h1>
 <p class="lede">One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more.</p>
