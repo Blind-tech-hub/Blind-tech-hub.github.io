@@ -5,16 +5,6 @@ window.BTH_SEARCH = [
     "text": "Blind Tech Hub apps download android blind low vision screen reader"
   },
   {
-    "title": "News",
-    "url": "news.html",
-    "text": "news what has changed newest first rss feed"
-  },
-  {
-    "title": "The new Blind Tech Hub site is live",
-    "url": "news-launch.html",
-    "text": "launch news new site sixteen tools braille translator password qr shortener contrast numbers words date calculator three apps reading controls dark mode read aloud"
-  },
-  {
     "title": "Blind Tech Hub",
     "url": "app-blind-tech-hub.html",
     "text": "Blind Tech Hub 1.0 25.8 MB Android 8.0 com.blindtechhub.blindtechhub One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more. download install"
