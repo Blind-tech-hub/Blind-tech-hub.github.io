@@ -20,11 +20,6 @@ window.BTH_SEARCH = [
     "text": "Ultra Screen Recorder 1.0 9.5 MB Android 8.0 com.blindtechhub.ultrascreenrecorder A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button. download install"
   },
   {
-    "title": "Test upload",
-    "url": "app-test-upload.html",
-    "text": "Test upload 1.0 0.1 MB Android 8.0 com.blindtechhub.filesaathi A temporary test app that is deleted straight away. download install"
-  },
-  {
     "title": "All apps",
     "url": "apps.html",
     "text": "apps list blind tech hub reed reader ultra screen recorder which one"
