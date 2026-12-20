@@ -138,6 +138,10 @@
 
   /* ---------- text tools ---------- */
 
+  function plural(count, one, many) {
+    return count + ' ' + (count === 1 ? one : (many || one + 's'));
+  }
+
   function cleanText(input) {
     var text = String(input || '');
     text = text.replace(/\r\n?/g, '\n');
@@ -172,7 +176,7 @@
         cleanOut.value = result;
         var words = result ? result.split(/\s+/).length : 0;
         cleanStatus.textContent = result
-          ? 'Cleaned. ' + words + ' words, ' + result.length + ' characters. The clean text is in the box below.'
+          ? 'Cleaned. ' + plural(words, 'word') + ', ' + plural(result.length, 'character') + '. The clean text is in the box below.'
           : 'There was nothing in the box to clean. Paste some text first.';
         cleanOut.focus();
       });
@@ -209,8 +213,8 @@
         var sentences = (text.match(/[^.!?]+[.!?]+/g) || []).length || (text.trim() ? 1 : 0);
         var lines = text.split(/\n/).length;
         var minutes = Math.max(1, Math.round(words / 200));
-        counts.textContent = words + ' words, ' + characters + ' characters (' + noSpaces + ' without spaces), '
-          + sentences + ' sentences, ' + lines + ' lines. About ' + minutes + ' minute' + (minutes === 1 ? '' : 's') + ' to read aloud.';
+        counts.textContent = plural(words, 'word') + ', ' + plural(characters, 'character') + ' (' + noSpaces + ' without spaces), '
+          + plural(sentences, 'sentence') + ', ' + plural(lines, 'line') + '. About ' + plural(minutes, 'minute') + ' to read aloud.';
       });
     }
   }
