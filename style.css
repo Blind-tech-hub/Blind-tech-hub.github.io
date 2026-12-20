@@ -196,3 +196,7 @@ html.dark .warn { background: rgba(158, 193, 255, 0.12); }
 .item h3 { margin: 0 0 0.25rem; }
 
 .empty { border: 2px dashed var(--line); padding: 1rem; }
+
+/* Long package names and long words must wrap instead of pushing the page sideways. */
+code, .button, .facts dd, .facts dt, p, li, td, th { overflow-wrap: anywhere; }
+.button { max-width: 100%; }

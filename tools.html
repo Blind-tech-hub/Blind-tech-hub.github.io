@@ -31,7 +31,7 @@ try {
 </nav>
 </header>
 
-<div class="toolbar" data-toolbar hidden>
+<section class="toolbar" aria-labelledby="a11y-label" data-toolbar hidden>
 <p class="toolbar-label" id="a11y-label">Reading options</p>
 <ul class="toolbar-list" aria-labelledby="a11y-label">
 <li><button type="button" data-text-size="up">Bigger text</button></li>
@@ -43,7 +43,7 @@ try {
 <li><button type="button" data-speak="stop">Stop reading</button></li>
 </ul>
 <p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
-</div>
+</section>
 <main id="main" tabindex="-1">
 <h1>Text tools</h1>
 <p class="lede">Two tools that run entirely in your browser. Nothing you paste is sent anywhere, and they work offline once the page has loaded.</p>
@@ -71,6 +71,84 @@ try {
 <textarea id="counter" rows="6"></textarea>
 </div>
 <p id="counts" role="status" aria-live="polite" class="status">Nothing typed yet.</p>
+
+
+<h2>3. Change letter case</h2>
+<div class="field">
+<label for="case-text">Text to change</label>
+<textarea id="case-text" rows="5" aria-describedby="case-help"></textarea>
+<p id="case-help" class="meta">Paste or type, then choose one of the four buttons. The text in the box changes itself.</p>
+</div>
+<p class="actions">
+<button type="button" id="case-upper">ALL CAPITALS</button>
+<button type="button" id="case-lower">all lowercase</button>
+<button type="button" id="case-title">Title Case</button>
+<button type="button" id="case-sentence">Sentence case</button>
+</p>
+<p id="case-status" role="status" aria-live="polite" class="status"></p>
+
+<h2>4. Find and replace</h2>
+<div class="field">
+<label for="find-text">Text to work on</label>
+<textarea id="find-text" rows="6"></textarea>
+</div>
+<div class="field">
+<label for="find-what">Find</label>
+<input type="text" id="find-what" autocomplete="off">
+</div>
+<div class="field">
+<label for="replace-with">Replace with</label>
+<input type="text" id="replace-with" autocomplete="off" aria-describedby="replace-help">
+<p id="replace-help" class="meta">Leave this empty to delete every match instead of replacing it.</p>
+</div>
+<p class="actions"><button type="button" id="replace-all">Replace all</button></p>
+<p id="replace-status" role="status" aria-live="polite" class="status"></p>
+
+<h2>5. Read my text aloud</h2>
+<p>Paste text and hear it in your device's own voice, at the speed you choose. Nothing is sent anywhere.</p>
+<div class="field">
+<label for="speak-text">Text to read</label>
+<textarea id="speak-text" rows="6"></textarea>
+</div>
+<div class="field">
+<label for="speak-rate">Speed</label>
+<input type="range" id="speak-rate" min="0.5" max="2" step="0.1" value="1" aria-describedby="rate-help">
+<p id="rate-help" class="meta">0.5 is very slow, 1 is normal, 2 is fast. The number is announced as you move it.</p>
+</div>
+<p class="actions">
+<button type="button" id="speak-play">Read it</button>
+<button type="button" id="speak-pause">Pause or continue</button>
+<button type="button" id="speak-stop">Stop</button>
+</p>
+<p id="speak-status" role="status" aria-live="polite" class="status"></p>
+
+<h2>6. Check contrast between two colours</h2>
+<p>Type two colour codes, or pick them. You get the contrast ratio, and whether it passes the usual accessibility rules.</p>
+<div class="field">
+<label for="colour-one">First colour</label>
+<input type="text" id="colour-one" value="#14181f" autocomplete="off" aria-describedby="colour-one-help">
+<input type="color" id="colour-one-pick" value="#14181f" aria-label="Pick the first colour">
+<p id="colour-one-help" class="meta">Six characters, like #14181f. The small box next to it is a colour picker.</p>
+</div>
+<div class="field">
+<label for="colour-two">Second colour</label>
+<input type="text" id="colour-two" value="#ffffff" autocomplete="off">
+<input type="color" id="colour-two-pick" value="#ffffff" aria-label="Pick the second colour">
+</div>
+<p class="actions"><button type="button" id="contrast-check">Check the contrast</button></p>
+<p id="contrast-result" role="status" aria-live="polite" class="status"></p>
+
+<h2>7. Keyboard shortcuts</h2>
+<p>This site does not add any single-key shortcuts, so nothing here can clash with your screen reader's own keys. These standard keys do the work:</p>
+<ul>
+<li><strong>Tab</strong> moves to the next link, button or field. <strong>Shift and Tab</strong> moves back.</li>
+<li><strong>Enter</strong> follows a link, and presses a button.</li>
+<li><strong>Space</strong> presses a button, and ticks a checkbox.</li>
+<li><strong>Arrow keys</strong> move inside a menu or a slider.</li>
+<li>The first Tab on any page reaches <strong>Skip to main content</strong>, which jumps past the navigation.</li>
+<li>The second Tab reaches the <strong>Reading options</strong>: bigger text, dark mode, and read aloud.</li>
+<li>In a text box, your screen reader's own reading keys still work; the page never takes them away.</li>
+</ul>
 
 <noscript>
 <p class="empty"><strong>These tools need JavaScript</strong>, because they work on text inside your browser. Nothing else on this site needs it.</p>
