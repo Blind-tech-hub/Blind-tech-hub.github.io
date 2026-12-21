@@ -1,9 +1,13 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
-  "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.0.apk",
-  "size_bytes": 25490064,
-  "md5": "bce6210caa8d105f4250c78f514a35c6",
-  "released": "2026-12-21",
-  "notes": "First public release. A text to speech engine other apps can use, with nine classic voices, speed and pitch settings, and short forms such as APK read out as letter names."
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
+  "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
+  "size_bytes": 25516747,
+  "md5": "cb7d658636c6cbc15ac6fe2659ee66db",
+  "notes": ["Words are no longer said twice.", "The phone stays responsive while the voice is speaking.", "Check update button and update screen added.", "The description in About is corrected."],
+  "whats_new": ["Words are no longer said twice.", "The phone stays responsive while the voice is speaking.", "Check update button and update screen added.", "The description in About is corrected."],
+  "updated": "2026-12-21",
+  "last_updated": "2026-12-21",
+  "released": "2026-12-21"
 }
