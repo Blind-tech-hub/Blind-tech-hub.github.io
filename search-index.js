@@ -10,6 +10,16 @@ window.BTH_SEARCH = [
     "text": "Blind Tech Hub apps download android blind low vision screen reader"
   },
   {
+    "title": "Smart Eloquence",
+    "url": "smart-eloquence/",
+    "text": "Smart Eloquence text to speech engine android nine classic voices speed pitch short forms read as letter names talkback jieshuo download apk"
+  },
+  {
+    "title": "Easy Phone",
+    "url": "easy-phone/",
+    "text": "Easy Phone dialer phone app android screen reader dialling contacts recents keypad number menu dual sim speed dial download apk"
+  },
+  {
     "title": "Blind Tech Hub",
     "url": "app-blind-tech-hub.html",
     "text": "Blind Tech Hub 1.0 25.8 MB Android 8.0 com.blindtechhub.blindtechhub One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more. download install"
@@ -18,11 +28,6 @@ window.BTH_SEARCH = [
     "title": "Ultra Screen Recorder",
     "url": "app-ultra-screen-recorder.html",
     "text": "Ultra Screen Recorder 1.0 9.5 MB Android 8.0 com.blindtechhub.ultrascreenrecorder A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button. download install"
-  },
-  {
-    "title": "All apps",
-    "url": "apps.html",
-    "text": "apps list blind tech hub ultra screen recorder which one"
   },
   {
     "title": "Install help",
