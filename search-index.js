@@ -12,7 +12,7 @@ window.BTH_SEARCH = [
   {
     "title": "Smart Eloquence",
     "url": "smart-eloquence/",
-    "text": "Smart Eloquence text to speech engine android nine classic voices speed pitch short forms read as letter names talkback jieshuo download apk"
+    "text": "Smart Eloquence text to speech engine android eight classic voices speed pitch short forms read as letter names talkback jieshuo download apk"
   },
   {
     "title": "Easy Phone",
