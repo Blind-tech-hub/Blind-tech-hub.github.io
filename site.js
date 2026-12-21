@@ -1552,4 +1552,44 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
   else setup();
+
+  /* ---------- private visitor counter ----------
+     Nothing here is visible on the page. Two counts live on a free counter API:
+     "views" for every page load, "devices" for a browser that has never been
+     counted before. Both are fire and forget: a failure changes nothing. */
+  (function () {
+    try {
+      if (/stats\.html$/i.test(window.location.pathname)) return;
+
+      var NS = 'blind-tech-hub';
+
+      function bump(key) {
+        try {
+          fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + key, {
+            mode: 'cors',
+            cache: 'no-store',
+            credentials: 'omit',
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      bump('views');
+
+      if (!read('bth-vid', '')) {
+        var id = '';
+        try {
+          var bytes = new Uint8Array(16);
+          window.crypto.getRandomValues(bytes);
+          id = Array.prototype.map.call(bytes, function (byte) {
+            return ('0' + byte.toString(16)).slice(-2);
+          }).join('');
+        } catch (e) {
+          id = String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+        }
+        write('bth-vid', id);
+        if (read('bth-vid', '') === id) bump('devices');
+      }
+    } catch (e) {}
+  }());
 }());
