@@ -1,5 +1,10 @@
 window.BTH_SEARCH = [
   {
+    "title": "Radio",
+    "url": "radio/",
+    "text": "Blind Tech Hub Radio listen live on air 6 AM to midnight India time off air 12 AM to 6 AM app download"
+  },
+  {
     "title": "Home",
     "url": "index.html",
     "text": "Blind Tech Hub apps download android blind low vision screen reader"
