@@ -130,7 +130,7 @@ document.getElementById('play').addEventListener('click', function(){
   else { audio.play().catch(function(){}); playing = true; document.getElementById('play').textContent='Playing'; }
 });
 document.getElementById('stop').addEventListener('click', function(){
-  playing = false; audio.pause(); audio.removeAttribute('src'); audio.load();
+  playing = false; started = false; audio.pause(); audio.removeAttribute('src'); audio.load();
   document.getElementById('play').textContent = 'Play';
   say('Stopped. Press Play to rejoin the programme.');
 });
