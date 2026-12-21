@@ -7,7 +7,7 @@ window.BTH_SEARCH = [
   {
     "title": "Home",
     "url": "index.html",
-    "text": "Blind Tech Hub apps download android blind low vision screen reader"
+    "text": "Blind Tech Hub home android blind low vision screen reader install help tutorials tools"
   },
   {
     "title": "Smart Eloquence",
