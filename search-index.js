@@ -20,6 +20,11 @@ window.BTH_SEARCH = [
     "text": "Easy Phone dialer phone app android screen reader dialling contacts recents keypad number menu dual sim speed dial download apk"
   },
   {
+    "title": "Apps",
+    "url": "apps.html",
+    "text": "all apps list blind tech hub ultra screen recorder smart eloquence easy phone version size download"
+  },
+  {
     "title": "Blind Tech Hub",
     "url": "app-blind-tech-hub.html",
     "text": "Blind Tech Hub 1.0 25.8 MB Android 8.0 com.blindtechhub.blindtechhub One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more. download install"
