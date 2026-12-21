@@ -1,0 +1,9 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0",
+  "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.0.apk",
+  "size_bytes": 25490064,
+  "md5": "bce6210caa8d105f4250c78f514a35c6",
+  "released": "2026-12-21",
+  "notes": "First public release. A text to speech engine other apps can use, with nine classic voices, speed and pitch settings, and short forms such as APK read out as letter names."
+}
