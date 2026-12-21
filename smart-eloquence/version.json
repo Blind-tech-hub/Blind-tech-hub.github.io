@@ -1,12 +1,12 @@
 {
-  "versionCode": 3,
+  "versionCode": 4,
   "versionName": "1.1",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
-  "size_bytes": 25516744,
-  "md5": "32de7d2137bdbab54548a566d9558df9",
-  "notes": ["Short forms are spelled correctly: the extra letter is gone.", "No more double speech.", "A normal reading speed when another app sets it.", "Check update button and update screen."],
-  "whats_new": ["Short forms are spelled correctly: the extra letter is gone.", "No more double speech.", "A normal reading speed when another app sets it.", "Check update button and update screen."],
+  "size_bytes": 25519348,
+  "md5": "9ae89cba1bb1d66aa8a6607ebe0d54f1",
+  "notes": ["Install now works: the app asks for the permission Android needs and says what to expect.", "Check update answers every time, and retries after a failed check.", "Short forms are spelled correctly.", "No more double speech."],
+  "whats_new": ["Install now works: the app asks for the permission Android needs and says what to expect.", "Check update answers every time, and retries after a failed check.", "Short forms are spelled correctly.", "No more double speech."],
   "updated": "2026-12-21",
   "last_updated": "2026-12-21",
   "released": "2026-12-21"
