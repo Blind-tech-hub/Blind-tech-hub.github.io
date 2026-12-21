@@ -1,12 +1,12 @@
 {
-  "versionCode": 2,
+  "versionCode": 3,
   "versionName": "1.1",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
-  "size_bytes": 25516747,
-  "md5": "cb7d658636c6cbc15ac6fe2659ee66db",
-  "notes": ["Words are no longer said twice.", "The phone stays responsive while the voice is speaking.", "Check update button and update screen added.", "The description in About is corrected."],
-  "whats_new": ["Words are no longer said twice.", "The phone stays responsive while the voice is speaking.", "Check update button and update screen added.", "The description in About is corrected."],
+  "size_bytes": 25516744,
+  "md5": "32de7d2137bdbab54548a566d9558df9",
+  "notes": ["Short forms are spelled correctly: the extra letter is gone.", "No more double speech.", "A normal reading speed when another app sets it.", "Check update button and update screen."],
+  "whats_new": ["Short forms are spelled correctly: the extra letter is gone.", "No more double speech.", "A normal reading speed when another app sets it.", "Check update button and update screen."],
   "updated": "2026-12-21",
   "last_updated": "2026-12-21",
   "released": "2026-12-21"
