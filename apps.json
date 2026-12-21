@@ -32,32 +32,6 @@
       "warn": ""
     },
     {
-      "slug": "reed-reader",
-      "name": "Reed Reader",
-      "what": "A speech engine you can choose as your screen reader's voice. The voice is called Reed.",
-      "who": "For anyone who wants a small, fast, predictable voice for TalkBack or Jieshuo instead of the phone's default one. It works as a system speech engine, so every app that speaks can use it.",
-      "want": "You want a different voice for TalkBack or Jieshuo",
-      "version": "1.0",
-      "versionCode": 1,
-      "package": "com.blindtechhub.extremetts",
-      "size": 18244541,
-      "minSdk": 23,
-      "android": "Android 6.0 or later",
-      "apk": "ReedReader.apk",
-      "does": [
-        "Registers itself as a system speech engine, so it appears in Settings under Text to speech and in your screen reader's own voice settings.",
-        "The Reed voice, running on the phone itself, with no network needed to speak.",
-        "A text box with paste, read, pause, resume and stop.",
-        "A speed slider.",
-        "Runs as a background service so it keeps speaking while you move between apps."
-      ],
-      "news": [
-        "First public build on this site.",
-        "This is the renamed version of the earlier Extreme TTS engine. The package name is still com.blindtechhub.extremetts."
-      ],
-      "warn": "This build reports version 1.0 (build 1). If you already have an Extreme TTS build installed with a higher version number, Android will refuse this one as a downgrade: remove the older app first, then install this."
-    },
-    {
       "slug": "ultra-screen-recorder",
       "name": "Ultra Screen Recorder",
       "what": "A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button.",
