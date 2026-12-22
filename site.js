@@ -1,6 +1,6 @@
-/* Extras for the Blind Tech Hub site: reading options, page search, and the text
-   tools. Everything here is optional: with JavaScript off, every page, guide and
-   download still works. */
+/* Extras for the Blind Tech Hub site: the reading options (font size and dark
+   mode), page search, and the text tools. Everything here is optional: with
+   JavaScript off, every page, guide and download still works. */
 (function () {
   'use strict';
 
@@ -45,30 +45,11 @@
     write('bth-dark', dark ? '1' : '0');
   }
 
-  /* ---------- read the page aloud ---------- */
+  /* ---------- speech ----------
+     Used only by the "read my text aloud" tool on its own page. The site no
+     longer reads pages aloud. */
 
   var speech = window.speechSynthesis || null;
-  var utterance = null;
-
-  function speakPage() {
-    if (!speech) {
-      status('This browser cannot read a page aloud. Your screen reader can read it as usual.');
-      return;
-    }
-    speech.cancel();
-    var main = document.getElementById('main');
-    var text = (main ? main.textContent : document.body.textContent) || '';
-    text = text.replace(/\s+/g, ' ').trim();
-    if (!text) { status('There is no text on this page to read.'); return; }
-    if (text.length > 24000) text = text.slice(0, 24000);
-    utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = 1;
-    utterance.onend = function () { status('Finished reading the page.'); };
-    utterance.onerror = function () { status('Reading stopped.'); };
-    speech.speak(utterance);
-    status('Reading the page aloud. Use Pause reading or Stop reading to control it.');
-  }
 
   /* ---------- search ---------- */
 
@@ -1499,6 +1480,8 @@
         var next = mode;
         if (mode === 'up') next = sizes[Math.min(sizes.length - 1, sizes.indexOf(current) + 1)];
         if (mode === 'down') next = sizes[Math.max(0, sizes.indexOf(current) - 1)];
+        // "Normal text size" is the same step as normal, and must say so when it is pressed.
+        if (mode === 'reset') next = 'normal';
         applyTextSize(next);
         var label = next === 'normal' ? 'normal' : next === 'large' ? 'larger' : 'largest';
         status('Text size now ' + label + '.');
@@ -1513,28 +1496,6 @@
         status(dark ? 'Dark mode on.' : 'Dark mode off.');
       });
     }
-
-    Array.prototype.forEach.call(document.querySelectorAll('[data-speak]'), function (button) {
-      var action = button.getAttribute('data-speak');
-      if (!speech && action === 'play') {
-        button.disabled = true;
-        button.textContent = 'Read aloud is not available in this browser';
-        return;
-      }
-      if (!speech) { button.disabled = true; return; }
-      button.addEventListener('click', function () {
-        if (action === 'play') speakPage();
-        if (action === 'pause') {
-          if (speech.speaking && !speech.paused) { speech.pause(); status('Reading paused. Choose Pause again to carry on.'); }
-          else if (speech.paused) { speech.resume(); status('Reading again.'); }
-          else { status('Nothing is being read at the moment.'); }
-        }
-        if (action === 'stop') {
-          speech.cancel();
-          status('Reading stopped.');
-        }
-      });
-    });
 
     setupSearch();
     setupTools();

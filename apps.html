@@ -34,7 +34,7 @@ try {
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-<p class="site-name">Blind Tech Hub</p>
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
 <nav aria-label="Main">
 <ul class="nav">
 <li><a href="index.html">Home</a></li>
@@ -47,16 +47,13 @@ try {
 </nav>
 </header>
 
-<section class="toolbar" aria-labelledby="a11y-label" data-toolbar hidden>
-<p class="toolbar-label" id="a11y-label">Reading options</p>
-<ul class="toolbar-list" aria-labelledby="a11y-label">
-<li><button type="button" data-text-size="up">Bigger text</button></li>
-<li><button type="button" data-text-size="down">Smaller text</button></li>
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
 <li><button type="button" data-text-size="reset">Normal text size</button></li>
 <li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
-<li><button type="button" data-speak="play">Read this page aloud</button></li>
-<li><button type="button" data-speak="pause">Pause reading</button></li>
-<li><button type="button" data-speak="stop">Stop reading</button></li>
 </ul>
 <p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
 </section>
@@ -65,25 +62,25 @@ try {
 <p class="lede">Every app, newest first. Each one has its own page with the exact version, size and package name, and a download.</p>
 <ul class="cards">
 <li class="card">
-<h3><a href="smart-eloquence/">Smart Eloquence</a></h3>
+<h2><a href="smart-eloquence/">Smart Eloquence</a></h2>
 <p>A text to speech engine other apps use: eight classic voices, speed and pitch, and short forms read as letter names.</p>
 <p class="meta">Version 1.1, 24.3 MB, Android 6.0 or later</p>
 <p><a class="button" href="smart-eloquence/SmartEloquence_1.1.apk" download>Download Smart Eloquence (24.3 MB)</a> <a class="more" href="smart-eloquence/">What it does</a></p>
 </li>
 <li class="card">
-<h3><a href="easy-phone/">Easy Phone</a></h3>
+<h2><a href="easy-phone/">Easy Phone</a></h2>
 <p>A phone app for people who use a screen reader: dialling, contacts, recents, the keypad and a number menu.</p>
 <p class="meta">Version 1.5, 0.9 MB, Android 5.0 or later</p>
-<p><a class="button" href="easy-phone/EasyPhone_1.3.apk" download>Download Easy Phone (0.9 MB)</a> <a class="more" href="easy-phone/">What it does</a></p>
+<p><a class="button" href="easy-phone/EasyPhone_1.5.apk" download>Download Easy Phone (0.9 MB)</a> <a class="more" href="easy-phone/">What it does</a></p>
 </li>
 <li class="card">
-<h3><a href="app-blind-tech-hub.html">Blind Tech Hub</a></h3>
+<h2><a href="app-blind-tech-hub.html">Blind Tech Hub</a></h2>
 <p>One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more.</p>
 <p class="meta">Version 1.0, 25.8 MB, Android 8.0 or later</p>
 <p><a class="button" href="BlindTechHub.apk" download>Download Blind Tech Hub (25.8 MB)</a> <a class="more" href="app-blind-tech-hub.html">What it does</a></p>
 </li>
 <li class="card">
-<h3><a href="app-ultra-screen-recorder.html">Ultra Screen Recorder</a></h3>
+<h2><a href="app-ultra-screen-recorder.html">Ultra Screen Recorder</a></h2>
 <p>A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button.</p>
 <p class="meta">Version 1.0, 9.5 MB, Android 8.0 or later</p>
 <p><a class="button" href="UltraScreenRecorder.apk" download>Download Ultra Screen Recorder (9.5 MB)</a> <a class="more" href="app-ultra-screen-recorder.html">What it does</a></p>
@@ -93,6 +90,12 @@ try {
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
 <nav class="footer-legal" aria-label="Legal pages">
 <ul role="list">
 <li><a href="privacy.html">Privacy</a></li>

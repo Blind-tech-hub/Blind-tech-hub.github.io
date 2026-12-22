@@ -62,7 +62,7 @@ try {
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-<p class="site-name">Blind Tech Hub</p>
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
 <nav aria-label="Main">
 <ul class="nav">
 <li><a href="index.html">Home</a></li>
@@ -75,16 +75,13 @@ try {
 </nav>
 </header>
 
-<section class="toolbar" aria-labelledby="a11y-label" data-toolbar hidden>
-<p class="toolbar-label" id="a11y-label">Reading options</p>
-<ul class="toolbar-list" aria-labelledby="a11y-label">
-<li><button type="button" data-text-size="up">Bigger text</button></li>
-<li><button type="button" data-text-size="down">Smaller text</button></li>
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
 <li><button type="button" data-text-size="reset">Normal text size</button></li>
 <li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
-<li><button type="button" data-speak="play">Read this page aloud</button></li>
-<li><button type="button" data-speak="pause">Pause reading</button></li>
-<li><button type="button" data-speak="stop">Stop reading</button></li>
 </ul>
 <p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
 </section>
@@ -121,6 +118,12 @@ try {
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
 <nav class="footer-legal" aria-label="Legal pages">
 <ul role="list">
 <li><a href="privacy.html">Privacy</a></li>

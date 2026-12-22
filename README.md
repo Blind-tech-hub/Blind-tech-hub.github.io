@@ -17,17 +17,36 @@ build step to install. What is in the repository is exactly what is served.
 | `apps.html` | All apps, in one list |
 | `app-*.html` | One page per app: what it does, who it is for, version, size, package name, download |
 | `install.html` | How to install an APK from a browser, and what to do when Android refuses |
-| `tutorials.html` | Step by step guides |
-| `jieshuo.html` | Where to get Jieshuo, and how these apps work with it |
-| `tools.html` | Thirteen tools that run in the browser: clean text, count words, change case, find and replace, read text aloud, contrast check, lock text with a passphrase, make a tune, text to audio, make a password, make a QR code, shorten a link |
+| `tutorials.html` | Eight full step by step tutorials, each with an index link at the top of the page |
+| `tools.html` | Sixteen tools that run in the browser: clean text, count words, change case, find and replace, read text aloud, contrast check, keyboard help, lock text with a passphrase, make a tune, text to audio, make a password, make a QR code, shorten a link, braille, numbers to words, date and age |
 | `about.html`, `contact.html`, `search.html`, `404.html` | The rest of the site |
-| `style.css` | All the styling, including the large text and dark mode options |
-| `site.js` | The reading toolbar, the search, and the tools |
+| `style.css` | All the styling: one type scale, one spacing scale, large text and dark mode |
+| `site.js` | The reading options, the search, and the tools |
 | `qr.js` | The QR code encoder used by the tools page, written for this site |
 | `search-index.js` | The list the site search reads |
 | `apps.json` | The list of apps: name, version, package, size, and the words used on the cards and pages |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `*.apk` | The app builds themselves, the same files the download buttons serve |
+
+## The reading options
+
+Every page carries the same four buttons at the top: **Increase font size**, **Decrease
+font size**, **Normal text size** and **Dark mode**. They are hidden until JavaScript
+switches them on, and the choice is remembered in `localStorage` (`bth-text`, `bth-dark`).
+Nothing else on the site needs JavaScript.
+
+The site does not read pages aloud. There is a separate tool page that reads text you
+paste into it (`tool-read-aloud.html`), which is a different thing and is not part of the
+reading options.
+
+## The tutorials page
+
+`tutorials.html` is hand-written HTML, not generated. Each tutorial is a `<section>` with
+its own `id`, an `h2`, and subsections at `h3`: what you need, the numbered steps, what
+you should hear or feel, and what to do when it goes wrong. The index at the top of the
+page is a `<nav>` of links to those ids, and each tutorial ends with a link back to it.
+When you add a tutorial, add it in all three places: the index, the section, and the back
+link.
 
 ## How the pages are generated
 

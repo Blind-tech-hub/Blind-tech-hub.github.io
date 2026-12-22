@@ -42,7 +42,7 @@ window.BTH_SEARCH = [
   {
     "title": "Tutorials",
     "url": "tutorials.html",
-    "text": "tutorial voice screen recording pdf read aloud steps"
+    "text": "tutorials step by step talkback set up screen reader choose voice text to speech test install apk unknown apps play protect restricted setting screen recording with sound pdf read aloud sound scheme jieshuo narm komal blind tech hub smart eloquence easy phone phone app"
   },
   {
     "title": "About",

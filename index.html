@@ -84,7 +84,7 @@ try {
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-<p class="site-name">Blind Tech Hub</p>
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
 <nav aria-label="Main">
 <ul class="nav">
 <li><a href="index.html" aria-current="page">Home</a></li>
@@ -97,16 +97,13 @@ try {
 </nav>
 </header>
 
-<section class="toolbar" aria-labelledby="a11y-label" data-toolbar hidden>
-<p class="toolbar-label" id="a11y-label">Reading options</p>
-<ul class="toolbar-list" aria-labelledby="a11y-label">
-<li><button type="button" data-text-size="up">Bigger text</button></li>
-<li><button type="button" data-text-size="down">Smaller text</button></li>
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
 <li><button type="button" data-text-size="reset">Normal text size</button></li>
 <li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
-<li><button type="button" data-speak="play">Read this page aloud</button></li>
-<li><button type="button" data-speak="pause">Pause reading</button></li>
-<li><button type="button" data-speak="stop">Stop reading</button></li>
 </ul>
 <p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
 </section>
@@ -117,14 +114,22 @@ try {
 <p data-edit="index.t4" data-edit-label="P 4, what the site is for">This site is where those apps are published: a page for each one, install help, step by step tutorials, and small tools that run in the browser.</p>
 <h2 data-edit="index.t5" data-edit-label="H2 5, under Install help">Install help</h2>
 <p>Every app here is an APK file you install yourself, not a store install. <a href="install.html">Install help</a> walks through allowing installs from your browser, what to do when Android refuses a file, and how to update an app you already have.</p>
+<h2>Tutorials</h2>
+<p><a href="tutorials.html">Tutorials</a>: eight full guides, written to be followed with a screen reader. Setting up TalkBack and choosing a voice, installing an app from an APK file, recording the screen with sound, reading a PDF aloud, importing a sound scheme, and using each app.</p>
 <h2 data-edit="index.t6" data-edit-label="H2 6, under Apps">Apps</h2>
 <p><a href="apps.html">Apps</a>: every app, with its version, size and download.</p>
 <noscript>
-<p class="empty" data-edit="index.t7" data-edit-label="P 7, under Apps">The reading options above (bigger text, dark mode, read aloud) need JavaScript. The rest of the site does not: every page, every guide and every download works with JavaScript turned off.</p>
+<p class="empty" data-edit="index.t7" data-edit-label="P 7, under Apps">The reading options above (larger text and dark mode) need JavaScript. The rest of the site does not: every page, every guide and every download works with JavaScript turned off.</p>
 </noscript>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
 <nav class="footer-legal" aria-label="Legal pages">
 <ul role="list">
 <li><a href="privacy.html">Privacy</a></li>
