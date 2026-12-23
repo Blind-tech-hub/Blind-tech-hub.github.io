@@ -27,6 +27,7 @@ https://blind-tech-hub.github.io/tool-dates.html
 https://blind-tech-hub.github.io/tool-a11y-check.html
 https://blind-tech-hub.github.io/tool-form-builder.html
 https://blind-tech-hub.github.io/tool-trim-audio.html
+https://blind-tech-hub.github.io/tool-pdf-text.html
 https://blind-tech-hub.github.io/about.html
 https://blind-tech-hub.github.io/contact.html
 https://blind-tech-hub.github.io/search.html

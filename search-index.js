@@ -180,6 +180,11 @@ window.BTH_SEARCH = [
     "text": "trim an audio file cut sound recording start end wav save ringtone voice note podcast shorten clip tool"
   },
   {
+    "title": "Read the text out of a PDF",
+    "url": "tool-pdf-text.html",
+    "text": "pdf to text read the text out of a pdf extract copy hear it read aloud pdf.js scanned page picture tool"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"
