@@ -117,6 +117,32 @@
     if (input.value) run();
   }
 
+  /* ---------- Google search box ----------
+     The box on search.html sends the visitor to Google with this site's address
+     added, so the results are pages on this site. It is a plain GET form, so
+     with JavaScript off it still searches Google, just not only this site. */
+
+  var GOOGLE_SITE = 'site:blind-tech-hub.github.io';
+
+  function setupGoogleSearch() {
+    var form = document.getElementById('google-search-form');
+    var box = document.getElementById('google-q');
+    if (!form || !box) return;
+
+    form.addEventListener('submit', function (event) {
+      var query = box.value.trim();
+      if (!query) {
+        event.preventDefault();
+        status('Type what you are looking for, then press Search Google.');
+        box.focus();
+        return;
+      }
+      if (query.toLowerCase().indexOf('site:') === 0) return;
+      box.value = GOOGLE_SITE + ' ' + query;
+      status('Searching Google for ' + query + ' on this site.');
+    });
+  }
+
   /* ---------- text tools ---------- */
 
   function plural(count, one, many) {
@@ -1498,6 +1524,7 @@
     }
 
     setupSearch();
+    setupGoogleSearch();
     setupTools();
     setupMoreTools();
     setupLock();

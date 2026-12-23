@@ -203,6 +203,15 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
 
 .filters, .field { margin-bottom: var(--space-4); }
 
+/* The Google search box on the search page. A line above it, so the two search
+   boxes on that page read as two separate things, not one. */
+.google-search {
+  border-top: 2px solid var(--line);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+}
+.google-search h2 { margin-top: 0; }
+
 label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
 
 input[type="search"], input[type="text"], input[type="number"],
