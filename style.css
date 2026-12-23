@@ -362,7 +362,12 @@ html.dark .warn { background: rgba(158, 193, 255, 0.12); }
   background: #ffffff;
 }
 
-/* Narrow screens make the form taller, because its lines wrap more. */
+/* Narrow screens make the form taller, because its lines wrap more.
+   Measured on the live form: 4034px at 672px wide, 4104px at 640px,
+   4351px at 420px, 4499px at 358px, 4635px at 320px. */
 @media (max-width: 640px) {
-  .form-embed iframe { height: 4500px; }
+  .form-embed iframe { height: 4400px; }
+}
+@media (max-width: 400px) {
+  .form-embed iframe { height: 4700px; }
 }
