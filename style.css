@@ -54,10 +54,13 @@ main, .site-footer {
 }
 
 /* ---------- the banner ----------
-   A plain band across the top of every page with the site name on it, and
-   nothing else: no image, no photograph, no decoration to load. The name is
-   the same link home that was there before, so a screen reader hears exactly
-   what it heard before. White on the brand blue is 8.9 to 1. */
+   A plain band across the top of every page with the site name on it. The
+   name is the same link home that was there before, so a screen reader hears
+   exactly what it heard before. White on the brand blue is 8.9 to 1.
+
+   One thing sits on the band besides the name: the brand mark, drawn as a
+   CSS background so it costs no extra request and no extra element. It is
+   decorative, so the name beside it is still the whole accessible label. */
 
 .site-header {
   margin: 0;
@@ -83,7 +86,23 @@ main, .site-footer {
   letter-spacing: 0.01em;
 }
 
-.site-name a { color: #ffffff; text-decoration: none; }
+.site-name a {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+/* The mark: a dot with two sound curves, in white, sized in em so it grows
+   with the reader's text size setting. Decorative only. */
+.site-name a::before {
+  content: "";
+  flex: none;
+  width: 0.95em;
+  height: 1.19em;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2726.000%2019.741%2048.500%2060.518%27%3E%3Cg%20fill%3D%27%23fff%27%20stroke%3D%27%23fff%27%3E%3Ccircle%20cx%3D%2235.00%22%20cy%3D%2250.00%22%20r%3D%229.00%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M47.86%2034.68%20A20.00%2020.00%200%200%201%2047.86%2065.32%22%20fill%3D%22none%22%20stroke-width%3D%229.00%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M57.50%2023.19%20A35.00%2035.00%200%200%201%2057.50%2076.81%22%20fill%3D%22none%22%20stroke-width%3D%229.00%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat center / contain;
+}
 .site-name a:hover, .site-name a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.2em;
