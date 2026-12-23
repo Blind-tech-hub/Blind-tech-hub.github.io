@@ -185,6 +185,11 @@ window.BTH_SEARCH = [
     "text": "pdf to text read the text out of a pdf extract copy hear it read aloud pdf.js scanned page picture tool"
   },
   {
+    "title": "Read the text in a photo",
+    "url": "tool-photo-text.html",
+    "text": "read the text in a photo picture camera ocr scan page sign words english copy hear it read aloud tool"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"
