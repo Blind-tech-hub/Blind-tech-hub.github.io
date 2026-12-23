@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an accessible form - Blind Tech Hub</title>
+<meta name="description" content="Describe your fields and get a form that is right for a screen reader from the start: every box labelled, hints tied to their box, radio buttons in a group. The HTML to paste, and a preview to try.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/tool-form-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Build an accessible form - Blind Tech Hub">
+<meta property="og:description" content="Describe your fields and get a form that is right for a screen reader from the start: every box labelled, hints tied to their box, radio buttons in a group. The HTML to paste, and a preview to try.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/tool-form-builder.html">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build an accessible form - Blind Tech Hub">
+<meta name="twitter:description" content="Describe your fields and get a form that is right for a screen reader from the start: every box labelled, hints tied to their box, radio buttons in a group. The HTML to paste, and a preview to try.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://blind-tech-hub.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Build an accessible form",
+      "item": "https://blind-tech-hub.github.io/tool-form-builder.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="tools.html" aria-current="page">Tools</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="join.html">Join us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<p class="meta"><a href="tools.html">All tools</a></p>
+<h1>Build an accessible form</h1>
+<p class="lede">Describe the fields you want and get a form that is right for a screen reader from the start: every box labelled, every hint read with its box, radio buttons in a proper group, and the required ones marked so the reader says so.</p>
+<p class="note">What it gets right: every box has a label pointing at it, a hint is read after the label rather than in the wrong place, radio buttons sit in a fieldset with a legend, and a required field uses the attribute a screen reader announces. The HTML it gives you has no JavaScript in it and needs no account. Paste it into your page, and put your own address in the action if you want the answers to go somewhere.</p>
+<h2>The form</h2>
+<div class="field">
+<label for="fb-title">Form heading (optional)</label>
+<input type="text" id="fb-title" autocomplete="off" aria-describedby="fb-title-help">
+<p id="fb-title-help" class="meta">A short line saying what the form is for, put above the fields as a heading.</p>
+</div>
+<div class="field">
+<label for="fb-action">Where the answers are sent (optional)</label>
+<input type="text" id="fb-action" autocomplete="off" aria-describedby="fb-action-help">
+<p id="fb-action-help" class="meta">A web address, if you already have somewhere for the answers to go. Leave it empty and the form points at nothing, which is fine for trying it out.</p>
+</div>
+<h2>Add a field</h2>
+<div class="field">
+<label for="fb-label">Field label</label>
+<input type="text" id="fb-label" autocomplete="off" aria-describedby="fb-label-help">
+<p id="fb-label-help" class="meta">Say what goes in the box the way you would say it out loud: "Your phone number", not "Phone".</p>
+</div>
+<div class="field">
+<label for="fb-type">Kind of field</label>
+<select id="fb-type">
+<option value="text" selected>Single line of text</option>
+<option value="email">Email address</option>
+<option value="phone">Phone number</option>
+<option value="number">Whole number</option>
+<option value="date">Date</option>
+<option value="long">Long text, several lines</option>
+<option value="select">Dropdown list</option>
+<option value="radios">Radio buttons, one choice</option>
+<option value="checkbox">One tick box</option>
+</select>
+</div>
+<div class="field">
+<label for="fb-choices">Choices, one on each line</label>
+<textarea id="fb-choices" rows="3" aria-describedby="fb-choices-help"></textarea>
+<p id="fb-choices-help" class="meta">Only used by a dropdown list or radio buttons. Anything else ignores it.</p>
+</div>
+<div class="field">
+<label for="fb-hint">Hint under the label (optional)</label>
+<input type="text" id="fb-hint" autocomplete="off" aria-describedby="fb-hint-help">
+<p id="fb-hint-help" class="meta">A short line of help, like "Ten digits, no spaces". The reader says it after the label.</p>
+</div>
+<p><input type="checkbox" id="fb-required"> <label for="fb-required">This field must be filled in</label></p>
+<p class="actions">
+<button type="button" id="fb-add">Add the field</button>
+<button type="button" id="fb-clear">Start again</button>
+</p>
+<p id="fb-status" role="status" aria-live="polite" class="status"></p>
+<h2>The fields so far</h2>
+<p class="meta" id="fb-empty">No fields yet. Add one above and it will be listed here.</p>
+<ul class="items" id="fb-fields"></ul>
+<h2>Try the form</h2>
+<p class="meta">This is the real form, made from the HTML below. Tab through it with your screen reader before you paste it anywhere.</p>
+<div id="fb-preview" class="note">The form will appear here as you add fields.</div>
+<h2>The HTML to paste</h2>
+<p class="actions">
+<button type="button" id="fb-copy">Copy the HTML</button>
+</p>
+<div class="field">
+<label for="fb-code">The form&#x27;s HTML</label>
+<textarea id="fb-code" rows="12" readonly></textarea>
+</div>
+<noscript>
+<p class="empty"><strong>This tool needs JavaScript.</strong> It builds the form inside your browser, so with JavaScript turned off the button will not do anything. <a href="tools.html">All tools</a> is still readable without it.</p>
+</noscript>
+
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="cookies.html">Cookies</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="site.js" defer></script>
+<script src="tool-form-builder.js" defer></script>
+</body>
+</html>

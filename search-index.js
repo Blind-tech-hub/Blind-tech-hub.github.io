@@ -170,6 +170,11 @@ window.BTH_SEARCH = [
     "text": "accessibility checker check a page for screen reader problems alt text missing labels buttons heading levels tabindex vague link text audit html tool"
   },
   {
+    "title": "Build an accessible form",
+    "url": "tool-form-builder.html",
+    "text": "build an accessible form form builder labels hints required fieldset legend radio buttons dropdown text box contact form html to paste preview tool"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"

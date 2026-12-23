@@ -134,8 +134,12 @@
 
     var h1s = list(doc.querySelectorAll('h1'));
     if (h1s.length === 0) {
-      add('must', 'No main heading', 'The page has no h1, so the reader has no title to announce and no way to jump to the top of the content.',
-        [doc.documentElement], function () { return 'the page has no h1'; });
+      /* A pasted fragment has no h1 by definition, so this is only a fault on
+         a whole page. Two h1s is a fault either way. */
+      if (wholePage) {
+        add('must', 'No main heading', 'The page has no h1, so the reader has no title to announce and no way to jump to the top of the content.',
+          [doc.documentElement], function () { return 'the page has no h1'; });
+      }
     } else if (h1s.length > 1) {
       add('should', 'More than one main heading',
         'There are several h1 headings. One page should have one, so the reader knows what the page is.', h1s);
