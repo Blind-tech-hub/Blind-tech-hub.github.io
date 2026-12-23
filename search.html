@@ -85,7 +85,7 @@ try {
 <h1>Search</h1>
 <p class="lede">Search every page on this site: apps, guides, install help and answers. There are two search boxes. The first searches this site and reads out results as you type. The second searches through Google.</p>
 <h2 id="site-search-heading">Search this site</h2>
-<div class="filters">
+<div class="filters" role="search" aria-labelledby="site-search-heading">
 <div class="field">
 <label for="q">What are you looking for?</label>
 <input type="search" id="q" name="q" autocomplete="off" aria-describedby="q-help">
@@ -112,14 +112,15 @@ try {
 </ul>
 </noscript>
 
-<section class="google-search" aria-labelledby="google-search-heading">
+<section class="google-search">
 <h2 id="google-search-heading">Search with Google</h2>
-<p class="meta">Use this when the box above finds nothing, or when you want pages that Google knows about. Google adds this site's address to your words, so the results are pages on this site. The results open on Google, in this tab; the back button brings you here again.</p>
+<p class="meta">Use this when the box above finds nothing, or when you want pages that Google knows about. Google adds this site's address to your words, so the results are pages on this site. The results open on Google, in this tab, and the back button brings you here again.</p>
 <form id="google-search-form" action="https://www.google.com/search" method="get" role="search" aria-labelledby="google-search-heading">
+<input type="hidden" name="udm" value="14">
 <div class="field">
 <label for="google-q">Search Blind Tech Hub with Google</label>
 <input type="search" id="google-q" name="q" autocomplete="off" aria-describedby="google-help">
-<p id="google-help" class="meta">Type a word or two, then press Search Google. Your words are sent to Google.</p>
+<p id="google-help" class="meta">Type a word or two, then press Search Google. Your words and this site's address are sent to Google, and its plain web results open in this tab.</p>
 </div>
 <p class="actions"><button type="submit">Search Google</button></p>
 </form>
