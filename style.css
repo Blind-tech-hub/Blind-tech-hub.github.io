@@ -46,23 +46,59 @@ body {
 
 /* ---------- page frame ---------- */
 
-.site-header, main, .site-footer {
+main, .site-footer {
   max-width: var(--page);
   margin: 0 auto;
   padding-left: var(--space-4);
   padding-right: var(--space-4);
 }
 
-.site-header { padding-top: var(--space-5); }
+/* ---------- the banner ----------
+   A plain band across the top of every page with the site name on it, and
+   nothing else: no image, no photograph, no decoration to load. The name is
+   the same link home that was there before, so a screen reader hears exactly
+   what it heard before. White on the brand blue is 8.9 to 1. */
+
+.site-header {
+  margin: 0;
+  padding: 0;
+}
+
+.banner {
+  background: #0b3d91;
+  color: #ffffff;
+}
+
+.banner-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4);
+}
 
 .site-name {
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1.3;
-  margin: 0 0 var(--space-3);
+  margin: 0;
+  letter-spacing: 0.01em;
 }
-.site-name a { color: var(--ink); text-decoration: none; }
-.site-name a:hover, .site-name a:focus-visible { text-decoration: underline; }
+
+.site-name a { color: #ffffff; text-decoration: none; }
+.site-name a:hover, .site-name a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-nav {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* In a forced high contrast mode, keep the banner as a separate band. */
+@media (forced-colors: active) {
+  .banner { border-bottom: 2px solid CanvasText; }
+}
 
 .skip-link {
   position: absolute;
@@ -202,15 +238,6 @@ button.secondary {
 button:disabled { opacity: 0.65; cursor: not-allowed; }
 
 .filters, .field { margin-bottom: var(--space-4); }
-
-/* The Google search box on the search page. A line above it, so the two search
-   boxes on that page read as two separate things, not one. */
-.google-search {
-  border-top: 2px solid var(--line);
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-}
-.google-search h2 { margin-top: 0; }
 
 label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
 

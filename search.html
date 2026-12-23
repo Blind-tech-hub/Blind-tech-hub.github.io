@@ -56,8 +56,10 @@ try {
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
+<div class="banner"><div class="banner-inner">
 <p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
-<nav aria-label="Main">
+</div></div>
+<nav class="site-nav" aria-label="Main">
 <ul class="nav">
 <li><a href="index.html">Home</a></li>
 <li><a href="apps.html">Apps</a></li>
@@ -83,7 +85,7 @@ try {
 </section>
 <main id="main" tabindex="-1">
 <h1>Search</h1>
-<p class="lede">Search every page on this site: apps, guides, install help and answers. There are two search boxes. The first searches this site and reads out results as you type. The second searches through Google.</p>
+<p class="lede">Search every page on this site: apps, guides, install help and answers. Results appear below as you type, and are read out.</p>
 <h2 id="site-search-heading">Search this site</h2>
 <div class="filters" role="search" aria-labelledby="site-search-heading">
 <div class="field">
@@ -112,23 +114,6 @@ try {
 </ul>
 </noscript>
 
-<section class="google-search">
-<h2 id="google-search-heading">Search with Google</h2>
-<p class="meta">Use this when the box above finds nothing, or when you want pages that Google knows about. Google adds this site's address to your words, so the results are pages on this site. The results open on Google, in this tab, and the back button brings you here again.</p>
-<form id="google-search-form" action="https://www.google.com/search" method="get" role="search" aria-labelledby="google-search-heading">
-<input type="hidden" name="udm" value="14">
-<div class="field">
-<label for="google-q">Search Blind Tech Hub with Google</label>
-<input type="search" id="google-q" name="q" autocomplete="off" aria-describedby="google-help">
-<p id="google-help" class="meta">Type a word or two, then press Search Google. Your words and this site's address are sent to Google, and its plain web results open in this tab.</p>
-</div>
-<p class="actions"><button type="submit">Search Google</button></p>
-</form>
-<p id="google-status" role="status" aria-live="polite" class="status"></p>
-<noscript>
-<p class="note">Without JavaScript this box searches all of Google, not just this site. To keep it to this site, type <strong>site:blind-tech-hub.github.io</strong> and then a space, before your words.</p>
-</noscript>
-</section>
 </main>
 <footer class="site-footer">
 <p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
