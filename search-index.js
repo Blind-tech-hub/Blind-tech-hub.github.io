@@ -1,10 +1,5 @@
 window.BTH_SEARCH = [
   {
-    "title": "Archive",
-    "url": "archive.html",
-    "text": "archive every app every version sound theme permanent download internet archive older versions blind tech hub"
-  },
-  {
     "title": "Radio",
     "url": "radio/",
     "text": "Blind Tech Hub Radio listen live on air 6 AM to midnight India time off air 12 AM to 6 AM app download"

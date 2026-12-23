@@ -1,6 +1,5 @@
 https://blind-tech-hub.github.io/
 https://blind-tech-hub.github.io/apps.html
-https://blind-tech-hub.github.io/archive.html
 https://blind-tech-hub.github.io/app-blind-tech-hub.html
 https://blind-tech-hub.github.io/app-ultra-screen-recorder.html
 https://blind-tech-hub.github.io/smart-eloquence/
