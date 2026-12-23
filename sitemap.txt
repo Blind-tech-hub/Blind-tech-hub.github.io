@@ -12,6 +12,7 @@ https://blind-tech-hub.github.io/tool-word-count.html
 https://blind-tech-hub.github.io/tool-change-case.html
 https://blind-tech-hub.github.io/tool-find-replace.html
 https://blind-tech-hub.github.io/tool-read-aloud.html
+https://blind-tech-hub.github.io/read-speaker.html
 https://blind-tech-hub.github.io/tool-contrast.html
 https://blind-tech-hub.github.io/tool-keyboard.html
 https://blind-tech-hub.github.io/tool-lock-text.html

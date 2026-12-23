@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Speaker - Blind Tech Hub</title>
+<meta name="description" content="A reader built for screen reader users: paste, open a file or a link, then listen with pause, sentence and paragraph moves, a sleep timer, speed and pitch, and it remembers your place.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/read-speaker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Read Speaker - Blind Tech Hub">
+<meta property="og:description" content="A reader built for screen reader users: paste, open a file or a link, then listen with pause, sentence and paragraph moves, a sleep timer, speed and pitch, and it remembers your place.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/read-speaker.html">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read Speaker - Blind Tech Hub">
+<meta name="twitter:description" content="A reader built for screen reader users: paste, open a file or a link, then listen with pause, sentence and paragraph moves, a sleep timer, speed and pitch, and it remembers your place.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://blind-tech-hub.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Read Speaker",
+      "item": "https://blind-tech-hub.github.io/read-speaker.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="tools.html" aria-current="page">Tools</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="join.html">Join us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+
+<main id="main" tabindex="-1">
+<p class="meta"><a href="tools.html">All tools</a></p>
+<h1>Read Speaker</h1>
+<p class="lede">Type, paste, open a file or open a link, then listen. It keeps your place, so you can stop and come back.</p>
+<noscript>
+<p class="empty"><strong>Read Speaker needs JavaScript.</strong> It speaks with the voice engine inside your browser, so with JavaScript turned off the buttons do nothing. <a href="tools.html">All tools</a> is still readable without it.</p>
+</noscript>
+
+<section aria-labelledby="text-heading">
+<h2 id="text-heading">Your text</h2>
+<div class="field">
+<label for="rs-text">Text to read</label>
+<textarea id="rs-text" rows="8" aria-describedby="rs-text-help"></textarea>
+<p id="rs-text-help" class="meta">Your text stays in this browser. It is saved on this device so it is here when you come back. Nothing is uploaded.</p>
+</div>
+<p class="actions">
+<button type="button" id="rs-paste">Paste from the clipboard</button>
+<button type="button" id="rs-clear">Clear the text</button>
+</p>
+<div class="field">
+<label for="rs-file">Open a file</label>
+<input type="file" id="rs-file" accept=".txt,.md,.markdown,.html,.htm,.csv,.json,text/*" aria-describedby="rs-file-help">
+<p id="rs-file-help" class="meta">Plain text, Markdown, HTML and CSV are read. An HTML file is cleaned up first, so you hear the words and not the code. The file never leaves your device.</p>
+</div>
+<div class="field">
+<label for="rs-url">Read a link</label>
+<input type="url" id="rs-url" inputmode="url" placeholder="https://example.com/page" aria-describedby="rs-url-help">
+<p id="rs-url-help" class="meta">Only the link leaves your device, and only when you choose Open the link. Many sites do not allow another page to fetch them; if that happens, Read Speaker says so and your text is left alone.</p>
+</div>
+<p class="actions">
+<button type="button" id="rs-open-link">Open the link</button>
+</p>
+</section>
+
+<section aria-labelledby="play-heading">
+<h2 id="play-heading">Listen</h2>
+<p class="actions">
+<button type="button" id="rs-play">Play</button>
+<button type="button" id="rs-pause">Pause</button>
+<button type="button" id="rs-resume">Resume</button>
+<button type="button" id="rs-stop">Stop</button>
+</p>
+<p id="rs-progress" class="meta">Nothing read yet.</p>
+<p class="actions">
+<button type="button" id="rs-where">Where am I</button>
+</p>
+<p id="rs-say" role="status" aria-live="polite" class="status"></p>
+</section>
+
+<section aria-labelledby="move-heading">
+<h2 id="move-heading">Move through the text</h2>
+<p class="meta">These work while it is reading and while it is paused. Moving while it reads carries on from the new place.</p>
+<p class="actions">
+<button type="button" id="rs-prev-sentence">Back a sentence</button>
+<button type="button" id="rs-next-sentence">Next sentence</button>
+<button type="button" id="rs-prev-paragraph">Back a paragraph</button>
+<button type="button" id="rs-next-paragraph">Next paragraph</button>
+</p>
+</section>
+
+<section aria-labelledby="voice-heading">
+<h2 id="voice-heading">Voice</h2>
+<div class="field">
+<label for="rs-voice">Voice to read with</label>
+<select id="rs-voice" aria-describedby="rs-voice-help">
+<option value="">Loading the voices on this device...</option>
+</select>
+<p id="rs-voice-help" class="meta">The voices on this device come from the speech engine your phone already has, so if Reed Reader is your engine, its voice is here. Online voices need the FileSaathi key and send the text to Mezab's voice server; they are off unless you choose one.</p>
+</div>
+<div class="field">
+<label for="rs-key">FileSaathi key, only for online voices</label>
+<input type="password" id="rs-key" autocomplete="off" aria-describedby="rs-key-help">
+<p id="rs-key-help" class="meta">Leave this empty to use the device voices. With a key, the online voices speak in a Microsoft voice and the whole text is sent to Mezab's FileSaathi server once, when you choose Play.</p>
+</div>
+</section>
+
+<section aria-labelledby="speed-heading">
+<h2 id="speed-heading">Speed and pitch</h2>
+<div class="field">
+<label for="rs-rate">Speed</label>
+<input type="range" id="rs-rate" min="0.5" max="2" step="0.1" value="1" aria-describedby="rs-rate-value">
+<p id="rs-rate-value" class="meta">1 times, normal speed.</p>
+</div>
+<div class="field">
+<label for="rs-pitch">Pitch</label>
+<input type="range" id="rs-pitch" min="0.5" max="2" step="0.1" value="1" aria-describedby="rs-pitch-value">
+<p id="rs-pitch-value" class="meta">1, the voice as it normally sounds.</p>
+</div>
+</section>
+
+<section aria-labelledby="sleep-heading">
+<h2 id="sleep-heading">Sleep timer</h2>
+<div class="field">
+<label for="rs-sleep">Stop reading after</label>
+<select id="rs-sleep">
+<option value="0">Off</option>
+<option value="5">5 minutes</option>
+<option value="10">10 minutes</option>
+<option value="15">15 minutes</option>
+<option value="30">30 minutes</option>
+<option value="45">45 minutes</option>
+<option value="60">60 minutes</option>
+</select>
+<p id="rs-sleep-value" class="meta">Sleep timer off.</p>
+</div>
+</section>
+
+<section aria-labelledby="keys-heading">
+<h2 id="keys-heading">Keyboard</h2>
+<p>Every control is a normal button or box, so Tab moves through them and Enter or Space presses them. These keys also work while you are not typing in the text box:</p>
+<ul>
+<li><strong>P</strong> play or resume.</li>
+<li><strong>Space</strong> pause, and pause again to carry on.</li>
+<li><strong>S</strong> stop, back to the start.</li>
+<li><strong>N</strong> next sentence, <strong>B</strong> back a sentence.</li>
+<li><strong>Right and left arrow</strong> change the speed.</li>
+</ul>
+<p class="meta">Your place is saved in this browser after every sentence, so a reload, or closing the tab, does not lose it.</p>
+</section>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="cookies.html">Cookies</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="site.js" defer></script>
+<script src="read-speaker.js" defer></script>
+</body>
+</html>

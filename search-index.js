@@ -105,6 +105,11 @@ window.BTH_SEARCH = [
     "text": "Read my text aloud Reads your text in your phone's own voice, at the speed you choose. Your phone's speech engine. Nothing is sent anywhere. tool"
   },
   {
+    "title": "Read Speaker",
+    "url": "read-speaker.html",
+    "text": "Read Speaker reader read aloud paste open a file open a link play pause resume stop sentence paragraph sleep timer speed pitch voice remembers your place keeps your place device voices online voice"
+  },
+  {
     "title": "Check contrast between two colours",
     "url": "tool-contrast.html",
     "text": "Check contrast between two colours Gives the contrast ratio between two colours and says whether it passes the usual rules. Nothing else: it runs in this page. tool"
