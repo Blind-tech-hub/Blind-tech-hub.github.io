@@ -165,6 +165,11 @@ window.BTH_SEARCH = [
     "text": "date age calculator difference years months days day of the week tool"
   },
   {
+    "title": "Check a page for screen reader problems",
+    "url": "tool-a11y-check.html",
+    "text": "accessibility checker check a page for screen reader problems alt text missing labels buttons heading levels tabindex vague link text audit html tool"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"
