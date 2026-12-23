@@ -55,6 +55,11 @@ window.BTH_SEARCH = [
     "text": "about mezab ali blind tech hub packages com.blindtechhub"
   },
   {
+    "title": "Join us",
+    "url": "join.html",
+    "text": "join us community group telegram whatsapp fourteen rules join our team team application form apply to join the blind tech hub team name phone city gender role hours devices screen reader work sample why join agree to be contacted"
+  },
+  {
     "title": "Privacy",
     "url": "privacy.html",
     "text": "privacy policy no accounts no analytics no cookies what is stored on your device hosting github pages"
