@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare the voices on this phone - Blind Tech Hub</title>
+<meta name="description" content="Hear the same sentence in every voice your phone offers, one at a time or all in a row, and pick the one you like.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/tool-voices.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Compare the voices on this phone - Blind Tech Hub">
+<meta property="og:description" content="Hear the same sentence in every voice your phone offers, one at a time or all in a row, and pick the one you like.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/tool-voices.html">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare the voices on this phone - Blind Tech Hub">
+<meta name="twitter:description" content="Hear the same sentence in every voice your phone offers, one at a time or all in a row, and pick the one you like.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://blind-tech-hub.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Compare the voices on this phone",
+      "item": "https://blind-tech-hub.github.io/tool-voices.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="tools.html" aria-current="page">Tools</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="join.html">Join us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<p class="meta"><a href="tools.html">All tools</a></p>
+<h1>Compare the voices on this phone</h1>
+<p class="lede">Hear the same sentence in every voice this phone offers, one at a time or all in a row, so you can pick the one you like.</p>
+<p class="note">These are the voices this browser can see. Your screen reader may speak with a different engine, so a voice that sounds right here may not be the one your screen reader uses; the voice your screen reader uses is chosen in its own settings.</p>
+<div class="field">
+<label for="voice-text">Sentence to compare</label>
+<textarea id="voice-text" rows="4" aria-describedby="voice-text-help">The quick brown fox jumps over the lazy dog. My name is Mezab Ali and I live in Lucknow. Numbers: 1, 250 and 12,500.</textarea>
+<p id="voice-text-help" class="meta">A sentence with a name and some numbers tells you more about a voice than a plain one.</p>
+</div>
+<div class="field">
+<label for="voice-rate">Speed</label>
+<input type="range" id="voice-rate" min="0.5" max="2" step="0.1" value="1" aria-describedby="voice-rate-help">
+<p id="voice-rate-help" class="meta">Every voice is played at this speed, so you are comparing the voices and not the speeds.</p>
+</div>
+<p class="actions">
+<button type="button" id="voice-list-button">List the voices</button>
+<button type="button" id="voice-all">Play in every voice</button>
+<button type="button" id="voice-stop">Stop</button>
+</p>
+<p id="voice-status" role="status" aria-live="polite" class="status"></p>
+<h2>The voices</h2>
+<p id="voice-count" class="meta">Nothing listed yet. Choose List the voices.</p>
+<ul class="items" id="voice-list"></ul>
+<noscript>
+<p class="empty"><strong>This tool needs JavaScript.</strong> It works on text inside your browser, so with JavaScript turned off the boxes and buttons will not do anything. <a href="tools.html">All tools</a> is still readable without it.</p>
+</noscript>
+<p class="meta"><a href="tools.html">All tools</a></p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="cookies.html">Cookies</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="site.js" defer></script>
+<script src="tool-voices.js" defer></script>
+</body>
+</html>

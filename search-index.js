@@ -110,6 +110,26 @@ window.BTH_SEARCH = [
     "text": "Read Speaker reader read aloud paste open a file open a link play pause resume stop sentence paragraph sleep timer speed pitch voice remembers your place keeps your place device voices online voice"
   },
   {
+    "title": "Prepare text for speech",
+    "url": "tool-speech-ready.html",
+    "text": "prepare text for speech abbreviations short forms symbols rupee money amounts dates units ranges full stops screen reader reads badly doctor mister percent kilogram kilometre to words tool"
+  },
+  {
+    "title": "Pauses and emphasis",
+    "url": "tool-speech-pace.html",
+    "text": "pauses and emphasis slower faster higher lower spell it out letter by letter pause before after read aloud speech marks tool"
+  },
+  {
+    "title": "How long will this take to listen to",
+    "url": "tool-listening-time.html",
+    "text": "listening time how long will this take to listen to duration minutes measured speed words a minute estimate audiobook podcast tool"
+  },
+  {
+    "title": "Compare the voices on this phone",
+    "url": "tool-voices.html",
+    "text": "compare the voices voice list hear the same sentence every voice installed engine pick a voice tool"
+  },
+  {
     "title": "Check contrast between two colours",
     "url": "tool-contrast.html",
     "text": "Check contrast between two colours Gives the contrast ratio between two colours and says whether it passes the usual rules. Nothing else: it runs in this page. tool"
