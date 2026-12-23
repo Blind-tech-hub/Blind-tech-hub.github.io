@@ -175,6 +175,11 @@ window.BTH_SEARCH = [
     "text": "build an accessible form form builder labels hints required fieldset legend radio buttons dropdown text box contact form html to paste preview tool"
   },
   {
+    "title": "Trim an audio file",
+    "url": "tool-trim-audio.html",
+    "text": "trim an audio file cut sound recording start end wav save ringtone voice note podcast shorten clip tool"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"
