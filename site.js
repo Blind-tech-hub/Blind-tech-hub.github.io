@@ -174,38 +174,137 @@
   else setup();
 
   /* ---------- ads ----------
-     The switch for advertising, and the only code on the site that runs an ad.
+     The switch for advertising, and the only code on the site that puts an ad
+     on a page.
 
      Ads are off. `enabled: false` is the whole switch: while it is false,
-     nothing below runs, no ad script is fetched, no container is added, and
-     every page reads exactly as it did before ads existed. To turn them on, set
-     enabled to true and paste the AdSense publisher ID into client and the ad
-     unit number into slot. The steps are written down in README.md.
+     nothing below runs, no container is added and nothing is fetched, so every
+     page reads exactly as it did before ads existed.
 
-     Where the ad goes, and why: one region, after the main content and before
-     the footer. Never inside a paragraph, never between a heading and its
+     What the ad is: this site's own banner for one of Mezab's apps, or for the
+     tools here. It is plain HTML and CSS: no image, no script from another
+     company, no request and no tracking, so it cannot slow a page down and it
+     cannot follow anyone. Setting mode to 'adsense' with a client and a slot
+     puts Google's ads there instead; that path is kept working and left off.
+
+     Where it goes, and why: one region, after the main content and before the
+     footer. Never inside a paragraph, never between a heading and its
      paragraph, never above the page's own heading. The label is a real heading,
-     so a screen reader can find it by heading navigation and skip it the same
-     way. Nothing is sticky, floating, pop-up or auto-playing: the region
-     scrolls with the page like any other block. The stylesheet reserves its
-     height, so the page does not move when the ad arrives.
+     so a screen reader can find the ad by heading navigation and skip it the
+     same way. Nothing is sticky, floating, pop-up or auto-playing.
 
      On a wide screen the ad becomes a left-hand column beside the content. The
-     wrapper below keeps the HTML order: the main content is first and the ad
-     second, so a screen reader reads the page and reaches the ad afterwards,
-     even though the ad sits on the left. On a narrow screen the wrapper is a
-     plain block and the ad follows the content, as it does now. */
+     wrapper keeps the HTML order: the main content is first and the ad second,
+     so a screen reader reads the page and reaches the ad afterwards, even
+     though the ad sits on the left. On a narrow screen the wrapper is a plain
+     block and the ad follows the content. */
   var ADS = {
-    enabled: false,
-    client: '',   /* ca-pub-0000000000000000, once AdSense has approved the site */
-    slot: '',     /* the data-ad-slot number of the responsive unit */
-    /* Pages that must never carry an ad: the error page, the visitor counter,
-       the redirect and the search results. */
+    enabled: true,
+    mode: 'house',
+    client: '',   /* only for mode 'adsense' */
+    slot: '',
+    /* Pages that never carry an ad: the error page, the visitor counter, the
+       redirect and the search results. */
     skip: ['404.html', 'stats.html', 'rules.html', 'search.html']
   };
 
+  /* The house ads. The words follow the house ads already on Blind Tech Hub
+     Radio: say what it is, say what it does, say where to go, and no shouting.
+     Each one is a single link made of real words, so a screen reader reads what
+     it advertises and where it goes, and it costs one tab stop. */
+  var HOUSE_ADS = {
+    radio: {
+      href: 'radio/index.html',
+      kicker: 'Blind Tech Hub Radio',
+      headline: 'Music, stories and tech talk, on air now',
+      line: 'Free and licensed, 6 AM to midnight, India time.',
+      cta: 'Listen to Blind Tech Hub Radio'
+    },
+    bth: {
+      href: 'app-blind-tech-hub.html',
+      kicker: 'Blind Tech Hub app',
+      headline: 'One app that does many jobs',
+      line: 'Screen recording, PDFs read aloud, notes, a talking camera and more.',
+      cta: 'See the Blind Tech Hub app'
+    },
+    recorder: {
+      href: 'app-ultra-screen-recorder.html',
+      kicker: 'Ultra Screen Recorder',
+      headline: 'Record the screen without the chatter',
+      line: 'Tones and vibration instead of speech, and a floating control button.',
+      cta: 'See Ultra Screen Recorder'
+    },
+    easyphone: {
+      href: 'easy-phone/index.html',
+      kicker: 'Easy Phone',
+      headline: 'A phone app built for a screen reader',
+      line: 'Dialling, contacts, recents and the keypad, every control named and spoken.',
+      cta: 'See Easy Phone'
+    },
+    eloquence: {
+      href: 'smart-eloquence/index.html',
+      kicker: 'Smart Eloquence',
+      headline: 'A voice other apps can speak in',
+      line: 'Choose it once in Android, then TalkBack speaks in it.',
+      cta: 'See Smart Eloquence'
+    },
+    tools: {
+      href: 'tools.html',
+      kicker: 'Tools in the browser',
+      headline: 'Sixteen tools that need no install',
+      line: 'Clean text, count words, make a password, read a PDF. All in the browser.',
+      cta: 'Open the tools page'
+    }
+  };
+
+  /* Which banner a page shows. An app page points at another app, so the same
+     banner is not on every page, and no page advertises itself. */
+  function houseAdKey(path) {
+    if (path.indexOf('/easy-phone/') === 0) return 'eloquence';
+    if (path.indexOf('/smart-eloquence/') === 0) return 'easyphone';
+    if (path.indexOf('/app-blind-tech-hub.html') === 0) return 'recorder';
+    if (path.indexOf('/app-ultra-screen-recorder.html') === 0) return 'bth';
+    if (path.indexOf('/apps.html') === 0) return 'tools';
+    if (path.indexOf('/install.html') === 0) return 'tools';
+    if (path.indexOf('/tutorials.html') === 0) return 'tools';
+    return 'radio';
+  }
+
+  function houseAd() {
+    var ad = HOUSE_ADS[houseAdKey(window.location.pathname)] || HOUSE_ADS.radio;
+    var link = document.createElement('a');
+    link.className = 'ad-banner';
+    link.href = ad.href;
+
+    var parts = [
+      ['ad-sr', 'Advertisement. '],
+      ['ad-kicker', ad.kicker],
+      ['ad-headline', ad.headline],
+      ['ad-line', ad.line],
+      ['ad-cta', ad.cta]
+    ];
+    parts.forEach(function (part) {
+      var span = document.createElement('span');
+      span.className = part[0];
+      span.textContent = part[1];
+      link.appendChild(span);
+    });
+    return link;
+  }
+
+  function adsenseUnit() {
+    var unit = document.createElement('ins');
+    unit.className = 'adsbygoogle';
+    unit.style.display = 'block';
+    unit.setAttribute('data-ad-client', ADS.client);
+    unit.setAttribute('data-ad-slot', ADS.slot);
+    unit.setAttribute('data-ad-format', 'auto');
+    unit.setAttribute('data-full-width-responsive', 'true');
+    return unit;
+  }
+
   function setupAds() {
-    if (!ADS.enabled || !ADS.client || !ADS.slot) return;
+    if (!ADS.enabled) return;
     var page = window.location.pathname.replace(/\/$/, '/index.html').split('/').pop();
     if (ADS.skip.indexOf(page) !== -1) return;
     var main = document.getElementById('main');
@@ -222,16 +321,14 @@
 
     var box = document.createElement('div');
     box.className = 'ad-slot';
+    var google = ADS.mode === 'adsense' && ADS.client && ADS.slot;
+    if (google) {
+      box.appendChild(adsenseUnit());
+    } else {
+      box.className = 'ad-slot ad-slot-house';
+      box.appendChild(houseAd());
+    }
 
-    var unit = document.createElement('ins');
-    unit.className = 'adsbygoogle';
-    unit.style.display = 'block';
-    unit.setAttribute('data-ad-client', ADS.client);
-    unit.setAttribute('data-ad-slot', ADS.slot);
-    unit.setAttribute('data-ad-format', 'auto');
-    unit.setAttribute('data-full-width-responsive', 'true');
-
-    box.appendChild(unit);
     region.appendChild(label);
     region.appendChild(box);
 
@@ -242,6 +339,8 @@
     main.parentNode.insertBefore(layout, main);
     layout.appendChild(main);
     layout.appendChild(region);
+
+    if (!google) return;
 
     var script = document.createElement('script');
     script.async = true;

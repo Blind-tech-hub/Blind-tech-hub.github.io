@@ -107,65 +107,67 @@ editing these files.
 
 ## Advertising (switched off)
 
-The site is ready to carry ads and carries none today. The switch is one object at the top
-of the ads section in `site.js`:
+The site is ready to carry its own ads and carries none today. The switch is one object at the
+top of the ads section in `site.js`:
 
 ```js
 var ADS = {
-  enabled: false,   // the switch
-  client: '',       // ca-pub-... from AdSense
-  slot: '',         // the data-ad-slot number of the responsive ad unit
+  enabled: false,     // the switch
+  mode: 'house',      // 'house' for Mezab's own banners, 'adsense' for Google's
+  client: '',         // only for mode 'adsense'
+  slot: '',
   skip: ['404.html', 'stats.html', 'rules.html', 'search.html']
 };
 ```
 
-While `enabled` is false nothing else runs: no ad script is fetched, no container is added,
-and every page reads exactly as it did before ads existed. To switch them on, put the
-publisher ID and the ad unit number in, set `enabled` to true, and commit.
+While `enabled` is false nothing else runs: no container is added, nothing is fetched, and every
+page reads exactly as it did before ads existed.
 
-What the ad does when it is on:
+### What the house ads are
 
-- One region per page. On a screen narrower than 64rem it sits after `</main>` and before the
-  footer; from 64rem up it becomes a left-hand column beside the content, 17.5rem wide, with
-  the width reserved whether or not an ad has loaded. Never inside the text, never between a
-  heading and its paragraph, never above the page's own heading.
-- The document order does not change for the wide layout: the content is first and the ad
-  second, so a screen reader reads the page and reaches the ad afterwards, and the ad adds no
-  tab stop of its own.
-- The label is a real heading, `Advertisement`, so a screen reader can find it by heading
-  navigation and skip past it the same way.
-- Nothing sticky, floating, pop-up, interstitial or auto-playing, and no focus trap. It
-  scrolls with the page like any other block.
-- `.ad-slot` in `style.css` reserves the height, so the page does not move when the ad
-  loads. If the ad script fails, the region is removed rather than left as an empty box.
-- Pages listed in `ADS.skip` never carry one: the 404 page, the visitor counter, the
-  redirect and the search results.
+Six banners, all his own, written in the same plain voice as the house ads already running on
+Blind Tech Hub Radio: say what it is, say what it does, say where to go.
 
-### Turning ads on, in order
+| Banner | Points at | Shown on |
+| --- | --- | --- |
+| Blind Tech Hub Radio | `radio/index.html` | home, about, contact, join, and every tool page |
+| Blind Tech Hub app | `app-blind-tech-hub.html` | the Ultra Screen Recorder page |
+| Ultra Screen Recorder | `app-ultra-screen-recorder.html` | the Blind Tech Hub app page |
+| Easy Phone | `easy-phone/index.html` | the Smart Eloquence page |
+| Smart Eloquence | `smart-eloquence/index.html` | the Easy Phone page |
+| Tools | `tools.html` | `apps.html`, `install.html`, `tutorials.html` |
 
-1. AdSense account: sign up at <https://adsense.google.com/> with the Google account that
-   should be paid, and give the payment and tax details. That step is a person's, not a
-   script's.
-2. Add the site in AdSense (Sites, then add `blind-tech-hub.github.io`) and wait for review.
-   Approval is Google's decision, not a formality.
-3. When AdSense shows the publisher ID, add `ads.txt` at the root of this repository, one
-   line, with that ID in place of the zeros:
+No page advertises itself. The mapping is `houseAdKey()` in `site.js`, one line per rule.
 
-   ```
-   google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-   ```
+Each banner is HTML and CSS only: no image, no script from anywhere else, no request, no
+tracking. It is one link made of real words, so a screen reader reads what it advertises and
+where it goes, and it costs one tab stop. Brand blue `#0b3d91`, white type, one amber rule
+`#ffc53d`, and the mark drawn as a data URI in the corner.
 
-   It is also the simplest way to prove the site is yours, and it stops anyone else
-   claiming the site's ad space.
-4. Make one ad unit in AdSense (display, responsive) and take its number.
-5. Put the publisher ID and that number into `ADS` in `site.js`, set `enabled: true`, and
-   change the "switched off today" wording on the privacy and cookies pages. One commit.
-6. For readers in the EEA, the UK and Switzerland, Google requires a consent message set up
-   in AdSense under Privacy and messaging. Do that before ads run there.
+### Placement
 
-The privacy page and the cookies page both describe advertising and both say plainly that
-it is switched off today. Flipping the switch means changing that wording in the same
-commit, and that is the whole of the change: two sentences on each page.
+- One region per page. Narrower than 64rem: after `</main>`, before the footer. From 64rem up:
+  a left-hand column beside the content, 17.5rem wide, reserved whether or not an ad is there.
+- The document order does not change for the wide layout: content first, ad second, so a screen
+  reader reads the page and reaches the ad afterwards.
+- The label is a real heading, `Advertisement`, so heading navigation can find it and skip it.
+- Nothing sticky, floating, pop-up or auto-playing, and no focus trap.
+- Pages in `ADS.skip` never carry one: the 404 page, the visitor counter, the redirect and the
+  search results.
+
+### If he ever wants Google's ads as well
+
+Set `mode: 'adsense'`, put the publisher ID in `client` and the ad unit number in `slot`, and add
+the `ads.txt` line to the root of the repository, with his own ID in place of the zeros:
+
+```
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+```
+
+Then the privacy page and the cookies page need a section about Google's cookies, because today
+they say the site's ad is its own and sets none. Keep them true in the same commit. AdSense also
+needs its own account, payment and tax details, a reviewed site, and a consent message for
+readers in the EEA, the UK and Switzerland, all of which are his to do.
 
 ## Running it locally
 
