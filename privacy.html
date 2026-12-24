@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy - Blind Tech Hub</title>
-<meta name="description" content="What this site does with your information: no accounts, no analytics and no tracking of its own, and the one ad banner it carries, which sends nothing anywhere.">
+<meta name="description" content="What this site does with your information: no accounts, no profile, no advertising company, one ad banner of its own, and a visit count that is written out in full.">
 <meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
 
 <!-- seo -->
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blind Tech Hub">
 <meta property="og:title" content="Privacy - Blind Tech Hub">
-<meta property="og:description" content="What this site does with your information: no accounts, no analytics and no tracking of its own, and the one ad banner it carries, which sends nothing anywhere.">
+<meta property="og:description" content="What this site does with your information: no accounts, no profile, no advertising company, one ad banner of its own, and a visit count that is written out in full.">
 <meta property="og:url" content="https://blind-tech-hub.github.io/privacy.html">
 <meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy - Blind Tech Hub">
-<meta name="twitter:description" content="What this site does with your information: no accounts, no analytics and no tracking of its own, and the one ad banner it carries, which sends nothing anywhere.">
+<meta name="twitter:description" content="What this site does with your information: no accounts, no profile, no advertising company, one ad banner of its own, and a visit count that is written out in full.">
 <meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
 <!-- /seo -->
 <link rel="stylesheet" href="style.css">
@@ -88,27 +88,32 @@ try {
 </section>
 <main id="main" tabindex="-1">
 <h1>Privacy</h1>
-<p class="lede">What this site does with your information, in plain words: it asks nothing of you. There are no accounts, no sign-up, no analytics and no tracking of its own, and nothing you type is sent to Mezab. The one exception is advertising, set out below, and it is this site's own banner, which sends nothing anywhere.</p>
+<p class="lede">What this site does with your information, in plain words: it asks nothing of you. There are no accounts, no sign-up, no profile of you, and nothing you type is sent to Mezab. Two things are worth saying plainly, and both are set out below: a count of visits, and the site's own ad banner.</p>
 
 <h2>What the site collects</h2>
-<p>Nothing of its own. There is no account to make, no form that sends anything to the site's owner, no analytics service, no tracking pixels and no fingerprinting. The pages are plain files served by GitHub Pages, and the site's own ad banner contacts no ad server either.</p>
+<p>Almost nothing. There is no account to make, no form that sends anything to the site's owner, no tracking pixels and no fingerprinting. The pages are plain files served by GitHub Pages, and the site's own ad banner contacts no ad server. The one thing a page does send is its visit count, described next.</p>
+
+<h2>The visit count</h2>
+<p>The site counts visits with a free public counter, at abacus.jasoncameron.dev, so Mezab can tell that the pages are being read at all. Each page load adds one to a running total, and a browser that has not been counted before adds one to a second total of devices. To stop the same browser counting twice, a made-up id is kept in your browser's storage: a random string, not your name, and not shared with anything else. The counter is sent that id, and the request itself carries what every request on the web carries, your IP address and what your browser is. It is not told which page you are on, and it cannot see what you read on other sites.</p>
 
 <h2>What stays on your own device</h2>
-<p>A few things are saved in your browser's own storage so the site works the way you left it. None of it is sent to the site's owner, and none of it is a cookie.</p>
+<p>A few things are saved in your browser's own storage so the site works the way you left it. None of it goes to Mezab, and none of it is a cookie.</p>
 <ul>
 <li>Your reading options: the text size you chose, and whether dark mode is on.</li>
 <li>The short links you have made, if you used the link shortener, so the list is still there next time.</li>
 <li>The FileSaathi key, only if you pasted one into the text to audio tool. It is used to ask that voice server for audio, and for nothing else.</li>
+<li>The visit-count id, so the same browser is not counted twice. It is the only one of these that is ever sent, and only to the counter described above.</li>
 </ul>
 <p>Clearing your browser's site data removes all of it.</p>
 
 <h2>What leaves your device, and when</h2>
-<p>Only two tools send anything anywhere, and only when you use them:</p>
+<p>Two tools send something, and only when you use them:</p>
 <ul>
 <li><strong>Text to audio</strong> sends the text you typed, and the voice you chose, to the FileSaathi voice server, which speaks it and sends back an audio file. Nothing else about you is sent.</li>
 <li><strong>The link shortener</strong> sends the link you pasted to is.gd, and to v.gd if is.gd does not answer, so they can make a short link.</li>
 </ul>
 <p>Every other tool works entirely inside your browser and sends nothing at all. The password maker, the QR maker, the Braille translator, the text tools and the lock tool never use the network.</p>
+<p>The visit count is the only other thing that leaves a page, and it goes out once each time a page is opened.</p>
 
 <h2>Advertising</h2>
 <p>The only advertising on this site is its own: one banner, when it is switched on, for one of Mezab's apps or for the tools here. Nothing is sold, nothing is auctioned, and no advertising company is involved.</p>
@@ -126,8 +131,8 @@ try {
 <p>Nothing here is directed at children, and nothing here collects information from anyone of any age.</p>
 
 <h2>Changes</h2>
-<p>If this ever changes, for example if a visitor counter is added, this page will say so plainly and say what it counts. Nothing will be added quietly.</p>
-<p>The advertising section above was written on 24 December 2026, before any ad ran, so the change is on the record rather than a surprise later. It was rewritten the same evening, when the ads turned out to be the site's own banners rather than another company's.</p>
+<p>If anything here changes, this page will say so plainly. Nothing will be added quietly.</p>
+<p>The advertising section above was written on 24 December 2026, before any ad ran, so the change is on the record rather than a surprise later. It was rewritten the same evening, when the ads turned out to be the site's own banners rather than another company's. The visit count was written down on the same day, when it turned out this page had never mentioned it.</p>
 
 <h2>Questions</h2>
 <p>Use the <a href="contact.html">contact page</a>.</p>
