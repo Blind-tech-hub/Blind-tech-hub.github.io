@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials - Blind Tech Hub</title>
+<meta name="description" content="Full step by step tutorials: setting up TalkBack and choosing a voice, installing an app from an APK file, recording the screen with sound, reading a PDF aloud, importing a sound scheme, and using each Blind Tech Hub app.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/tutorials.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Tutorials - Blind Tech Hub">
+<meta property="og:description" content="Full step by step tutorials for blind and low vision Android users: TalkBack and voices, installing an APK, recording the screen with sound, reading a PDF aloud, sound schemes, and every app.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/tutorials.html">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tutorials - Blind Tech Hub">
+<meta name="twitter:description" content="Full step by step tutorials for blind and low vision Android users: TalkBack and voices, installing an APK, recording the screen with sound, reading a PDF aloud, sound schemes, and every app.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="/preview/style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://blind-tech-hub.github.io/tutorials.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="tutorials.html" aria-current="page">Tutorials</a></li>
+<li><a href="tools.html">Tools</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="join.html">Join us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<h1 id="top">Tutorials</h1>
+<p class="lede">Full guides, in the order most people need them. Every one is written to be followed with a screen reader: numbered steps, what you should hear or feel at each stage, and what to do when something goes wrong.</p>
+
+<h2 id="how-to-use">How to use these tutorials</h2>
+<ul>
+<li>Each tutorial starts with what you need before you begin, then the steps, then a section called <strong>If something goes wrong</strong>. You can skip straight to that section if you are already stuck.</li>
+<li>Wording on Android differs a little between phones. When this page says "choose Settings, then Accessibility", look for the closest name on your phone. The names of the important switches are given as they usually appear.</li>
+<li>To hear any part of a page again, use your screen reader: swipe right to move forward one item, or open the TalkBack menu with a three-finger tap and choose <strong>Read from focused item</strong>.</li>
+<li>Text too small? Use <strong>Increase font size</strong> at the top of this page. It stays set for every page on this site.</li>
+</ul>
+
+<nav class="toc" aria-labelledby="tutorial-list">
+<h2 id="tutorial-list">The tutorials on this page</h2>
+<ol>
+<li><a href="#talkback">Set up TalkBack and choose the voice it speaks in</a></li>
+<li><a href="#install">Install an app from an APK file you downloaded</a></li>
+<li><a href="#record">Record your screen with sound</a></li>
+<li><a href="#read">Read a PDF, or a web page, aloud</a></li>
+<li><a href="#scheme">Import a sound scheme into Jieshuo</a></li>
+<li><a href="#bth">Blind Tech Hub: the app that does many jobs</a></li>
+<li><a href="#eloquence">Smart Eloquence: one voice for every app</a></li>
+<li><a href="#easyphone">Easy Phone: a phone app built for a screen reader</a></li>
+</ol>
+</nav>
+
+<section class="tutorial" id="talkback" aria-labelledby="talkback-h">
+<h2 id="talkback-h">1. Set up TalkBack and choose the voice it speaks in</h2>
+<p>TalkBack is the screen reader built into Android. It speaks what is on the screen and lets you move around by touch and by swiping. Most phones have it already; a few need it installed from the Play Store first, where it is called <strong>TalkBack</strong> by Google.</p>
+<p>Getting TalkBack on is only half of it. The voice it speaks in matters just as much: the same screen reader can be clear and quick or slow and muddy, depending on which speech engine and voice it is using. This tutorial does both, then shows you how to test the result.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>An Android phone, Android 8.0 or later.</li>
+<li>TalkBack, either already on the phone or installed from the Play Store.</li>
+<li>Ten minutes, in a quiet place. You will be listening for small differences in the voice.</li>
+</ul>
+
+<h3>Part one: turn TalkBack on</h3>
+<ol>
+<li><strong>Open Settings.</strong> From the home screen, swipe up with two fingers to reach your apps, then find Settings. If you cannot find it, open the notification shade and look for the Settings gear.</li>
+<li><strong>Choose Accessibility.</strong> On most phones it is a little way down the Settings list. On Samsung phones it is under <strong>Settings, then Accessibility</strong> as well, but the list looks different.</li>
+<li><strong>Choose TalkBack, then turn it on.</strong> The switch may be called <strong>Use TalkBack</strong> or <strong>TalkBack shortcut</strong> depending on the phone. If Android asks whether to allow TalkBack to have the permissions it needs, choose <strong>Allow</strong>.</li>
+<li><strong>Listen.</strong> TalkBack says "TalkBack on", then begins speaking whatever your finger is resting on. From here on, a single tap selects an item and reads it, and a double tap activates it.</li>
+<li><strong>Do the TalkBack tutorial.</strong> The first time TalkBack starts, it offers a short practice tutorial. Take it. It teaches the gestures with your own phone, and you can come back to it later from the TalkBack menu.</li>
+<li><strong>Learn the five gestures you will use most.</strong>
+<ul>
+<li><strong>Explore by touch:</strong> drag one finger slowly around the screen. Each item is named as you reach it.</li>
+<li><strong>Move to the next or previous item:</strong> swipe right or left with one finger.</li>
+<li><strong>Activate:</strong> double tap anywhere on the screen.</li>
+<li><strong>Scroll:</strong> swipe up or down with two fingers.</li>
+<li><strong>Open the TalkBack menu:</strong> tap the screen with three fingers, or swipe down then right in one movement on older versions.</li>
+</ul>
+</li>
+<li><strong>Set a shortcut so you can turn TalkBack off and on without help.</strong> Open Settings, choose <strong>Accessibility</strong>, then <strong>Accessibility shortcut</strong> (on some phones it is under <strong>Advanced</strong>). Choose TalkBack, then choose the shortcut you want, usually <strong>Hold volume keys</strong>. From then on, holding both volume keys for a few seconds turns TalkBack on or off. Keep this working: it is the quickest way out if TalkBack ever behaves strangely.</li>
+</ol>
+
+<h3>Part two: choose the voice</h3>
+<ol>
+<li><strong>Open the phone's speech settings.</strong> Settings, then <strong>Accessibility</strong>, then <strong>Text-to-speech output</strong>.</li>
+<li><strong>Choose the engine.</strong> The first choice on that screen is the speech engine: Google's own, the phone maker's, or a third-party engine you have installed, such as <a href="smart-eloquence.html">Smart Eloquence</a>. Pick the one you want to hear. If you have not installed Smart Eloquence yet, the <a href="#eloquence">Smart Eloquence tutorial</a> takes you through it.</li>
+<li><strong>Hear a sample before you commit.</strong> Most phones have a <strong>Play</strong> button on this screen that speaks a short sample in the chosen engine and voice. Use it. It is much faster than changing a setting and going back to a page to find out how it sounds.</li>
+<li><strong>Set the speed.</strong> On the same screen, find the speech rate slider. Move it, then press Play again. Set it a little slower than the fastest speed you can follow, so a long page does not become tiring.</li>
+<li><strong>Now set the voice TalkBack itself uses.</strong> Open the TalkBack menu with a three-finger tap, choose <strong>TalkBack settings</strong>, then <strong>Audio</strong>, then <strong>Text-to-speech settings</strong>. Here you can choose the language, the specific voice, the rate and the pitch. Whatever you choose here is what TalkBack speaks in everywhere on the phone.</li>
+<li><strong>Check the sound and vibration settings.</strong> Still in TalkBack settings, under <strong>Audio</strong>, open <strong>Sound and vibration</strong>. This is where sound feedback and vibration feedback are turned on or off, and where the accessibility volume is set. For most people both should stay on: the sounds tell you when you have reached the edge of a list, and the vibration confirms a long press.</li>
+</ol>
+
+<h3>What you should hear when it is right</h3>
+<ul>
+<li>Every control is named as your finger reaches it: "Settings, button", "Wi-Fi, switch, off". Nothing is announced as "unlabelled" or as a bare number.</li>
+<li>Swiping right moves through the screen in reading order, from the top of the page to the bottom.</li>
+<li>The voice reads a whole sentence without breaking up, and it does not repeat itself.</li>
+<li>The speed you set in Text-to-speech settings is the speed you hear when TalkBack reads a web page.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>Nothing is spoken at all.</strong> Check the volume first: with TalkBack on, the volume keys change the accessibility volume, not the media volume. Press volume up a few times. If that does not help, check that TalkBack is still switched on in Settings, Accessibility.</li>
+<li><strong>The voice is there but the sound feedback is silent.</strong> Open TalkBack settings, then Audio, then Sound and vibration, and check that sound feedback is on.</li>
+<li><strong>TalkBack reads in the wrong language, or spells out English words.</strong> The language is set in two places: the phone's Text-to-speech output screen and TalkBack's own Text-to-speech settings. Set both to English.</li>
+<li><strong>The voice is too fast to follow, even at the slowest setting.</strong> Change the engine rather than the rate. Some engines have a floor below which they do not go.</li>
+<li><strong>The list of voices is empty, or the engine is missing.</strong> Restart the phone once. If the engine still does not appear, it may not have finished installing, or it may be an old build: reinstall it from its own page.</li>
+<li><strong>TalkBack says "TalkBack keeps stopping".</strong> Turn TalkBack off with the volume key shortcut, clear the TalkBack app's cache in Settings, Apps, TalkBack, Storage, then turn it back on. If it still stops, update TalkBack from the Play Store.</li>
+<li><strong>The volume key shortcut does nothing.</strong> It has to be set up first, in Settings, Accessibility, Accessibility shortcut. If you cannot reach that screen, ask someone to turn TalkBack off from Settings, Accessibility, TalkBack.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="install" aria-labelledby="install-h">
+<h2 id="install-h">2. Install an app from an APK file you downloaded</h2>
+<p>Every app on this site is an APK file: the app itself, downloaded straight from this page rather than from a store. That is what lets the apps exist without a developer account and without a store taking a cut, and it is also the step where most people give up, because Android puts three or four warnings in the way.</p>
+<p>None of the warnings are errors. They are Android asking you to confirm, in its own words, that you meant to install this file. This tutorial goes through them one at a time, says what each one means, and says what to choose.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>The APK file, downloaded from an app page on this site. If you have not downloaded it yet, start at <a href="apps.html">Apps</a>.</li>
+<li>Enough free space: check Settings, Storage. The file sizes are on each app page.</li>
+<li>About ten minutes the first time. After that, the same steps take a minute.</li>
+</ul>
+
+<h3>Step by step</h3>
+<ol>
+<li><strong>Download the file.</strong> On the app's page, find the download button and activate it. The file saves to your Downloads folder. TalkBack announces the download starting and finishing.</li>
+<li><strong>Open your Downloads.</strong> The quickest way is usually from the browser's own download list, which has an <strong>Open</strong> button next to the finished file. If you cannot find that, open your file manager app and choose Downloads.</li>
+<li><strong>Activate the file.</strong> Android responds that this browser, or this file manager, is not allowed to install unknown apps. This is the first warning, and it is the one that stops most people.</li>
+<li><strong>Choose Settings on that message.</strong> Android takes you straight to the right screen: a switch called <strong>Allow from this source</strong>, for that one app. Turn it on. On some phones the screen is called <strong>Install unknown apps</strong> and lists every app that has asked.</li>
+<li><strong>Go back and activate the file again.</strong> This time the install screen appears, with the app's name, the permissions it asks for, and two buttons: <strong>Cancel</strong> and <strong>Install</strong>.</li>
+<li><strong>Read the permissions, then choose Install.</strong> The permissions listed are the ones the app will ask for. A screen recorder asks for the microphone and screen capture; a phone app asks for phone and contacts. If an app asks for something that makes no sense for what it does, stop and do not install it.</li>
+<li><strong>Play Protect may warn you.</strong> Google Play Protect scans apps from outside the store and often says the app has not been scanned, or that it is not recognised. If you downloaded the file from this site or from Blind Tech Hub's own GitHub, choose <strong>Install anyway</strong>. If you cannot remember where the file came from, choose Cancel and download it again from the app's page here.</li>
+<li><strong>Wait for the install to finish.</strong> TalkBack says "Installing", then "App installed". Choose <strong>Open</strong> to start it now, or <strong>Done</strong> to leave it in your app list.</li>
+<li><strong>Turn the switch back off if you like.</strong> Go back to Settings, Apps, Special app access, Install unknown apps, and turn off <strong>Allow from this source</strong> for the browser. Nothing breaks: the next install asks again, which is the safer default.</li>
+</ol>
+
+<h3>What you should hear or feel</h3>
+<ul>
+<li>A download notification when the file arrives, and a second one when it is complete.</li>
+<li>The install screen names the app and lists its permissions before any button.</li>
+<li>A short progress bar, then "App installed", and often a suggestion to open it.</li>
+<li>After the first install from a given source, the same source is remembered: the second app installs without the "Allow from this source" step.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>"App not installed".</strong> This almost always means an older copy of the same app is on the phone with a higher version number, or was signed with a different key. Uninstall the old copy first, then install this one. Your settings in that app go with it.</li>
+<li><strong>"There was a problem parsing the package".</strong> The download is incomplete or the file was renamed on the way. Delete it and download again from the app's page.</li>
+<li><strong>"Blocked by Play Protect".</strong> Play Protect has refused the file. You can open the Play Store, go to Play Protect, choose Settings, and turn off scanning for the length of the install, then turn it back on. Only do that for a file you know came from this site.</li>
+<li><strong>Nothing happens when you activate the file.</strong> Open it from a file manager instead of the browser, and check that <strong>Install unknown apps</strong> is allowed for that file manager too. Each source app has its own switch.</li>
+<li><strong>"Restricted setting" on a screen reader, or on anything that needs Accessibility.</strong> Android 14 and later block accessibility access for apps installed from outside a store until you allow it once. Open Settings, Apps, find the app, open its <strong>App info</strong>, tap the three-dot menu at the top right, and choose <strong>Allow restricted settings</strong>. Then go back and grant the permission the app asked for.</li>
+<li><strong>"Not enough space".</strong> Settings, Storage shows what is using the space. Free more than the file size: Android needs room to unpack the app as well.</li>
+<li><strong>The install screen says the app will have no permissions, or shows none at all.</strong> That is normal for some apps; they ask for each permission the first time a feature needs it instead.</li>
+<li><strong>You installed an app and cannot find it.</strong> Open your app drawer and search for its name. Some launchers hide new apps until the next restart.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="record" aria-labelledby="record-h">
+<h2 id="record-h">3. Record your screen with sound</h2>
+<p>Recording the screen is how you show someone a problem instead of describing it: a setting that will not stay on, a screen that reads wrongly, a bug you cannot put into words. With a screen reader running, there is a catch. The screen reader talks, and if you record the microphone or the phone's own sound with the speech left in, the recording is full of it.</p>
+<p><a href="app-ultra-screen-recorder.html">Ultra Screen Recorder</a> is built around that problem. It has no spoken announcements: starting, pausing, resuming and stopping are short tones and vibration patterns instead, and the start cue plays before the recording begins, so the cue itself is never in the file.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>Android 8.0 or later.</li>
+<li>Ultra Screen Recorder installed. If it is not, follow <a href="#install">the install tutorial</a> first.</li>
+<li>For the phone's own sound to be recorded, Android 10 or later. On older versions the app records the microphone, or nothing.</li>
+</ul>
+
+<h3>Step by step</h3>
+<ol>
+<li><strong>Open Ultra Screen Recorder.</strong> Its name in your app list is the same as its name here.</li>
+<li><strong>Choose what to record.</strong> The audio setting has four choices: the phone's own sound, the microphone, both, or nothing at all. For showing a problem, <strong>phone sound</strong> is usually right: it captures the app and your screen reader, without the room you are sitting in.</li>
+<li><strong>Choose the video quality, if you need to.</strong> The default is 30 Mbps, which is high quality and a large file. For sending a problem to someone, a lower setting is easier to share.</li>
+<li><strong>Start recording.</strong> Android shows its own confirmation: <strong>Start recording or casting with Ultra Screen Recorder?</strong> Choose <strong>Start now</strong>. There is a <strong>Don't show again</strong> checkbox; leave it unticked unless you record often, because it is the only reminder that your screen is being captured.</li>
+<li><strong>Listen for the start cue.</strong> You hear a short tone and feel a vibration before the recording begins. That gap is deliberate: the cue marks the moment, and it is not in the file.</li>
+<li><strong>Do whatever you are recording.</strong> Talk normally if you chose the microphone, and move through the screen as you usually would. Nothing is spoken into the recording by the app.</li>
+<li><strong>Use the floating button to pause, resume or stop.</strong> Each action has its own tone and vibration, so you always know which one you pressed without looking. The button can be moved while recording if it sits over something you need to read.</li>
+<li><strong>Stop recording.</strong> You hear the stop tone. The file is saved and appears in the app's own recordings list.</li>
+<li><strong>Play it back, then share it.</strong> Open the recordings list, play the recording to check the sound is there, and use Share to send it wherever you need it.</li>
+</ol>
+
+<h3>What you should hear or feel</h3>
+<ul>
+<li>A distinct tone and vibration for start, pause, resume and stop. They are different from each other on purpose.</li>
+<li>Nothing spoken by the app at any point during the recording.</li>
+<li>Your screen reader still talking while you record, if it was talking before: that is what the phone sound captures.</li>
+<li>On playback, the sound you chose is there: the app's audio, your voice, or both.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>The recording is silent.</strong> Check which audio source you chose, then check the media volume, not just the call volume. On Android 9 or older, the phone's own sound cannot be captured at all, so choose the microphone instead.</li>
+<li><strong>My voice is there but the app's sound is not.</strong> The source is set to microphone. Change it to the phone's own sound, or to both.</li>
+<li><strong>The recording stops by itself after a few seconds.</strong> Something on the phone is killing the capture, usually a battery saver. Open Settings, Battery, and exempt Ultra Screen Recorder from battery optimisation, then try again. If it still happens, send the recording and say which phone and Android version you have.</li>
+<li><strong>The floating button has disappeared.</strong> It needs permission to draw over other apps. Open Settings, Apps, Ultra Screen Recorder, and allow <strong>Display over other apps</strong>. You can also stop the recording from the notification shade instead.</li>
+<li><strong>I cannot find the recording afterwards.</strong> Open the app and look in its recordings list first. If it is not there, check your phone's Movies or DCIM folder with a file manager.</li>
+<li><strong>The file is too large to send.</strong> Lower the bitrate in the app's settings and record again, or record a shorter section: a problem is usually clear in fifteen seconds.</li>
+<li><strong>The screen goes dark and the recording is black.</strong> The screen timed out. Set the screen to stay awake longer while charging, or keep a finger on the screen while recording.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="read" aria-labelledby="read-h">
+<h2 id="read-h">4. Read a PDF, or a web page, aloud</h2>
+<p>A PDF is the most common way a document arrives: a bank statement, a college notice, a government form, a bus ticket. Many of them are made in a way that reads badly, and some are photographs of paper with no text in them at all. This tutorial covers the two ways that work: the PDF reader inside <a href="app-blind-tech-hub.html">Blind Tech Hub</a>, and reading a web page with TalkBack itself.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>Blind Tech Hub installed, for the PDF part. Follow <a href="#install">the install tutorial</a> if it is not.</li>
+<li>TalkBack switched on, for the web part. See <a href="#talkback">the TalkBack tutorial</a>.</li>
+<li>The PDF saved on the phone, or a link to it.</li>
+</ul>
+
+<h3>Part one: a PDF with Blind Tech Hub</h3>
+<ol>
+<li><strong>Open Blind Tech Hub</strong> from your app list.</li>
+<li><strong>Choose the PDF reader.</strong> The app's main screen is a list of what it can do; the PDF reader is one of the items.</li>
+<li><strong>Pick the PDF.</strong> Android's file picker opens. Move through it with TalkBack: Downloads, then the file's name. If the file is in a chat app, save it to Downloads first, then open it from there.</li>
+<li><strong>Let it read.</strong> The reader starts reading the page in the phone's voice. Scanned pages are handled too: the app looks at the picture of the page and reads the text it finds.</li>
+<li><strong>Pause and resume whenever you like.</strong> Pausing is worth using on a long document: it keeps your place, and it stops the voice if someone speaks to you.</li>
+<li><strong>Carry on through the document at your own pace.</strong> On a long document, pause between sections rather than trying to follow it all in one go.</li>
+</ol>
+
+<h3>Part two: a web page with TalkBack</h3>
+<ol>
+<li><strong>Open the page in Chrome.</strong> Any browser works, but TalkBack and Chrome are tested together.</li>
+<li><strong>Read from the top.</strong> Open the TalkBack menu with a three-finger tap and choose <strong>Read from focused item</strong>. TalkBack reads from wherever your finger last was, and keeps going down the page.</li>
+<li><strong>Stop it when you have heard enough.</strong> A single tap on the screen stops the reading. Swipe right to carry on item by item from where you stopped.</li>
+<li><strong>Change how much is read at a time.</strong> Swipe up or down with three fingers to open the reading controls, then choose <strong>Paragraphs</strong>, <strong>Lines</strong> or <strong>Headings</strong>. On a long article, headings are much faster than paragraphs.</li>
+<li><strong>Jump by heading.</strong> With headings selected in the reading controls, swiping down moves to the next heading. This is the quickest way through a page you have not read before.</li>
+<li><strong>Make the text bigger if it helps.</strong> On this site, use <strong>Increase font size</strong> at the top of the page. The setting is remembered for every page here.</li>
+</ol>
+
+<h3>What you should hear or feel</h3>
+<ul>
+<li>In the PDF reader, the first line of the document, read as sentences rather than as one long string of words.</li>
+<li>In Chrome, the page's title first, then the headings and paragraphs in order.</li>
+<li>A pause at the end of the page, and the voice stopping rather than looping.</li>
+<li>If a page is a scan, the voice may stumble over numbers and columns. That is the document, not your phone.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>The PDF will not open.</strong> It is probably still downloading, or the download failed. Check the file's size against the size the sender gave, and download it again.</li>
+<li><strong>It reads one word per line, or reads the page numbers in the middle of sentences.</strong> The PDF has no proper text layout, usually because it was made from a design file. There is no fix on the phone: ask the sender for a text version, or for the same document as a web page.</li>
+<li><strong>A scanned PDF reads as nonsense.</strong> A poor scan reads poorly. Try a better copy, or ask for a text version. Photographs of paper, taken at an angle, are the worst case.</li>
+<li><strong>It stops in the middle of a long document.</strong> Pause and resume, or close the file and open it again. Very long PDFs are heavy for a phone.</li>
+<li><strong>Nothing is spoken at all.</strong> Check the media volume. Reading aloud uses the media volume, not the accessibility volume.</li>
+<li><strong>The voice is the wrong one.</strong> The reader uses the phone's speech engine. Change it in Settings, Accessibility, Text-to-speech output, or follow <a href="#eloquence">the Smart Eloquence tutorial</a>.</li>
+<li><strong>On a web page, TalkBack reads the menu over and over.</strong> Use the reading controls to switch to headings, or open the page in Chrome's simplified view, which strips the menus out.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="scheme" aria-labelledby="scheme-h">
+<h2 id="scheme-h">5. Import a sound scheme into Jieshuo</h2>
+<p>Jieshuo, also called Commentary Screen Reader, is a screen reader many blind Android users in India prefer: it is fast, it works with Indian languages, and it lets you change the sounds it makes. Those sounds are collected in a <strong>sound scheme</strong>, and a scheme is a single file ending in <strong>.spk</strong>.</p>
+<p>Blind Tech Hub ships two: <strong>Narm</strong>, a soft set, and <strong>Komal</strong>, a lighter one. This tutorial installs one of them.</p>
+<div class="warn">
+<p><strong>These files are for Jieshuo only.</strong> Google's own TalkBack cannot import a sound scheme or any custom sound file. If TalkBack is your screen reader, this tutorial is not for you, and nothing is broken: TalkBack's sounds are switched on and off in TalkBack settings, under Audio, then Sound and vibration. There is no import there.</p>
+</div>
+
+<h3>What you need</h3>
+<ul>
+<li>Jieshuo installed and running on the phone.</li>
+<li>The sound scheme file. Download one here: <a href="https://github.com/Blind-tech-hub/vlog-hub/raw/main/themes/Narm.spk">Narm sound scheme (305 KB)</a>, or <a href="https://github.com/Blind-tech-hub/vlog-hub/raw/main/themes/Komal.spk">Komal sound scheme (304 KB)</a>. The file saves to your Downloads folder.</li>
+<li>Jieshuo allowed to see your files. Its sound schemes live in its own folder, and on Android 11 and later that needs <strong>All files access</strong>: Settings, Apps, Jieshuo, Permissions, Files and media, <strong>Allow management of all files</strong>.</li>
+</ul>
+
+<h3>Step by step</h3>
+<ol>
+<li><strong>Download the scheme.</strong> Activate one of the links above. You will hear the download start and finish. The file is called <code>Narm.spk</code> or <code>Komal.spk</code>.</li>
+<li><strong>Open Jieshuo settings.</strong> Open the Jieshuo menu and choose <strong>Jieshuo settings</strong>. The menu gesture depends on your setup; it is usually a two-finger gesture, or a swipe from the edge.</li>
+<li><strong>Go to Feedback settings.</strong> Inside settings, choose <strong>Feedback settings</strong>. This is where sound and vibration are controlled.</li>
+<li><strong>Open the Sound scheme manager.</strong> It lists every scheme on the phone, with the one in use marked.</li>
+<li><strong>Choose Import.</strong> Some versions call it <strong>New</strong> and then ask for a name; either way, you are pointing Jieshuo at the file you downloaded. A file picker opens: go to <strong>Downloads</strong> and choose <code>Narm.spk</code>.</li>
+<li><strong>Wait for it to unpack.</strong> Jieshuo takes a few seconds and then lists the new scheme by name.</li>
+<li><strong>Go back and come in again.</strong> Leave Feedback settings and open it a second time. Jieshuo reads the list of schemes when the screen opens, so the new one appears reliably the second time.</li>
+<li><strong>Choose the scheme to use it.</strong> Select <strong>Narm</strong> from the list. The change is immediate: every sound Jieshuo makes now comes from that scheme.</li>
+<li><strong>Hear it before you keep it.</strong> Move a finger slowly around a screen. Each kind of item plays its own sound as you reach it. Swiping does not play sounds, so explore by touch to hear the set.</li>
+</ol>
+
+<h3>What you should hear or feel</h3>
+<ul>
+<li>A different sound for a button, a list item, a heading and the edge of a list, all from the new scheme.</li>
+<li>Silence from the old scheme: nothing plays from both at once.</li>
+<li>The scheme's name marked as the one in use in the manager.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>The scheme does not appear in the list.</strong> Leave Feedback settings and open it again, which re-reads the list. If it is still missing, the file may have downloaded as <code>Narm.spk.zip</code>: rename it in your file manager so that it ends in <code>.spk</code> only, then import again.</li>
+<li><strong>There is no Import button in the manager.</strong> Two other routes work. Tap the downloaded file in Downloads and, when Android asks which app to open it with, choose Jieshuo. Or copy the file into the <strong>sounds</strong> folder inside Jieshuo's own folder, then reopen the manager.</li>
+<li><strong>Jieshuo cannot see Downloads at all.</strong> It has not been given file access. Settings, Apps, Jieshuo, Permissions, Files and media, then allow management of all files.</li>
+<li><strong>Everything goes silent after choosing the scheme.</strong> Check that sound feedback is on in Feedback settings, and that the media volume is up. A scheme cannot silence Jieshuo on its own.</li>
+<li><strong>I want the old sounds back.</strong> Open the manager and choose the previous scheme, usually called Default.</li>
+<li><strong>I want to remove a scheme.</strong> Long-press it in the manager: the menu offers Share, Send, Rename and Delete.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="bth" aria-labelledby="bth-h">
+<h2 id="bth-h">6. Blind Tech Hub: the app that does many jobs</h2>
+<p><a href="app-blind-tech-hub.html">Blind Tech Hub</a> is the one app that holds everything else: recording, reading, writing, and a set of tools for looking at the world. It exists because installing six small apps to do six small jobs is a lot of installing, and every install is a chance to get stuck.</p>
+<p>This tutorial goes through it in the order you are most likely to need it, then says how to keep it up to date.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>Android 8.0 or later.</li>
+<li>The app installed. Follow <a href="#install">the install tutorial</a> if you have not done that yet.</li>
+<li>About 26 MB of free space.</li>
+</ul>
+
+<h3>Step by step</h3>
+<ol>
+<li><strong>Open the app.</strong> Its main screen is a list of what it can do, each item named. Swipe right through the list to hear them all before choosing anything.</li>
+<li><strong>Record the screen.</strong> Choose the screen recorder. It records the phone's own sound, the microphone, or both, and it has a floating control button so you can stop without leaving the app you are recording. The full steps, including the Android permission screen, are in <a href="#record">the screen recording tutorial</a>.</li>
+<li><strong>Record your voice.</strong> Choose the voice recorder. Recordings are kept in a list inside the app, where you can play them and share them. This is the quickest way to make a voice note without hunting for another app.</li>
+<li><strong>Read a document.</strong> Choose the PDF reader, pick a file, and let it read. Scanned pages are read too. The full steps are in <a href="#read">the PDF tutorial</a>.</li>
+<li><strong>Turn text into a PDF.</strong> Choose text to PDF, put your text in, and save it as a file. Useful for sending a written complaint or a set of notes as one file.</li>
+<li><strong>Turn text into audio.</strong> Choose text to audio, paste your text, and make a file you can play or send to someone.</li>
+<li><strong>Write something down.</strong> The notepad is a plain text box for typing or pasting into. The talking calculator reads each result out as you work, which is the point: you do not have to find the result on the screen.</li>
+<li><strong>Ask the time.</strong> The time announcer speaks the time and the date in one action, without unlocking anything or opening the clock app.</li>
+<li><strong>Look at something.</strong> The talking camera describes what it sees; the image describer works on a picture you already have; the screen describer reads what is on the screen you are looking at. Each asks for the camera or the screen once, the first time you use it.</li>
+<li><strong>Use the small tools when you need them.</strong> The colour and light detector names colours and says whether the light is on. The QR and barcode reader reads codes aloud. The document scanner straightens a photo of a page and makes it readable. The currency note reader tells you which note you are holding. The sound level meter, battery and storage check, and network check are there for the same reason: answers you would otherwise need someone to look at for you.</li>
+<li><strong>Keep it up to date.</strong> The app has its own updater. When a newer build is on this site, it tells you and walks you through installing it: that is the same APK install as any other, and <a href="#install">the install tutorial</a> covers the warning screens.</li>
+</ol>
+
+<h3>What you should hear or feel</h3>
+<ul>
+<li>Every item on the main list named as you reach it, with no "unlabelled button".</li>
+<li>The calculator reading each result out, not just showing it.</li>
+<li>The screen recorder's tones and vibration, never speech, so a recording stays clean.</li>
+<li>The updater saying plainly that a new build is ready, or that you already have the newest one.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>A feature says it needs a permission.</strong> That is Android asking once. Allow it and try the feature again. If you refused permanently, re-enable it in Settings, Apps, Blind Tech Hub, Permissions.</li>
+<li><strong>The screen describer asks for permission every time.</strong> That is Android, not the app: screen capture permission cannot be remembered. Choose Start now each time.</li>
+<li><strong>The camera describes nothing useful.</strong> Give it a moment to focus, and hold the phone steady. The describer is a general description, not a text reader: for a page of text, use the document scanner or the PDF reader.</li>
+<li><strong>The app is slow on an older phone.</strong> Close the other apps you are not using. The camera and the screen describer are the heaviest parts; the recorder, notepad and calculator are light.</li>
+<li><strong>It says a new build is ready but the install fails.</strong> Go back to <a href="#install">the install tutorial</a>: "App not installed" and "Blocked by Play Protect" are both covered there.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="eloquence" aria-labelledby="eloquence-h">
+<h2 id="eloquence-h">7. Smart Eloquence: one voice for every app</h2>
+<p><a href="smart-eloquence.html">Smart Eloquence</a> is not an app you open to read things. It is a speech engine: you choose it once in Android's settings, and from then on every app that asks Android for a voice speaks in it, including TalkBack. It carries eight classic voices of the Eloquence kind, small and quick, which is what makes them usable at high speed.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>Android 6.0 or later.</li>
+<li>The app installed. Follow <a href="#install">the install tutorial</a> if it is not.</li>
+<li>About 25 MB of free space.</li>
+</ul>
+
+<h3>Step by step</h3>
+<ol>
+<li><strong>Install Smart Eloquence</strong> from <a href="smart-eloquence.html">its page</a>. On version 1.1 build 4 the install asks for the permission it needs and says what to expect.</li>
+<li><strong>Open it once.</strong> Its settings screen is where the voice itself is chosen: the eight voices, the speed, the pitch and the volume. Pick a voice, then use the sample control to hear it.</li>
+<li><strong>Make it the phone's engine.</strong> Open Settings, then <strong>Accessibility</strong>, then <strong>Text-to-speech output</strong>. Under <strong>Preferred engine</strong>, choose <strong>Smart Eloquence</strong>. Press Play to hear the sample.</li>
+<li><strong>Make it TalkBack's voice too.</strong> Open the TalkBack menu with a three-finger tap, choose <strong>TalkBack settings</strong>, then <strong>Audio</strong>, then <strong>Text-to-speech settings</strong>. Choose the same engine and voice there. This second step matters: TalkBack keeps its own copy of the choice.</li>
+<li><strong>Set the speed where you can follow it.</strong> Raise it a step at a time and listen to a whole paragraph, not a single word. The engine keeps that speed everywhere, so it is worth taking a minute over.</li>
+<li><strong>Listen for how it handles short forms.</strong> APK is read as the letter names, "ay, P, K", with a small gap between them. PDF and TTS the same. Ordinary words in capitals, such as OK or MOM, are read as words.</li>
+<li><strong>Listen for punctuation.</strong> A full stop is a pause, not the word "full stop". A dot inside a file name or a web address is spoken, so <code>myfile.txt</code> is read with the word "dot" in it.</li>
+<li><strong>If a pause lands in the wrong place</strong>, open the app's <strong>About</strong> screen. It keeps a timing log of the last few pieces of speech: how long each took and how long the gap before it was. That gives you a number to report instead of a guess.</li>
+<li><strong>Check for a newer build</strong> with the <strong>Check update</strong> button in About. It looks for a newer build on the app's page here.</li>
+</ol>
+
+<h3>What you should hear</h3>
+<ul>
+<li>A voice that is quick and clear rather than natural, and that keeps up when the speed is high.</li>
+<li>Short forms spelled as letters, ordinary words said as words.</li>
+<li>Punctuation as pauses and small gaps, not as spoken words.</li>
+<li>The same voice in every app: TalkBack, the PDF reader, a reading app.</li>
+<li>No speech at all when there is no connection: the voice lives on the phone. The app uses the internet only for its own update check.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>Smart Eloquence is not in the list of engines.</strong> Restart the phone once. If it is still missing, the install may have failed: reinstall from <a href="smart-eloquence.html">its page</a> and check for the install warnings in <a href="#install">the install tutorial</a>.</li>
+<li><strong>The voice is there in the sample but TalkBack still sounds the same.</strong> TalkBack has its own engine setting. Open the TalkBack menu, TalkBack settings, Audio, Text-to-speech settings, and choose the engine there as well.</li>
+<li><strong>Words are said twice.</strong> That is a fault fixed in the current build. Check the version on the app's page: 1.1 build 4 is the one to have.</li>
+<li><strong>Nothing is spoken at all after choosing it.</strong> Some phones need the engine's voice data confirmed once. Open the Smart Eloquence app, choose a voice, play the sample inside the app, then go back to the phone's settings.</li>
+<li><strong>The speed setting is ignored by one app.</strong> Some apps set their own rate. Change the rate inside that app if it has one, or change the reading speed with TalkBack's reading controls.</li>
+<li><strong>A pause sits in the wrong place.</strong> Open About, read the timing log, and send those numbers with your report, using <a href="contact.html">Contact</a>.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<section class="tutorial" id="easyphone" aria-labelledby="easyphone-h">
+<h2 id="easyphone-h">8. Easy Phone: a phone app built for a screen reader</h2>
+<p><a href="easy-phone.html">Easy Phone</a> replaces the phone app that came with your phone: dialling, contacts, recents and the keypad, each named and spoken, with a number menu on any number you come across. It is small, about 0.9 MB, and it runs on Android 5.0 or later.</p>
+<p>One thing to know before you start: Easy Phone does not make itself your phone app. You choose that yourself in Android's settings, and the app will not keep asking. Until you do, it still dials, and opens contacts and recents, but calls are handled by whichever app is set.</p>
+
+<h3>What you need</h3>
+<ul>
+<li>Android 5.0 or later.</li>
+<li>Easy Phone installed. Follow <a href="#install">the install tutorial</a> if it is not.</li>
+</ul>
+
+<h3>Step by step</h3>
+<ol>
+<li><strong>Install Easy Phone</strong> from <a href="easy-phone.html">its page</a>.</li>
+<li><strong>Open it once</strong> and move through the tabs: <strong>Dialling</strong>, <strong>Contacts</strong>, <strong>Recents</strong> and <strong>Keypad</strong>. Each is a tab of its own, so swiping between them is how you get from one to the other.</li>
+<li><strong>Make a call from the keypad.</strong> Open the Keypad tab, find the digits, and type the number. A key tone sounds while you hold a key down and stops when you let go, so you can hear where you are.</li>
+<li><strong>Choose which SIM when you have two.</strong> If the phone has two SIMs, Easy Phone asks which one to call from before the call starts. Choose, and the call goes out on that line.</li>
+<li><strong>Use the number menu.</strong> On any number, in contacts or in recents, the number menu offers call, video call, text, contact detail, delete and block. It is the same menu wherever the number appears.</li>
+<li><strong>Make it your phone app.</strong> Open Settings, then <strong>Apps</strong>, then <strong>Default apps</strong>, then <strong>Phone app</strong>, and choose <strong>Easy Phone</strong>. The exact words differ by phone: some call it <strong>Default apps</strong>, some put it under <strong>Apps, Choose default apps</strong>.</li>
+<li><strong>Try a call after that.</strong> With Easy Phone set as the phone app, its own in-call screen appears, with the Answer and Decline buttons in build 6 and later.</li>
+<li><strong>Listen for the length of the call.</strong> When a call ends, Easy Phone speaks how long it lasted.</li>
+<li><strong>Set up speed dial.</strong> Open Easy Phone's Settings, which opens in its own window with one control per setting, and add the numbers you call most.</li>
+</ol>
+
+<h3>What you should hear or feel</h3>
+<ul>
+<li>Each tab named as you move to it, and each key named as you touch it.</li>
+<li>A key tone that holds while you hold the key.</li>
+<li>The SIM choice read out before the call, on a two-SIM phone.</li>
+<li>The length of the call, spoken, when it ends.</li>
+<li>No prompt to make itself the default app: it asks once, and never again.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>Calls still open the old phone app.</strong> The default is still set to the old app. Settings, Apps, Default apps, Phone app, then choose Easy Phone.</li>
+<li><strong>There is no in-call screen.</strong> That screen only works when Easy Phone is the phone app. Until then, the app dials and opens contacts and recents, and the call is handled by whichever app is set.</li>
+<li><strong>The app does not appear in my app list.</strong> Restart the phone, then look again. Some launchers hide a new app until the next restart.</li>
+<li><strong>No key tones.</strong> Check the media volume, and check that touch sounds are on in Settings, Sound.</li>
+<li><strong>It never asks which SIM to use.</strong> Either the phone has one SIM, or the call is being started from the other app. Check that Easy Phone is the phone app.</li>
+<li><strong>A call drops when the screen turns off.</strong> Allow Easy Phone to run in the background: Settings, Apps, Easy Phone, Battery, and remove any restriction on it.</li>
+</ul>
+<p class="backlink"><a href="#tutorial-list">Back to the list of tutorials</a></p>
+</section>
+
+<h2 id="more-help">If none of this solved it</h2>
+<p>Send the exact words your phone said, and which phone and Android version you have. A screen recording of the problem is often quicker than a description: <a href="#record">the screen recording tutorial</a> shows how to make one without your screen reader talking over it.</p>
+<p><a href="contact.html">Report a problem or ask for a feature</a>, or go back to <a href="apps.html">the list of apps</a>.</p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="cookies.html">Cookies</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

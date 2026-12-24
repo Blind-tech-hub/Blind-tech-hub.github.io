@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - Blind Tech Hub</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/preview/style.css">
+<style>
+  .counts { margin: 0 0 1.5rem; }
+  .counts dt { font-weight: 700; margin: 0; }
+  .counts dd {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 1.25rem;
+  }
+  .counts div { border-bottom: 2px solid var(--line); padding-bottom: 1rem; }
+  .counts div + div { border-bottom: 0; padding-top: 1rem; }
+</style>
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="index.html">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">Apps</a></li>
+<li><a href="tutorials.html">Tutorials</a></li>
+<li><a href="tools.html">Tools</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="join.html">Join us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<div id="not-found">
+<h1>That page is not here</h1>
+<p class="lede">The address may be wrong, or the page may have moved.</p>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="apps.html">All apps</a></li>
+<li><a href="search.html">Search this site</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+
+<div id="stats" hidden>
+<h1 id="stats-h" tabindex="-1">Visitor counts</h1>
+<p class="lede">Nobody visiting the site can see these numbers.</p>
+<dl class="counts">
+<div>
+<dt>Page views</dt>
+<dd id="views">not read yet</dd>
+</div>
+<div>
+<dt>Unique devices</dt>
+<dd id="devices">not read yet</dd>
+</div>
+</dl>
+<p id="read-at" class="hint"></p>
+<p><button type="button" id="refresh">Read the counts again</button></p>
+<p id="stats-status" role="status" aria-live="polite" class="status"></p>
+</div>
+</main>
+
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="install.html">Install help</a></li>
+<li><a href="search.html">Search this site</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="cookies.html">Cookies</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Only the SHA-256 of the key is here, never the key itself. */
+  var KEY_HASH = '63516b40a247be032b02448055f01e6816969b20cc0bed561a3e523cf9fd792b';
+  var NS = 'blind-tech-hub';
+
+  var notFound = document.getElementById('not-found');
+  var stats = document.getElementById('stats');
+  var statsHeading = document.getElementById('stats-h');
+  var viewsEl = document.getElementById('views');
+  var devicesEl = document.getElementById('devices');
+  var readAtEl = document.getElementById('read-at');
+  var statusEl = document.getElementById('stats-status');
+  var refreshBtn = document.getElementById('refresh');
+
+  function hex(buffer) {
+    return Array.prototype.map.call(new Uint8Array(buffer), function (byte) {
+      return ('0' + byte.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  function hashOf(text) {
+    var bytes = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest('SHA-256', bytes).then(hex);
+  }
+
+  function count(value) {
+    if (typeof value === 'number') return value.toLocaleString();
+    return 'no count yet';
+  }
+
+  function load() {
+    statusEl.textContent = 'Reading the counts.';
+    var viewsUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/views';
+    var devicesUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/devices';
+    Promise.all([
+      fetch(viewsUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      fetch(devicesUrl, { cache: 'no-store' }).then(function (r) { return r.json(); })
+    ]).then(function (results) {
+      viewsEl.textContent = count(results[0].value);
+      devicesEl.textContent = count(results[1].value);
+      var now = new Date();
+      readAtEl.textContent = 'Read at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+        ' on ' + now.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+      statusEl.textContent = 'Counts updated.';
+    }).catch(function () {
+      statusEl.textContent = 'Could not read the counts right now. Try again in a moment.';
+    });
+  }
+
+  function unlock() {
+    notFound.hidden = true;
+    stats.hidden = false;
+    document.title = 'Visitor counts - Blind Tech Hub';
+    statsHeading.focus();
+    load();
+  }
+
+  refreshBtn.addEventListener('click', load);
+
+  var key = '';
+  try { key = new URLSearchParams(window.location.search).get('k') || ''; } catch (e) { key = ''; }
+  if (!key || !window.crypto || !window.crypto.subtle || !window.TextEncoder) return;
+  hashOf(key).then(function (digest) {
+    if (digest === KEY_HASH) unlock();
+  }).catch(function () {});
+}());
+</script>
+<script src="/site.js" defer></script>
+</body>
+</html>
