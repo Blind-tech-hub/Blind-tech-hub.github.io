@@ -32,7 +32,7 @@ window.BTH_SEARCH = [
   {
     "title": "Audio Arena",
     "url": "app-audio-arena.html",
-    "text": "Audio Arena 1.0 486 KB Android 5.0 com.blindtechhub.audioarena An audio-only arena shooter you play entirely by ear, built for blind players. download install game"
+    "text": "Audio Arena 1.0 537 KB Android 5.0 com.blindtechhub.audioarena An audio-only arena shooter you play entirely by ear, built for blind players. download install game"
   },
   {
     "title": "Ultra Screen Recorder",
