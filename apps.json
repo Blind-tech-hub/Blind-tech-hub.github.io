@@ -15,7 +15,8 @@
       "apk": "AudioArena_1.0_universal.apk",
       "does": [
         "An arena shooter played by ear, with nothing that has to be looked at.",
-        "Its own sounds for a pistol, a rifle, a shotgun and a submachine gun, plus hits, reloads, ricochets and spent shells dropping."
+        "Its own sounds for a pistol, a rifle, a shotgun and a submachine gun, plus hits, reloads, ricochets and spent shells dropping.",
+        "One universal build with no native parts, so it runs on 32-bit and 64-bit phones."
       ],
       "news": [
         "First public build on this site."
