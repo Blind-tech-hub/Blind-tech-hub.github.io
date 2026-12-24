@@ -27,7 +27,6 @@ build step to install. What is in the repository is exactly what is served.
 | `search-index.js` | The list the site search reads, loaded only by the search page |
 | `apps.json` | The list of apps: name, version, package, size, and the words used on the cards and pages |
 | `sitemap.xml`, `robots.txt` | For search engines |
-| `ad-preview.html` | Ad placement preview, `noindex`: where the ad sits and how it reads with a screen reader |
 | `*.apk` | The app builds themselves, the same files the download buttons serve |
 
 ## The reading options
@@ -116,7 +115,7 @@ var ADS = {
   enabled: false,   // the switch
   client: '',       // ca-pub-... from AdSense
   slot: '',         // the data-ad-slot number of the responsive ad unit
-  skip: ['404.html', 'stats.html', 'rules.html', 'search.html', 'ad-preview.html']
+  skip: ['404.html', 'stats.html', 'rules.html', 'search.html']
 };
 ```
 
@@ -126,8 +125,13 @@ publisher ID and the ad unit number in, set `enabled` to true, and commit.
 
 What the ad does when it is on:
 
-- One region per page, after `</main>` and before the footer. Never inside the text, never
-  between a heading and its paragraph, never above the page's own heading.
+- One region per page. On a screen narrower than 64rem it sits after `</main>` and before the
+  footer; from 64rem up it becomes a left-hand column beside the content, 17.5rem wide, with
+  the width reserved whether or not an ad has loaded. Never inside the text, never between a
+  heading and its paragraph, never above the page's own heading.
+- The document order does not change for the wide layout: the content is first and the ad
+  second, so a screen reader reads the page and reaches the ad afterwards, and the ad adds no
+  tab stop of its own.
 - The label is a real heading, `Advertisement`, so a screen reader can find it by heading
   navigation and skip past it the same way.
 - Nothing sticky, floating, pop-up, interstitial or auto-playing, and no focus trap. It
@@ -136,9 +140,6 @@ What the ad does when it is on:
   loads. If the ad script fails, the region is removed rather than left as an empty box.
 - Pages listed in `ADS.skip` never carry one: the 404 page, the visitor counter, the
   redirect and the search results.
-
-`ad-preview.html` draws the box marked, so the layout can be checked without an ad in it.
-It is `noindex` and is not in the sitemap.
 
 ### Turning ads on, in order
 

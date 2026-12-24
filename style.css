@@ -633,6 +633,10 @@ html.text-xlarge { font-size: 175%; }
    does not jump when the ad loads. The label is a real heading: a screen reader
    finds it with heading navigation and can skip past it the same way. */
 
+/* The wrapper only exists while ads are on. On a phone it is a plain block:
+   the content, then the ad under it. */
+.ads-layout { display: block; }
+
 .ad-region {
   max-width: var(--page);
   margin: 0 auto;
@@ -665,18 +669,38 @@ html.text-xlarge { font-size: 175%; }
   .ad-slot { min-height: 15rem; }
 }
 
-/* The preview page draws the same box, marked, so the layout can be checked
-   without an ad in it. */
-.ad-preview .ad-slot {
-  border: 2px dashed var(--line);
-  background: var(--warn-bg);
-}
 
-.ad-placeholder {
-  margin: 0;
-  max-width: 28rem;
-  color: var(--muted);
-  text-align: center;
+/* ---------- wide screens: the ad as a left-hand column ----------
+   The column is a fixed width in the grid, so the space is reserved whether or
+   not an ad has loaded and the page cannot shift. The order in the document is
+   not changed: the content is still first, so a screen reader reads the page
+   and reaches the ad afterwards, and the ad adds no tab stop of its own.
+   Below 64rem the wrapper stays a plain block and the ad follows the content. */
+
+@media (min-width: 64rem) {
+  .ads-layout {
+    display: grid;
+    grid-template-columns: 17.5rem minmax(0, var(--page));
+    column-gap: var(--space-5);
+    justify-content: center;
+    align-items: start;
+  }
+
+  .ads-layout > main {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .ads-layout > .ad-region {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 0 var(--space-4);
+    align-self: start;
+  }
 }
 
 /* ---------- less motion, if the reader asked for less ---------- */

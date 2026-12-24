@@ -188,14 +188,20 @@
      so a screen reader can find it by heading navigation and skip it the same
      way. Nothing is sticky, floating, pop-up or auto-playing: the region
      scrolls with the page like any other block. The stylesheet reserves its
-     height, so the page does not move when the ad arrives. */
+     height, so the page does not move when the ad arrives.
+
+     On a wide screen the ad becomes a left-hand column beside the content. The
+     wrapper below keeps the HTML order: the main content is first and the ad
+     second, so a screen reader reads the page and reaches the ad afterwards,
+     even though the ad sits on the left. On a narrow screen the wrapper is a
+     plain block and the ad follows the content, as it does now. */
   var ADS = {
     enabled: false,
     client: '',   /* ca-pub-0000000000000000, once AdSense has approved the site */
     slot: '',     /* the data-ad-slot number of the responsive unit */
     /* Pages that must never carry an ad: the error page, the visitor counter,
        the redirect and the search results. */
-    skip: ['404.html', 'stats.html', 'rules.html', 'search.html', 'ad-preview.html']
+    skip: ['404.html', 'stats.html', 'rules.html', 'search.html']
   };
 
   function setupAds() {
@@ -228,7 +234,14 @@
     box.appendChild(unit);
     region.appendChild(label);
     region.appendChild(box);
-    main.parentNode.insertBefore(region, main.nextSibling);
+
+    /* The content first, the ad second, in the document. CSS puts the ad on the
+       left on a wide screen without moving either of them. */
+    var layout = document.createElement('div');
+    layout.className = 'ads-layout';
+    main.parentNode.insertBefore(layout, main);
+    layout.appendChild(main);
+    layout.appendChild(region);
 
     var script = document.createElement('script');
     script.async = true;
@@ -238,8 +251,12 @@
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     };
     script.onerror = function () {
-      /* No ad, no empty box: take the space back rather than leave a gap. */
+      /* No ad, no empty column: put the page back exactly as it was. */
       if (region.parentNode) region.parentNode.removeChild(region);
+      if (main.parentNode === layout && layout.parentNode) {
+        layout.parentNode.insertBefore(main, layout);
+        layout.parentNode.removeChild(layout);
+      }
     };
     document.head.appendChild(script);
   }
