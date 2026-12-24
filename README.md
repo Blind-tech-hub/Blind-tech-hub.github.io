@@ -18,7 +18,7 @@ build step to install. What is in the repository is exactly what is served.
 | `app-*.html` | One page per app: what it does, who it is for, version, size, package name, download |
 | `install.html` | How to install an APK from a browser, and what to do when Android refuses |
 | `tutorials.html` | Eight full step by step tutorials, each with an index link at the top of the page |
-| `tools.html` | Sixteen tools that run in the browser: clean text, count words, change case, find and replace, read text aloud, contrast check, keyboard help, lock text with a passphrase, make a tune, text to audio, make a password, make a QR code, shorten a link, braille, numbers to words, date and age |
+| `tools.html` | Twenty tools that run in the browser: clean text, count words, change case, find and replace, read text aloud, contrast check, keyboard help, lock text with a passphrase, make a tune, text to audio, make a password, make a QR code, shorten a link, braille, numbers to words, date and age |
 | `about.html`, `contact.html`, `search.html`, `404.html` | The rest of the site |
 | `style.css` | All the styling: one type scale, one spacing scale, large text and dark mode |
 | `site.js` | The core every page loads: the reading options, the site search and the private visitor counter |

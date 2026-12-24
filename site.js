@@ -251,8 +251,8 @@
     tools: {
       href: 'tools.html',
       kicker: 'Tools in the browser',
-      headline: 'Sixteen tools that need no install',
-      line: 'Clean text, count words, make a password, read a PDF. All in the browser.',
+      headline: 'Tools that run in the browser',
+      line: 'Clean text, count words, make a password, read a PDF. No install, nothing sent.',
       cta: 'Open the tools page'
     }
   };
