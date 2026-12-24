@@ -27,6 +27,7 @@ build step to install. What is in the repository is exactly what is served.
 | `search-index.js` | The list the site search reads, loaded only by the search page |
 | `apps.json` | The list of apps: name, version, package, size, and the words used on the cards and pages |
 | `sitemap.xml`, `robots.txt` | For search engines |
+| `ad-preview.html` | Ad placement preview, `noindex`: where the ad sits and how it reads with a screen reader |
 | `*.apk` | The app builds themselves, the same files the download buttons serve |
 
 ## The reading options
@@ -105,6 +106,44 @@ Edit the files and push. Every page is plain HTML and can be edited directly; if
 There is no password and no admin page. Nothing on this site writes to it except a person
 editing these files.
 
+## Advertising (switched off)
+
+The site is ready to carry ads and carries none today. The switch is one object at the top
+of the ads section in `site.js`:
+
+```js
+var ADS = {
+  enabled: false,   // the switch
+  client: '',       // ca-pub-... from AdSense
+  slot: '',         // the data-ad-slot number of the responsive ad unit
+  skip: ['404.html', 'stats.html', 'rules.html', 'search.html', 'ad-preview.html']
+};
+```
+
+While `enabled` is false nothing else runs: no ad script is fetched, no container is added,
+and every page reads exactly as it did before ads existed. To switch them on, put the
+publisher ID and the ad unit number in, set `enabled` to true, and commit.
+
+What the ad does when it is on:
+
+- One region per page, after `</main>` and before the footer. Never inside the text, never
+  between a heading and its paragraph, never above the page's own heading.
+- The label is a real heading, `Advertisement`, so a screen reader can find it by heading
+  navigation and skip past it the same way.
+- Nothing sticky, floating, pop-up, interstitial or auto-playing, and no focus trap. It
+  scrolls with the page like any other block.
+- `.ad-slot` in `style.css` reserves the height, so the page does not move when the ad
+  loads. If the ad script fails, the region is removed rather than left as an empty box.
+- Pages listed in `ADS.skip` never carry one: the 404 page, the visitor counter, the
+  redirect and the search results.
+
+`ad-preview.html` draws the box marked, so the layout can be checked without an ad in it.
+It is `noindex` and is not in the sitemap.
+
+The privacy page and the cookies page both describe advertising and both say plainly that
+it is switched off today. Flipping the switch means changing that wording in the same
+commit, and that is the whole of the change: two sentences on each page.
+
 ## Running it locally
 
 There is nothing to install. Clone the repository and open `index.html`, or serve the
@@ -120,9 +159,11 @@ Then open <http://localhost:8000/>. Any static file server works; no build step 
 
 ## What is not in this repository
 
-- **No analytics, no cookies, no tracking, and no third party requests** from any page.
-  The tools run in the browser, apart from text to audio and the link shortener, which
-  send what you give them to the FileSaathi bot described on the tools page.
+- **No analytics, no cookies and no tracking of the site's own, and no third party requests
+  of its own** from any page. The tools run in the browser, apart from text to audio and
+  the link shortener, which send what you give them to the FileSaathi bot described on the
+  tools page. Ads are switched off; when they are on, Google's ad code is the one other
+  third party a page loads.
 - **The FileSaathi bot is not here.** It is a separate service at
   <https://filesaathi-bot.vercel.app> that speaks text with Microsoft voices and shortens
   links. The site only calls it, and the tools say so on the page.

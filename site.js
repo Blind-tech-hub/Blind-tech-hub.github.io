@@ -173,6 +173,79 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
   else setup();
 
+  /* ---------- ads ----------
+     The switch for advertising, and the only code on the site that runs an ad.
+
+     Ads are off. `enabled: false` is the whole switch: while it is false,
+     nothing below runs, no ad script is fetched, no container is added, and
+     every page reads exactly as it did before ads existed. To turn them on, set
+     enabled to true and paste the AdSense publisher ID into client and the ad
+     unit number into slot. The steps are written down in README.md.
+
+     Where the ad goes, and why: one region, after the main content and before
+     the footer. Never inside a paragraph, never between a heading and its
+     paragraph, never above the page's own heading. The label is a real heading,
+     so a screen reader can find it by heading navigation and skip it the same
+     way. Nothing is sticky, floating, pop-up or auto-playing: the region
+     scrolls with the page like any other block. The stylesheet reserves its
+     height, so the page does not move when the ad arrives. */
+  var ADS = {
+    enabled: false,
+    client: '',   /* ca-pub-0000000000000000, once AdSense has approved the site */
+    slot: '',     /* the data-ad-slot number of the responsive unit */
+    /* Pages that must never carry an ad: the error page, the visitor counter,
+       the redirect and the search results. */
+    skip: ['404.html', 'stats.html', 'rules.html', 'search.html', 'ad-preview.html']
+  };
+
+  function setupAds() {
+    if (!ADS.enabled || !ADS.client || !ADS.slot) return;
+    var page = window.location.pathname.replace(/\/$/, '/index.html').split('/').pop();
+    if (ADS.skip.indexOf(page) !== -1) return;
+    var main = document.getElementById('main');
+    if (!main || !main.parentNode) return;
+
+    var region = document.createElement('aside');
+    region.className = 'ad-region';
+    region.setAttribute('aria-labelledby', 'advertisement');
+
+    var label = document.createElement('h2');
+    label.className = 'ad-label';
+    label.id = 'advertisement';
+    label.textContent = 'Advertisement';
+
+    var box = document.createElement('div');
+    box.className = 'ad-slot';
+
+    var unit = document.createElement('ins');
+    unit.className = 'adsbygoogle';
+    unit.style.display = 'block';
+    unit.setAttribute('data-ad-client', ADS.client);
+    unit.setAttribute('data-ad-slot', ADS.slot);
+    unit.setAttribute('data-ad-format', 'auto');
+    unit.setAttribute('data-full-width-responsive', 'true');
+
+    box.appendChild(unit);
+    region.appendChild(label);
+    region.appendChild(box);
+    main.parentNode.insertBefore(region, main.nextSibling);
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADS.client);
+    script.onload = function () {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    };
+    script.onerror = function () {
+      /* No ad, no empty box: take the space back rather than leave a gap. */
+      if (region.parentNode) region.parentNode.removeChild(region);
+    };
+    document.head.appendChild(script);
+  }
+
+  setupAds();
+
   /* ---------- private visitor counter ----------
      Nothing here is visible on the page. Two counts live on a free counter API:
      "views" for every page load, "devices" for a browser that has never been

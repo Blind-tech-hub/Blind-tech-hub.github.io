@@ -626,6 +626,59 @@ html.text-xlarge { font-size: 175%; }
   .nav a { padding: 0.45rem 0.7rem; }
 }
 
+
+/* ---------- ads ----------
+   One ad region, after the main content and before the footer. The box is
+   drawn whether or not an ad arrives, and its height is reserved, so the page
+   does not jump when the ad loads. The label is a real heading: a screen reader
+   finds it with heading navigation and can skip past it the same way. */
+
+.ad-region {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-6);
+  box-sizing: border-box;
+}
+
+.ad-label {
+  margin: 0 0 var(--space-2);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 17.5rem;   /* the space a 300 by 280 ad needs, held before it loads */
+  overflow: hidden;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+@media (max-width: 40rem) {
+  .ad-slot { min-height: 15rem; }
+}
+
+/* The preview page draws the same box, marked, so the layout can be checked
+   without an ad in it. */
+.ad-preview .ad-slot {
+  border: 2px dashed var(--line);
+  background: var(--warn-bg);
+}
+
+.ad-placeholder {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ---------- less motion, if the reader asked for less ---------- */
 
 @media (prefers-reduced-motion: reduce) {
