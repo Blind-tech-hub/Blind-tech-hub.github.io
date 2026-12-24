@@ -140,6 +140,28 @@ What the ad does when it is on:
 `ad-preview.html` draws the box marked, so the layout can be checked without an ad in it.
 It is `noindex` and is not in the sitemap.
 
+### Turning ads on, in order
+
+1. AdSense account: sign up at <https://adsense.google.com/> with the Google account that
+   should be paid, and give the payment and tax details. That step is a person's, not a
+   script's.
+2. Add the site in AdSense (Sites, then add `blind-tech-hub.github.io`) and wait for review.
+   Approval is Google's decision, not a formality.
+3. When AdSense shows the publisher ID, add `ads.txt` at the root of this repository, one
+   line, with that ID in place of the zeros:
+
+   ```
+   google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+   ```
+
+   It is also the simplest way to prove the site is yours, and it stops anyone else
+   claiming the site's ad space.
+4. Make one ad unit in AdSense (display, responsive) and take its number.
+5. Put the publisher ID and that number into `ADS` in `site.js`, set `enabled: true`, and
+   change the "switched off today" wording on the privacy and cookies pages. One commit.
+6. For readers in the EEA, the UK and Switzerland, Google requires a consent message set up
+   in AdSense under Privacy and messaging. Do that before ads run there.
+
 The privacy page and the cookies page both describe advertising and both say plainly that
 it is switched off today. Flipping the switch means changing that wording in the same
 commit, and that is the whole of the change: two sentences on each page.
