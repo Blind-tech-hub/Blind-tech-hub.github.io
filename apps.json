@@ -1,29 +1,6 @@
 {
   "apps": [
     {
-      "slug": "audio-arena",
-      "name": "Audio Arena",
-      "what": "An audio-only arena shooter you play entirely by ear, built for blind players.",
-      "who": "For blind and low vision players who want a game they can play entirely by ear, on a phone, with nothing to see.",
-      "want": "You want a game built for playing by ear",
-      "version": "1.0",
-      "versionCode": 1,
-      "package": "com.blindtechhub.audioarena",
-      "size": 550457,
-      "minSdk": 21,
-      "android": "Android 5.0 or later",
-      "apk": "AudioArena_1.0_universal.apk",
-      "does": [
-        "An arena shooter played by ear, with nothing that has to be looked at.",
-        "Its own sounds for a pistol, a rifle, a shotgun and a submachine gun, plus hits, reloads, ricochets and spent shells dropping.",
-        "One universal build with no native parts, so it runs on 32-bit and 64-bit phones."
-      ],
-      "news": [
-        "First public build on this site."
-      ],
-      "warn": ""
-    },
-    {
       "slug": "blind-tech-hub",
       "name": "Blind Tech Hub",
       "what": "One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more.",

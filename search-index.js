@@ -30,11 +30,6 @@ window.BTH_SEARCH = [
     "text": "Blind Tech Hub 1.0 25.8 MB Android 8.0 com.blindtechhub.blindtechhub One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more. download install"
   },
   {
-    "title": "Audio Arena",
-    "url": "app-audio-arena.html",
-    "text": "Audio Arena 1.0 537 KB Android 5.0 com.blindtechhub.audioarena An audio-only arena shooter you play entirely by ear, built for blind players. download install game"
-  },
-  {
     "title": "Ultra Screen Recorder",
     "url": "app-ultra-screen-recorder.html",
     "text": "Ultra Screen Recorder 1.0 9.5 MB Android 8.0 com.blindtechhub.ultrascreenrecorder A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button. download install"
