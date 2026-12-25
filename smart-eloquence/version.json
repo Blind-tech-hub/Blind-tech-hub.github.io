@@ -1,10 +1,10 @@
 {
-  "versionCode": 11,
+  "versionCode": 12,
   "versionName": "1.2",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "size_bytes": 27525893,
-  "md5": "06377e38083fb1e62e16b982770d030c",
+  "md5": "536c73cced483a5bccf7f4fa53857105",
   "notes": [
     "New engine build for both processors, so one file covers 32 and 64 bit phones.",
     "Speech no longer stops in the middle of a page: the engine now runs as a foreground service, so Android cannot close it while it is idle.",
@@ -13,7 +13,8 @@
     "Breathiness is gone from the voice. Pitch is unchanged.",
     "Only speed, pitch and volume are on sliders now.",
     "Check update reads this page directly, so it answers in one tap.",
-    "Everything says Smart Eloquence now; the open source notices are on their own screen."
+    "Everything says Smart Eloquence now; the open source notices are on their own screen.",
+    "What's new is now one control that opens and closes the notes on the update screen."
   ],
   "whats_new": [
     "New engine build for both processors, so one file covers 32 and 64 bit phones.",
@@ -23,7 +24,8 @@
     "Breathiness is gone from the voice. Pitch is unchanged.",
     "Only speed, pitch and volume are on sliders now.",
     "Check update reads this page directly, so it answers in one tap.",
-    "Everything says Smart Eloquence now; the open source notices are on their own screen."
+    "Everything says Smart Eloquence now; the open source notices are on their own screen.",
+    "What's new is now one control that opens and closes the notes on the update screen."
   ],
   "updated": "2026-12-25",
   "last_updated": "2026-12-25",
