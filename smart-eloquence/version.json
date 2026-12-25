@@ -1,13 +1,31 @@
 {
-  "versionCode": 4,
-  "versionName": "1.1",
-  "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
-  "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.1.apk",
-  "size_bytes": 25519348,
-  "md5": "9ae89cba1bb1d66aa8a6607ebe0d54f1",
-  "notes": ["Install now works: the app asks for the permission Android needs and says what to expect.", "Check update answers every time, and retries after a failed check.", "Short forms are spelled correctly.", "No more double speech."],
-  "whats_new": ["Install now works: the app asks for the permission Android needs and says what to expect.", "Check update answers every time, and retries after a failed check.", "Short forms are spelled correctly.", "No more double speech."],
-  "updated": "2026-12-21",
-  "last_updated": "2026-12-21",
-  "released": "2026-12-21"
+  "versionCode": 11,
+  "versionName": "1.2",
+  "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
+  "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
+  "size_bytes": 27525893,
+  "md5": "06377e38083fb1e62e16b982770d030c",
+  "notes": [
+    "New engine build for both processors, so one file covers 32 and 64 bit phones.",
+    "Speech no longer stops in the middle of a page: the engine now runs as a foreground service, so Android cannot close it while it is idle.",
+    "Battery optimisation and auto start help for ColorOS, HyperOS and MIUI phones.",
+    "Audio optimisation is back, and the output is cleaner: 22.05 kHz, no rumble, no clipping.",
+    "Breathiness is gone from the voice. Pitch is unchanged.",
+    "Only speed, pitch and volume are on sliders now.",
+    "Check update reads this page directly, so it answers in one tap.",
+    "Everything says Smart Eloquence now; the open source notices are on their own screen."
+  ],
+  "whats_new": [
+    "New engine build for both processors, so one file covers 32 and 64 bit phones.",
+    "Speech no longer stops in the middle of a page: the engine now runs as a foreground service, so Android cannot close it while it is idle.",
+    "Battery optimisation and auto start help for ColorOS, HyperOS and MIUI phones.",
+    "Audio optimisation is back, and the output is cleaner: 22.05 kHz, no rumble, no clipping.",
+    "Breathiness is gone from the voice. Pitch is unchanged.",
+    "Only speed, pitch and volume are on sliders now.",
+    "Check update reads this page directly, so it answers in one tap.",
+    "Everything says Smart Eloquence now; the open source notices are on their own screen."
+  ],
+  "updated": "2026-12-25",
+  "last_updated": "2026-12-25",
+  "released": "2026-12-25"
 }
