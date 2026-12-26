@@ -190,6 +190,11 @@ window.BTH_SEARCH = [
     "text": "read the text in a photo picture camera ocr scan page sign words english copy hear it read aloud tool"
   },
   {
+    "title": "GK Hindi Library",
+    "url": "gk-hindi-library.html",
+    "text": "gk hindi library general knowledge audio topics jieshuo screen reader 75 article सामान्य ज्ञान हिंदी ऑडियो"
+  },
+  {
     "title": "Search",
     "url": "search.html",
     "text": "search site find page"
