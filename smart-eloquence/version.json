@@ -1,10 +1,10 @@
 {
-  "versionCode": 14,
+  "versionCode": 15,
   "versionName": "1.2",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "size_bytes": 27525893,
-  "md5": "c5c6b3176da42290d2973d2ab2ba979804d3f4f6f6e720f055127c5fc3587495",
+  "md5": "02ea889bc73e1557cd1986ca641f8de303011cf63ba7a856acb21e687e5221da",
   "notes": [
     "New engine build for both processors, so one file covers 32 and 64 bit phones.",
     "Speech no longer stops in the middle of a page: the engine now runs as a foreground service, so Android cannot close it while it is idle.",
@@ -16,7 +16,8 @@
     "Everything says Smart Eloquence now; the open source notices are on their own screen.",
     "What's new is now one control that opens and closes the notes on the update screen.",
     "Louder and cleaner: the engine runs at full volume and the output is normalised and limited without clipping.",
-    "Buzzing in the voice fixed: the output stage no longer adds distortion."
+    "Buzzing in the voice fixed: the output stage no longer adds distortion.",
+    "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
   "whats_new": [
     "New engine build for both processors, so one file covers 32 and 64 bit phones.",
@@ -29,7 +30,8 @@
     "Everything says Smart Eloquence now; the open source notices are on their own screen.",
     "What's new is now one control that opens and closes the notes on the update screen.",
     "Louder and cleaner: the engine runs at full volume and the output is normalised and limited without clipping.",
-    "Buzzing in the voice fixed: the output stage no longer adds distortion."
+    "Buzzing in the voice fixed: the output stage no longer adds distortion.",
+    "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
   "updated": "2026-12-25",
   "last_updated": "2026-12-25",
