@@ -1,11 +1,15 @@
 {
-  "versionCode": 15,
+  "versionCode": 16,
   "versionName": "1.2",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
-  "size_bytes": 27525893,
-  "md5": "02ea889bc73e1557cd1986ca641f8de303011cf63ba7a856acb21e687e5221da",
+  "size_bytes": 27546373,
+  "md5": "0fb53aee740dc20e50d4c5ea8162a218",
   "notes": [
+    "Settings is now a list of sections: Voices, Rate and pitch, Speech behaviour, Punctuation, Numbers, Dictionaries, Audio output, Background and stability, Updates. Tap a section to open it, and its name sits at the top of the screen with a Back row right under it.",
+    "Every section is one screen, so a screen reader reads nine lines instead of one long page.",
+    "Test this voice: a new row in Voices speaks a sample without leaving the section.",
+    "The title bar now shows which section you are in.",
     "New engine build for both processors, so one file covers 32 and 64 bit phones.",
     "Speech no longer stops in the middle of a page: the engine now runs as a foreground service, so Android cannot close it while it is idle.",
     "Battery optimisation and auto start help for ColorOS, HyperOS and MIUI phones.",
@@ -20,6 +24,10 @@
     "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
   "whats_new": [
+    "Settings is now a list of sections: Voices, Rate and pitch, Speech behaviour, Punctuation, Numbers, Dictionaries, Audio output, Background and stability, Updates. Tap a section to open it, and its name sits at the top of the screen with a Back row right under it.",
+    "Every section is one screen, so a screen reader reads nine lines instead of one long page.",
+    "Test this voice: a new row in Voices speaks a sample without leaving the section.",
+    "The title bar now shows which section you are in.",
     "New engine build for both processors, so one file covers 32 and 64 bit phones.",
     "Speech no longer stops in the middle of a page: the engine now runs as a foreground service, so Android cannot close it while it is idle.",
     "Battery optimisation and auto start help for ColorOS, HyperOS and MIUI phones.",
@@ -33,7 +41,7 @@
     "Buzzing in the voice fixed: the output stage no longer adds distortion.",
     "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
-  "updated": "2026-12-25",
-  "last_updated": "2026-12-25",
+  "updated": "2026-12-28",
+  "last_updated": "2026-12-28",
   "released": "2026-12-25"
 }
