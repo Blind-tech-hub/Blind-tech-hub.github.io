@@ -1,11 +1,12 @@
 {
-  "versionCode": 17,
+  "versionCode": 18,
   "versionName": "1.2",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "size_bytes": 27546373,
-  "md5": "c09f6de21c6b882ede1df13a60fcf318",
+  "md5": "750937568f08705481690445bdf522e2",
   "notes": [
+    "Fixed the crash on opening the app: a settings migration ran before the settings store existed, so the app stopped as soon as it started. Every stored value now has a default, and every migration is wrapped so it can never stop the app.",
     "The app's name is now the first thing on the settings screen, read as a heading, with nothing repeating it at the bottom.",
     "Each voice keeps its own rate now, as well as its own pitch, so a voice can be slow for one thing and quick for another.",
     "New: Use this rate and pitch for every voice, one row that copies the voice in front of you to the other seven.",
@@ -30,6 +31,7 @@
     "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
   "whats_new": [
+    "Fixed the crash on opening the app: a settings migration ran before the settings store existed, so the app stopped as soon as it started. Every stored value now has a default, and every migration is wrapped so it can never stop the app.",
     "The app's name is now the first thing on the settings screen, read as a heading, with nothing repeating it at the bottom.",
     "Each voice keeps its own rate now, as well as its own pitch, so a voice can be slow for one thing and quick for another.",
     "New: Use this rate and pitch for every voice, one row that copies the voice in front of you to the other seven.",
