@@ -1,11 +1,15 @@
 {
-  "versionCode": 16,
+  "versionCode": 17,
   "versionName": "1.2",
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "size_bytes": 27546373,
-  "md5": "14d76b4e0884015abd5e20a6914b6572",
+  "md5": "c09f6de21c6b882ede1df13a60fcf318",
   "notes": [
+    "The app's name is now the first thing on the settings screen, read as a heading, with nothing repeating it at the bottom.",
+    "Each voice keeps its own rate now, as well as its own pitch, so a voice can be slow for one thing and quick for another.",
+    "New: Use this rate and pitch for every voice, one row that copies the voice in front of you to the other seven.",
+    "New: Next voice in the speech engine's notification, so a voice can be changed without opening the app. The notification shows which voice is in use, and tapping it opens the settings.",
     "Opening a section always starts at its top, so its name and Back are never left above the screen.",
     "System Back closes a section and returns to the list instead of leaving the app.",
     "Settings is now a list of sections: Voices, Rate and pitch, Speech behaviour, Punctuation, Numbers, Dictionaries, Audio output, Background and stability, Updates. Tap a section to open it, and its name sits at the top of the screen with a Back row right under it.",
@@ -26,6 +30,10 @@
     "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
   "whats_new": [
+    "The app's name is now the first thing on the settings screen, read as a heading, with nothing repeating it at the bottom.",
+    "Each voice keeps its own rate now, as well as its own pitch, so a voice can be slow for one thing and quick for another.",
+    "New: Use this rate and pitch for every voice, one row that copies the voice in front of you to the other seven.",
+    "New: Next voice in the speech engine's notification, so a voice can be changed without opening the app. The notification shows which voice is in use, and tapping it opens the settings.",
     "Opening a section always starts at its top, so its name and Back are never left above the screen.",
     "System Back closes a section and returns to the list instead of leaving the app.",
     "Settings is now a list of sections: Voices, Rate and pitch, Speech behaviour, Punctuation, Numbers, Dictionaries, Audio output, Background and stability, Updates. Tap a section to open it, and its name sits at the top of the screen with a Back row right under it.",
