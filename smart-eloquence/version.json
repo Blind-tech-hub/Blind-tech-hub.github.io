@@ -4,8 +4,10 @@
   "apkUrl": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "apk_url": "https://blind-tech-hub.github.io/smart-eloquence/SmartEloquence_1.2_universal.apk",
   "size_bytes": 27546373,
-  "md5": "0fb53aee740dc20e50d4c5ea8162a218",
+  "md5": "14d76b4e0884015abd5e20a6914b6572",
   "notes": [
+    "Opening a section always starts at its top, so its name and Back are never left above the screen.",
+    "System Back closes a section and returns to the list instead of leaving the app.",
     "Settings is now a list of sections: Voices, Rate and pitch, Speech behaviour, Punctuation, Numbers, Dictionaries, Audio output, Background and stability, Updates. Tap a section to open it, and its name sits at the top of the screen with a Back row right under it.",
     "Every section is one screen, so a screen reader reads nine lines instead of one long page.",
     "Test this voice: a new row in Voices speaks a sample without leaving the section.",
@@ -24,6 +26,8 @@
     "Bug sweep: the saved sample rate now moves to the better default, the engine comes back after a reboot, and a refused piece is retried."
   ],
   "whats_new": [
+    "Opening a section always starts at its top, so its name and Back are never left above the screen.",
+    "System Back closes a section and returns to the list instead of leaving the app.",
     "Settings is now a list of sections: Voices, Rate and pitch, Speech behaviour, Punctuation, Numbers, Dictionaries, Audio output, Background and stability, Updates. Tap a section to open it, and its name sits at the top of the screen with a Back row right under it.",
     "Every section is one screen, so a screen reader reads nine lines instead of one long page.",
     "Test this voice: a new row in Voices speaks a sample without leaving the section.",
