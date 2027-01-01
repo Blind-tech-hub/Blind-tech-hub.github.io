@@ -20,7 +20,7 @@ h1{font-size:2rem;margin:0 0 8px;letter-spacing:.5px}
 #slot{color:#7fd1ff;font-weight:600}
 .row{display:flex;flex-wrap:wrap;justify-content:center}
 button{font-size:1.35rem;padding:20px 40px;margin:8px;border-radius:14px;border:2px solid #2a6df4;
-       background:#2a6df4;color:#fff;font-weight:700;min-width:190px;cursor:pointer}
+ background:#2a6df4;color:#fff;font-weight:700;min-width:190px;cursor:pointer}
 button.secondary{background:transparent;color:#cfd6df;border-color:#3a4250}
 button:focus-visible{outline:4px solid #ffd400;outline-offset:3px}
 footer{margin-top:30px;color:#7b8492;font-size:.9rem;max-width:40ch;line-height:1.5}
@@ -42,8 +42,8 @@ footer{margin-top:30px;color:#7b8492;font-size:.9rem;max-width:40ch;line-height:
 <p id="now" aria-live="polite">Press Play to join the programme that is on air now.</p>
 <p id="state" aria-live="polite"></p>
 <div class="row">
-  <button id="play" type="button">Play</button>
-  <button id="stop" type="button" class="secondary">Stop</button>
+ <button id="play" type="button">Play</button>
+ <button id="stop" type="button" class="secondary">Stop</button>
 </div>
 </main>
 <footer><p>Every song and story here is free to play: Creative Commons and public domain. Nothing commercial.</p><p>Blind Tech Hub Radio is part of <a href="/">Blind Tech Hub</a>.</p></footer>
@@ -69,7 +69,7 @@ function showNow(slot,k){
 function nextIndex(){
   const s=SCHEDULE[slotIdx]; let k=itemIdx+1;
   if(k>=s.items.length){ let j=(slotIdx+1)%SCHEDULE.length, guard=0;
-    while((SCHEDULE[j].off||SCHEDULE[j].items.length===0) && guard<SCHEDULE.length){ j=(j+1)%SCHEDULE.length; guard++; }
+ while((SCHEDULE[j].off||SCHEDULE[j].items.length===0) && guard<SCHEDULE.length){ j=(j+1)%SCHEDULE.length; guard++; }
     return {slot:j,k:0}; }
   return {slot:slotIdx,k:k};
 }
@@ -82,53 +82,53 @@ function playAt(slot,k,off){
   slotIdx=slot; itemIdx=k;
   const s=SCHEDULE[slot];
   if(s.off||!s.items.length){ playing=false; say('<span id="slot">'+s.name+'</span><br>The station is off air. Back at 6 AM.'); state(''); return; }
-  const it=s.items[k];
-  cur.src=it.u; cur.currentTime=off||0;
-  showNow(slot,k);
-  state('Loading. It starts in a moment.');
-  playing=true; document.getElementById('play').textContent='Playing';
-  const p=cur.play();
-  if(p&&p.catch) p.catch(function(){ state('Tap Play once more to allow sound.'); });
-  primeNext();
+ const it=s.items[k];
+ cur.src=it.u; cur.currentTime=off||0;
+ showNow(slot,k);
+ state('Loading. It starts in a moment.');
+ playing=true; document.getElementById('play').textContent='Playing';
+ const p=cur.play();
+ if(p&&p.catch) p.catch(function(){ state('Tap Play once more to allow sound.'); });
+ primeNext();
 }
 function swap(){
-  const t=cur; cur=nxt; nxt=t;
-  const k=cur._k, sl=cur._slot;
-  if(sl===undefined){ advance(); return; }
-  slotIdx=sl; itemIdx=k;
-  showNow(slotIdx,itemIdx);
-  state('');
-  playing=true;
-  cur.play().catch(function(){});
-  primeNext();
+ const t=cur; cur=nxt; nxt=t;
+ const k=cur._k, sl=cur._slot;
+ if(sl===undefined){ advance(); return; }
+ slotIdx=sl; itemIdx=k;
+ showNow(slotIdx,itemIdx);
+ state('');
+ playing=true;
+ cur.play().catch(function(){});
+ primeNext();
 }
 function advance(){ const n=nextIndex(); playAt(n.slot,n.k,0); }
 function attach(el){
-  el.addEventListener('ended',function(){ if(playing && el===cur) swap(); });
-  el.addEventListener('error',function(){ if(playing && el===cur) advance(); });
-  el.addEventListener('playing',function(){ if(el===cur){ state(''); showNow(slotIdx,itemIdx); } });
-  el.addEventListener('waiting',function(){ if(el===cur) state('Buffering. It will continue in a moment.'); });
+ el.addEventListener('ended',function(){ if(playing && el===cur) swap(); });
+ el.addEventListener('error',function(){ if(playing && el===cur) advance(); });
+ el.addEventListener('playing',function(){ if(el===cur){ state(''); showNow(slotIdx,itemIdx); } });
+ el.addEventListener('waiting',function(){ if(el===cur) state('Buffering. It will continue in a moment.'); });
 }
 attach(A); attach(B);
 
 document.getElementById('play').addEventListener('click',function(){
-  if(!started){ started=true; const i=slotFor(istNow()); const p=posInSlot(i); playAt(i,p.k,p.off); }
-  else {
-    playing=true;
-    cur.play().catch(function(){});
-    document.getElementById('play').textContent='Playing';
-    showNow(slotIdx,itemIdx);
-  }
+ if(!started){ started=true; const i=slotFor(istNow()); const p=posInSlot(i); playAt(i,p.k,p.off); }
+ else {
+ playing=true;
+ cur.play().catch(function(){});
+ document.getElementById('play').textContent='Playing';
+ showNow(slotIdx,itemIdx);
+ }
 });
 document.getElementById('stop').addEventListener('click',function(){
-  playing=false; cur.pause(); nxt.pause();
-  document.getElementById('play').textContent='Play';
-  say('Stopped. Press Play to rejoin the programme.'); state('');
+ playing=false; cur.pause(); nxt.pause();
+ document.getElementById('play').textContent='Play';
+ say('Stopped. Press Play to rejoin the programme.'); state('');
 });
 (function init(){
-  const i=slotFor(istNow()); const s=SCHEDULE[i];
-  if(s.off) say('<span id="slot">'+s.name+'</span><br>The station is off air. Back at 6 AM.');
-  else say('On air now: <span id="slot">'+s.name+'</span><br>Press Play to join from where it is.');
+ const i=slotFor(istNow()); const s=SCHEDULE[i];
+ if(s.off) say('<span id="slot">'+s.name+'</span><br>The station is off air. Back at 6 AM.');
+ else say('On air now: <span id="slot">'+s.name+'</span><br>Press Play to join from where it is.');
 })();
 </script>
 <script src="/auth.js" defer></script>
