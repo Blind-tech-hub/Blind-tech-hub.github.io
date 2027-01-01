@@ -789,3 +789,37 @@ html.text-xlarge { font-size: 175%; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- the sign-in gate and the account bar ---------- */
+
+.gate { margin-bottom: var(--space-5); }
+.gate h3 { margin-top: var(--space-4); }
+.gate .check {
+  display: block;
+  margin: var(--space-3) 0;
+  font-weight: 600;
+}
+.gate #gate-agree { margin-top: var(--space-2); }
+.gate #gate-google-button { margin: var(--space-3) 0; min-height: 44px; }
+.account-bar {
+  margin: var(--space-2) 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.account-bar .account-name { margin-right: var(--space-1); }
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-button:hover, .link-button:focus-visible { text-decoration-thickness: 2px; }
+.profile-picture {
+  border-radius: 50%;
+  display: block;
+  max-width: 96px;
+  height: auto;
+}

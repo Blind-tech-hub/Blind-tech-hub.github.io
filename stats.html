@@ -83,6 +83,14 @@ try {
 <dt>Unique devices</dt>
 <dd id="devices">not read yet</dd>
 </div>
+<div>
+<dt>Google sign-ins</dt>
+<dd id="signins">not read yet</dd>
+</div>
+<div>
+<dt>Browsers that have signed in</dt>
+<dd id="people">not read yet</dd>
+</div>
 </dl>
 <p id="read-at" class="hint"></p>
 <p><button type="button" id="refresh">Read the counts again</button></p>
@@ -121,6 +129,8 @@ try {
   var statsHeading = document.getElementById('stats-h');
   var viewsEl = document.getElementById('views');
   var devicesEl = document.getElementById('devices');
+  var signinsEl = document.getElementById('signins');
+  var peopleEl = document.getElementById('people');
   var readAtEl = document.getElementById('read-at');
   var statusEl = document.getElementById('stats-status');
   var refreshBtn = document.getElementById('refresh');
@@ -145,12 +155,18 @@ try {
     statusEl.textContent = 'Reading the counts.';
     var viewsUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/views';
     var devicesUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/devices';
+    var signinsUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/signins';
+    var peopleUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/people';
     Promise.all([
       fetch(viewsUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }),
-      fetch(devicesUrl, { cache: 'no-store' }).then(function (r) { return r.json(); })
+      fetch(devicesUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      fetch(signinsUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      fetch(peopleUrl, { cache: 'no-store' }).then(function (r) { return r.json(); })
     ]).then(function (results) {
       viewsEl.textContent = count(results[0].value);
       devicesEl.textContent = count(results[1].value);
+      signinsEl.textContent = count(results[2].value);
+      peopleEl.textContent = count(results[3].value);
       var now = new Date();
       readAtEl.textContent = 'Read at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
         ' on ' + now.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
@@ -179,5 +195,6 @@ try {
 }());
 </script>
 <script src="site.js" defer></script>
+<script src="auth.js" defer></script>
 </body>
 </html>

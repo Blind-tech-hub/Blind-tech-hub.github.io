@@ -1,0 +1,239 @@
+/* Blind Tech Hub: the sign-in gate.
+   Every page except the tutorials and the private stats page asks the visitor
+   to accept the terms and sign in with Google before the page is shown.
+
+   What this is, plainly: the check runs in the visitor's own browser. It keeps
+   an honest visitor to the steps, and it is not a lock: anything in the page
+   can be read by anyone who knows how. Nothing private belongs behind it.
+
+   Nothing is stored on a server of ours. The name, email, picture address and
+   Google account id stay in this browser's local storage. The only things sent
+   anywhere are two anonymous counts, the same counter service the site
+   already uses for page views. */
+(function () {
+  'use strict';
+
+  var CLIENT_ID = '272518920989-58sg50rtq5t3frercml1b2tj2pjq6hat.apps.googleusercontent.com';
+  var NS = 'blind-tech-hub';
+  var STORE = 'bth-account';
+  var TERMS = 'bth-terms';
+  var COUNTED = 'bth-counted-signin';
+  var TERMS_VERSION = '2027-01-01';
+
+  var path = (window.location.pathname || '').toLowerCase();
+  /* Pages that never ask for a sign-in. */
+  if (/\/(tutorials|stats)\.html$/.test(path)) return;
+  /* The 404 page keeps its links usable. */
+  if (/\/404\.html$/.test(path)) return;
+
+  function read(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+  }
+  function drop(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function account() {
+    var raw = read(STORE);
+    if (!raw) return null;
+    try {
+      var data = JSON.parse(raw);
+      if (data && data.email) return data;
+    } catch (e) {}
+    return null;
+  }
+
+  function termsAccepted() {
+    return read(TERMS) === TERMS_VERSION;
+  }
+
+  function bump(key) {
+    try {
+      fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + key, { mode: 'cors', cache: 'no-store', credentials: 'omit', keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function decodeIdToken(token) {
+    var part = String(token || '').split('.')[1];
+    if (!part) return null;
+    var base = part.replace(/-/g, '+').replace(/_/g, '/');
+    while (base.length % 4) base += '=';
+    try {
+      var bytes = Uint8Array.from(window.atob(base), function (c) { return c.charCodeAt(0); });
+      return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function element(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (name) {
+      if (name === 'class') node.className = attrs[name];
+      else node.setAttribute(name, attrs[name]);
+    });
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  var hidden = [];
+
+  function hidePage(main) {
+    Array.prototype.forEach.call(main.children, function (child) {
+      if (child.tagName === 'H1') return;
+      if (child.hasAttribute('data-gate')) return;
+      if (child.hidden) return;
+      child.hidden = true;
+      hidden.push(child);
+    });
+  }
+
+  function showPage() {
+    hidden.forEach(function (node) { node.hidden = false; });
+    hidden = [];
+  }
+
+  function accountBar(who) {
+    var banner = document.querySelector('.banner-inner');
+    if (!banner || document.getElementById('account-bar')) return;
+    var bar = element('p', { class: 'account-bar', id: 'account-bar' });
+    bar.appendChild(element('span', { class: 'account-name' }, 'Signed in as ' + (who.name || who.email) + '. '));
+    var profile = element('a', { href: 'profile.html' }, 'Your profile');
+    bar.appendChild(profile);
+    bar.appendChild(document.createTextNode(' '));
+    var out = element('button', { type: 'button', class: 'link-button', id: 'account-signout' }, 'Sign out');
+    bar.appendChild(out);
+    banner.appendChild(bar);
+    out.addEventListener('click', function () {
+      drop(STORE);
+      window.location.reload();
+    });
+  }
+
+  function buildGate(main, known) {
+    var gate = element('section', { class: 'card gate', 'data-gate': '', 'aria-labelledby': 'gate-title' });
+    gate.appendChild(element('h2', { id: 'gate-title' }, 'Sign in to continue'));
+    gate.appendChild(element('p', { class: 'lede' }, 'Blind Tech Hub asks everyone to accept the terms and sign in with a Google account before using the site. It is free, and no password is ever typed here.'));
+
+    var free = element('p', { class: 'note' });
+    free.appendChild(document.createTextNode('The tutorials need no sign-in: '));
+    free.appendChild(element('a', { href: 'tutorials.html' }, 'read the tutorials without an account'));
+    free.appendChild(document.createTextNode('.'));
+    gate.appendChild(free);
+
+    var status = element('p', { class: 'status', role: 'status', 'aria-live': 'polite', id: 'gate-status' });
+    var say = function (line) { status.textContent = line; };
+
+    /* Step 1: the terms. */
+    var step1 = element('div', { id: 'gate-terms' });
+    step1.appendChild(element('h3', {}, 'The terms'));
+    var termsLine = element('p', {});
+    termsLine.appendChild(document.createTextNode('Using the site means you accept the '));
+    termsLine.appendChild(element('a', { href: 'terms.html' }, 'terms of use'));
+    termsLine.appendChild(document.createTextNode(' and the '));
+    termsLine.appendChild(element('a', { href: 'privacy.html' }, 'privacy notice'));
+    termsLine.appendChild(document.createTextNode('. What the sign-in stores is written there in full.'));
+    step1.appendChild(termsLine);
+    var label = element('label', { for: 'gate-accept', class: 'check' });
+    var box = element('input', { type: 'checkbox', id: 'gate-accept' });
+    label.appendChild(box);
+    label.appendChild(document.createTextNode(' I have read and accept the terms.'));
+    step1.appendChild(label);
+    var agree = element('button', { type: 'button', id: 'gate-agree' }, 'Accept and continue');
+    step1.appendChild(agree);
+    gate.appendChild(step1);
+
+    /* Step 2: Google. */
+    var step2 = element('div', { id: 'gate-google', hidden: '' });
+    step2.appendChild(element('h3', {}, 'Sign in with Google'));
+    var holder = element('div', { id: 'gate-google-button' });
+    step2.appendChild(holder);
+    step2.appendChild(element('p', { class: 'meta' }, 'The site asks Google for your name, email address and profile picture. It does not ask for anything else, and it cannot post, read your mail or see your files.'));
+    gate.appendChild(step2);
+    gate.appendChild(status);
+
+    main.insertBefore(gate, main.children[1] || null);
+
+    function startGoogle() {
+      var script = document.getElementById('gsi-script');
+      var run = function () {
+        if (!window.google || !window.google.accounts) { say('Google did not load. Check your connection and reload the page.'); return; }
+        window.google.accounts.id.initialize({
+          client_id: CLIENT_ID,
+          callback: onCredential,
+          ux_mode: 'popup',
+          auto_select: false
+        });
+        window.google.accounts.id.renderButton(holder, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill' });
+      };
+      if (window.google && window.google.accounts) { run(); return; }
+      if (!script) {
+        script = element('script', { src: 'https://accounts.google.com/gsi/client', async: 'async', id: 'gsi-script' });
+        script.addEventListener('load', run);
+        document.head.appendChild(script);
+      } else {
+        script.addEventListener('load', run);
+      }
+    }
+
+    function onCredential(response) {
+      var data = decodeIdToken(response && response.credential);
+      if (!data || !data.email) { say('Google did not send your details. Try again.'); return; }
+      var who = {
+        name: data.name || '',
+        email: data.email,
+        picture: data.picture || '',
+        sub: data.sub || '',
+        at: new Date().toISOString()
+      };
+      write(STORE, JSON.stringify(who));
+      if (!read(COUNTED)) {
+        write(COUNTED, '1');
+        bump('people');
+      }
+      bump('signins');
+      finish(who);
+      say('Signed in as ' + (who.name || who.email) + '.');
+    }
+
+    agree.addEventListener('click', function () {
+      if (!box.checked) { say('Tick the box to accept the terms first.'); box.focus(); return; }
+      write(TERMS, TERMS_VERSION);
+      if (known) { finish(known); return; }
+      step1.hidden = true;
+      step2.hidden = false;
+      say('Terms accepted. Now sign in with Google.');
+      startGoogle();
+    });
+
+    function finish(who) {
+      gate.remove();
+      showPage();
+      accountBar(who);
+      document.body.classList.remove('gated');
+    }
+
+    return { finish: finish };
+  }
+
+  function start() {
+    var main = document.getElementById('main');
+    if (!main) return;
+    var who = account();
+    if (who && termsAccepted()) {
+      accountBar(who);
+      return;
+    }
+    document.body.classList.add('gated');
+    hidePage(main);
+    /* If this browser signed in before but never accepted the terms, the gate
+       asks only for the terms and then lets the person straight through. */
+    buildGate(main, who);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+}());

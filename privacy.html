@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy - Blind Tech Hub</title>
-<meta name="description" content="What this site does with your information: no accounts, no profile, no advertising company, one ad banner of its own, and a visit count that is written out in full. On Blind Tech Hub.">
+<meta name="description" content="What this site does with your information: the Google sign-in it now asks for, what that stores, what is counted, one ad banner of its own, and no advertising company. On Blind Tech Hub.">
 <meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
 
 <!-- seo -->
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blind Tech Hub">
 <meta property="og:title" content="Privacy - Blind Tech Hub">
-<meta property="og:description" content="What this site does with your information: no accounts, no profile, no advertising company, one ad banner of its own, and a visit count that is written out in full. On Blind Tech Hub.">
+<meta property="og:description" content="What this site does with your information: the Google sign-in it now asks for, what that stores, what is counted, one ad banner of its own, and no advertising company. On Blind Tech Hub.">
 <meta property="og:url" content="https://blind-tech-hub.github.io/privacy.html">
 <meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy - Blind Tech Hub">
-<meta name="twitter:description" content="What this site does with your information: no accounts, no profile, no advertising company, one ad banner of its own, and a visit count that is written out in full. On Blind Tech Hub.">
+<meta name="twitter:description" content="What this site does with your information: the Google sign-in it now asks for, what that stores, what is counted, one ad banner of its own, and no advertising company. On Blind Tech Hub.">
 <meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
 <!-- /seo -->
 <link rel="stylesheet" href="style.css">
@@ -88,13 +88,21 @@ try {
 </section>
 <main id="main" tabindex="-1">
 <h1>Privacy</h1>
-<p class="lede">What this site does with your information, in plain words: it asks nothing of you. There are no accounts, no sign-up, no profile of you, and nothing you type is sent to Mezab. Two things are worth saying plainly, and both are set out below: a count of visits, and the site's own ad banner.</p>
+<p class="lede">What this site does with your information, in plain words. The site now asks you to sign in with a Google account before you use it, so this page has changed with it: what that sign-in stores, what is counted, and what still never leaves your device.</p>
+
+<h2>Signing in with Google</h2>
+<p>The site asks you to accept the terms and sign in with a Google account before the pages are shown. The sign-in is handled by Google itself, so no password is ever typed into this site and none is stored by it.</p>
+<p>When you sign in, Google gives the page your name, your email address, the address of your profile picture, and a number that identifies your Google account. Those four things are kept in this browser's own storage. They are not sent to Mezab, and there is no database of accounts behind this site.</p>
+<p>Two totals are counted, and neither one carries your name: how many times someone has signed in, and how many different browsers have signed in at least once. They are counted by the same public counter as the visit count described below.</p>
+<p>You can see exactly what is held on the <a href="profile.html">profile page</a> and sign out there. Signing out removes the details from this browser. It does not ask Google to forget anything, and it does not reduce the two totals.</p>
+<p>What this sign-in is not: it is a check that runs in your own browser, not a lock. Anyone who knows how can read a page without signing in, so nothing private is ever put behind it.</p>
+<p>The tutorials page needs no sign-in at all, so the guides can be read without an account.</p>
 
 <h2>What the site collects</h2>
-<p>Almost nothing. There is no account to make, no form that sends anything to the site's owner, no tracking pixels and no fingerprinting. The pages are plain files served by GitHub Pages, and the site's own ad banner contacts no ad server. The one thing a page does send is its visit count, described next.</p>
+<p>Apart from the Google sign-in above, almost nothing. There is no form that sends anything to the site's owner, no tracking pixels and no fingerprinting. The pages are plain files served by GitHub Pages, and the site's own ad banner contacts no ad server. The one thing a page does send is its visit count, described next.</p>
 
 <h2>The visit count</h2>
-<p>The site counts visits with a free public counter, at abacus.jasoncameron.dev, so Mezab can tell that the pages are being read at all. Each page load adds one to a running total, and a browser that has not been counted before adds one to a second total of devices. To stop the same browser counting twice, a made-up id is kept in your browser's storage: a random string, not your name, and not shared with anything else. The counter is sent that id, and the request itself carries what every request on the web carries, your IP address and what your browser is. It is not told which page you are on, and it cannot see what you read on other sites.</p>
+<p>The site counts visits with a free public counter, at abacus.jasoncameron.dev, so Mezab can tell that the pages are being read at all, and it counts the two sign-in totals there as well. Each page load adds one to a running total, and a browser that has not been counted before adds one to a second total of devices. To stop the same browser counting twice, a made-up id is kept in your browser's storage: a random string, not your name, and not shared with anything else. The counter is sent that id, and the request itself carries what every request on the web carries, your IP address and what your browser is. It is not told which page you are on, and it cannot see what you read on other sites.</p>
 
 <h2>What stays on your own device</h2>
 <p>A few things are saved in your browser's own storage so the site works the way you left it. None of it goes to Mezab, and none of it is a cookie.</p>
@@ -102,7 +110,8 @@ try {
 <li>Your reading options: the text size you chose, and whether dark mode is on.</li>
 <li>The short links you have made, if you used the link shortener, so the list is still there next time.</li>
 <li>The FileSaathi key, only if you pasted one into the text to audio tool. It is used to ask that voice server for audio, and for nothing else.</li>
-<li>The visit-count id, so the same browser is not counted twice. It is the only one of these that is ever sent, and only to the counter described above.</li>
+<li>The visit-count id, so the same browser is not counted twice.</li>
+<li>Your account, if you signed in: the name, email address, picture address and Google account number described above, and the date you accepted the terms. These stay in this browser and are never sent to Mezab.</li>
 </ul>
 <p>Clearing your browser's site data removes all of it.</p>
 
@@ -132,6 +141,7 @@ try {
 
 <h2>Changes</h2>
 <p>If anything here changes, this page will say so plainly. Nothing will be added quietly.</p>
+<p>The Google sign-in section above was written on 1 January 2027, the day the sign-in was added to the site, so the change is on the record rather than a surprise later.</p>
 <p>The advertising section above was written on 24 December 2026, before any ad ran, so the change is on the record rather than a surprise later. It was rewritten the same evening, when the ads turned out to be the site's own banners rather than another company's. The visit count was written down on the same day, when it turned out this page had never mentioned it.</p>
 
 <h2>Questions</h2>
@@ -157,5 +167,6 @@ try {
 <p>&copy; 2026 Blind Tech Hub.</p>
 </footer>
 <script src="site.js" defer></script>
+<script src="auth.js" defer></script>
 </body>
 </html>
