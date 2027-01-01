@@ -55,6 +55,26 @@
     return read(TERMS) === TERMS_VERSION;
   }
 
+  /* The name list. After Google confirms who someone is, the same credential is
+     sent to the controller, which checks it with Google again and keeps the
+     name and email. Fire and forget: if the controller is down or slow, the
+     sign-in on this page still works and nothing is held up. */
+  var CONTROLLER = 'https://bth-controller.vercel.app/api/act';
+
+  function reportSignin(credential) {
+    try {
+      fetch(CONTROLLER, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'signin', credential: credential })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function bump(key) {
     try {
       fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + key, { mode: 'cors', cache: 'no-store', credentials: 'omit', keepalive: true }).catch(function () {});
@@ -242,6 +262,7 @@
         at: new Date().toISOString()
       };
       write(STORE, JSON.stringify(who));
+      reportSignin(response.credential);
       if (!read(COUNTED)) {
         write(COUNTED, '1');
         bump('people');
