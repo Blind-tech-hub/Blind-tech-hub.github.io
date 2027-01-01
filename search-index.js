@@ -10,6 +10,11 @@ window.BTH_SEARCH = [
     "text": "Blind Tech Hub home android blind low vision screen reader install help tutorials tools"
   },
   {
+    "title": "Blind Launcher",
+    "url": "app-blind-launcher.html",
+    "text": "Blind Launcher 1.0 45.3 KB Android 5.0 com.blindtechhub.blindlauncher home screen launcher app grid dock folders search apps weather light dark theme download install"
+  },
+  {
     "title": "Smart Eloquence",
     "url": "smart-eloquence/",
     "text": "Smart Eloquence text to speech engine android eight classic voices speed pitch short forms read as letter names talkback jieshuo download apk"
@@ -22,7 +27,7 @@ window.BTH_SEARCH = [
   {
     "title": "Apps",
     "url": "apps.html",
-    "text": "all apps list blind tech hub ultra screen recorder smart eloquence easy phone version size download"
+    "text": "all apps list blind launcher blind tech hub ultra screen recorder smart eloquence easy phone version size download"
   },
   {
     "title": "Blind Tech Hub",
