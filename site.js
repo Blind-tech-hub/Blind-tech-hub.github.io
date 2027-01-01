@@ -342,9 +342,9 @@
      The switch for advertising, and the only code on the site that puts an ad
      on a page.
 
-     Ads are off. `enabled: false` is the whole switch: while it is false,
-     nothing below runs, no container is added and nothing is fetched, so every
-     page reads exactly as it did before ads existed.
+     What is on: the house ads, which advertise Mezab's own apps and the tools
+     here. Google's ads are off; `mode: 'house'` keeps that path unbuilt, and
+     `enabled: false` is the whole switch that turns even the house ads off.
 
      What the ad is: this site's own banner for one of Mezab's apps, or for the
      tools here. It is plain HTML and CSS: no image, no script from another
