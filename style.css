@@ -423,6 +423,18 @@ textarea { min-height: 6rem; }
 html.text-large { font-size: 150%; }
 html.text-xlarge { font-size: 175%; }
 
+/* Saved pages: one row per page, with its own Remove button. */
+.saved-list { list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+.saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+.saved-list a { font-weight: 600; }
+
 /* Wider letters, words and lines, also remembered. Off unless chosen. */
 html.spacing-wide body { letter-spacing: 0.035em; word-spacing: 0.08em; line-height: 1.9; }
 html.spacing-wide p, html.spacing-wide li { max-width: 60ch; }

@@ -76,6 +76,100 @@
 
   var speech = window.speechSynthesis || null;
 
+  /* ---------- saved pages ----------
+     A short list of pages the visitor wants to come back to. It belongs to the
+     Google account signed in on this phone: signing in as someone else shows
+     their list, not this one. There is no server, so the list does not travel
+     between phones, and the saved page says so. */
+
+  function accountId() {
+    var raw = read('bth-account', '');
+    if (!raw) return 'guest';
+    try {
+      var who = JSON.parse(raw);
+      return who.sub || who.email || 'guest';
+    } catch (e) { return 'guest'; }
+  }
+
+  function savedKey() { return 'bth-saved-' + accountId(); }
+
+  function savedList() {
+    try {
+      var list = JSON.parse(read(savedKey(), '[]'));
+      return Object.prototype.toString.call(list) === '[object Array]' ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function saveList(list) { write(savedKey(), JSON.stringify(list)); }
+
+  function isSaved(path) {
+    return savedList().some(function (item) { return item.path === path; });
+  }
+
+  function pagePath() {
+    var path = window.location.pathname.replace(/index\.html$/, '');
+    return path || '/';
+  }
+
+  function toggleSaved() {
+    var path = pagePath();
+    var list = savedList();
+    var at = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].path === path) at = i;
+    if (at > -1) {
+      list.splice(at, 1);
+      saveList(list);
+      status('Removed this page from your saved list.');
+      return false;
+    }
+    list.push({ path: path, title: (document.title || path).replace(/ - Blind Tech Hub$/, '') });
+    saveList(list);
+    status('Saved this page. It is in your saved list, in the reading options bar.');
+    return true;
+  }
+
+  /* The saved list page draws itself from what is stored on this phone. */
+  function setupSavedPage() {
+    var list = document.getElementById('saved-list');
+    if (!list) return;
+    var empty = document.getElementById('saved-empty');
+    var items = savedList();
+    list.textContent = '';
+    if (!items.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = item.path;
+      link.textContent = item.title || item.path;
+      li.appendChild(link);
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('data-remove', item.path);
+      remove.setAttribute('aria-label', 'Remove ' + (item.title || item.path) + ' from your saved list');
+      li.appendChild(document.createTextNode(' '));
+      li.appendChild(remove);
+      list.appendChild(li);
+    });
+    list.addEventListener('click', function (event) {
+      var button = event.target;
+      while (button && button !== list && button.tagName !== 'BUTTON') button = button.parentNode;
+      if (!button || button.tagName !== 'BUTTON') return;
+      var path = button.getAttribute('data-remove');
+      if (!path) return;
+      var kept = savedList().filter(function (item) { return item.path !== path; });
+      saveList(kept);
+      var row = button.parentNode;
+      if (row && row.parentNode) row.parentNode.removeChild(row);
+      status('Removed from your saved list.');
+      if (!kept.length && empty) empty.hidden = false;
+    });
+  }
+
   /* ---------- the reading options bar ----------
      Font size, dark mode, spacing and reading the page aloud. The bar stays
      hidden in the HTML and is shown here, so a visitor with JavaScript off is
@@ -126,6 +220,19 @@
     readButton.setAttribute('data-read-page', '');
     readButton.setAttribute('aria-pressed', 'false');
 
+    if (!document.getElementById('saved-list')) {
+      var saveButton = addItem(document.createElement('button'));
+      saveButton.type = 'button';
+      saveButton.setAttribute('data-save-page', '');
+      var alreadySaved = isSaved(pagePath());
+      saveButton.textContent = alreadySaved ? 'Saved. Remove from saved list' : 'Save this page';
+      saveButton.setAttribute('aria-pressed', alreadySaved ? 'true' : 'false');
+    }
+
+    var savedLink = addItem(document.createElement('a'));
+    savedLink.href = '/saved/';
+    savedLink.textContent = 'Saved pages';
+
     var shortcuts = addItem(document.createElement('a'));
     shortcuts.href = '/shortcuts/';
     shortcuts.textContent = 'Keyboard shortcuts';
@@ -157,6 +264,12 @@
         var wide = !doc.classList.contains('spacing-wide');
         applySpacing(wide);
         status(wide ? 'Wider spacing on.' : 'Normal spacing on.');
+        return;
+      }
+      if (node.hasAttribute('data-save-page')) {
+        var nowSaved = toggleSaved();
+        node.textContent = nowSaved ? 'Saved. Remove from saved list' : 'Save this page';
+        node.setAttribute('aria-pressed', nowSaved ? 'true' : 'false');
         return;
       }
       if (node.hasAttribute('data-read-page')) readPageAloud(node);
@@ -412,6 +525,7 @@
   }
 
   setupReadingOptions();
+  setupSavedPage();
   setupAds();
 
   /* ---------- installable app and offline pages ----------

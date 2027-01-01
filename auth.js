@@ -20,6 +20,10 @@
   var COUNTED = 'bth-counted-signin';
   var TERMS_VERSION = '2027-01-01';
 
+  /* A page can opt out of the gate with this meta tag. The error page uses it,
+     so a dead link never asks anyone to sign in. */
+  if (document.querySelector('meta[name="bth-nogate"]')) return;
+
   var path = (window.location.pathname || '').toLowerCase();
   /* Pages that never ask for a sign-in. The old .html paths still match,
      because they stay behind as redirect stubs. */
