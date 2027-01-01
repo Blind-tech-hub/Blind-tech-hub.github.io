@@ -1,37 +1,6 @@
 {
   "apps": [
     {
-      "slug": "blind-tech-hub",
-      "name": "Blind Tech Hub",
-      "what": "One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more.",
-      "who": "For anyone who uses a screen reader and would rather install one app than six. Every screen is built for TalkBack and Jieshuo, and every control has a name the screen reader can read out.",
-      "want": "You want one app that does many things, including reading PDFs aloud and recording the screen",
-      "version": "1.0",
-      "versionCode": 9,
-      "package": "com.blindtechhub.blindtechhub",
-      "size": 27033464,
-      "minSdk": 26,
-      "android": "Android 8.0 or later",
-      "apk": "BlindTechHub.apk",
-      "does": [
-        "Screen recorder with the phone's own sound, the microphone, or both, with a floating control button.",
-        "Voice recorder with a recordings list and player.",
-        "PDF reader that reads aloud, including scanned pages.",
-        "Text to PDF, and text to audio.",
-        "Notepad, talking calculator, and a time announcer.",
-        "Talking camera, image describer and screen describer.",
-        "Colour and light detector, QR and barcode reader, document scanner, currency note reader.",
-        "Sound level meter, battery and storage check, network check.",
-        "Its own updater: when a newer build is on this site, the app tells you and walks you through installing it."
-      ],
-      "news": [
-        "First public build on this site.",
-        "Screen recording keeps the phone's own sound, with tones and vibration instead of speech during a recording.",
-        "The updater checks this site and offers the new build inside the app."
-      ],
-      "warn": ""
-    },
-    {
       "slug": "ultra-screen-recorder",
       "name": "Ultra Screen Recorder",
       "what": "A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button.",
