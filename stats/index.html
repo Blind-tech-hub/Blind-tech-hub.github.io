@@ -71,26 +71,14 @@ try {
 </div>
 
 <div id="stats" hidden>
-<h2 id="stats-h" tabindex="-1">Visitor counts</h2>
+<h1 id="stats-h" tabindex="-1">Visitor counts</h1>
 <p class="lede">Nobody visiting the site can see these numbers.</p>
-<dl class="counts">
-<div>
-<dt>Page views</dt>
-<dd id="views">not read yet</dd>
+<div class="counts" id="counts" aria-busy="true">
+<p class="count" id="views-line">Page views: <span id="views">reading</span></p>
+<p class="count" id="devices-line">Unique devices: <span id="devices">reading</span></p>
+<p class="count" id="signins-line">Google sign-ins: <span id="signins">reading</span></p>
+<p class="count" id="people-line">Browsers that have signed in: <span id="people">reading</span></p>
 </div>
-<div>
-<dt>Unique devices</dt>
-<dd id="devices">not read yet</dd>
-</div>
-<div>
-<dt>Google sign-ins</dt>
-<dd id="signins">not read yet</dd>
-</div>
-<div>
-<dt>Browsers that have signed in</dt>
-<dd id="people">not read yet</dd>
-</div>
-</dl>
 <p id="read-at" class="hint"></p>
 <p><button type="button" id="refresh">Read the counts again</button></p>
 <p id="stats-status" role="status" aria-live="polite" class="status"></p>
@@ -125,10 +113,12 @@ try {
   var notFound = document.getElementById('not-found');
   var stats = document.getElementById('stats');
   var statsHeading = document.getElementById('stats-h');
-  var viewsEl = document.getElementById('views');
-  var devicesEl = document.getElementById('devices');
-  var signinsEl = document.getElementById('signins');
-  var peopleEl = document.getElementById('people');
+  var countsEl = document.getElementById('counts');
+
+  function writeLine(id, label, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = label + ': ' + value;
+  }
   var readAtEl = document.getElementById('read-at');
   var statusEl = document.getElementById('stats-status');
   var refreshBtn = document.getElementById('refresh');
@@ -151,6 +141,7 @@ try {
 
   function load() {
     statusEl.textContent = 'Reading the counts.';
+    countsEl.setAttribute('aria-busy', 'true');
     var viewsUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/views';
     var devicesUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/devices';
     var signinsUrl = 'https://abacus.jasoncameron.dev/get/' + NS + '/signins';
@@ -161,15 +152,25 @@ try {
       fetch(signinsUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }),
       fetch(peopleUrl, { cache: 'no-store' }).then(function (r) { return r.json(); })
     ]).then(function (results) {
-      viewsEl.textContent = count(results[0].value);
-      devicesEl.textContent = count(results[1].value);
-      signinsEl.textContent = count(results[2].value);
-      peopleEl.textContent = count(results[3].value);
+      var views = count(results[0].value);
+      var devices = count(results[1].value);
+      var signins = count(results[2].value);
+      var people = count(results[3].value);
+      /* Each figure is written as one line, label and number together, so a
+         screen reader reads "Page views: 747" as a single phrase. The whole
+         set is then announced once, from the status line below the button. */
+      writeLine('views-line', 'Page views', views);
+      writeLine('devices-line', 'Unique devices', devices);
+      writeLine('signins-line', 'Google sign-ins', signins);
+      writeLine('people-line', 'Browsers that have signed in', people);
+      countsEl.setAttribute('aria-busy', 'false');
       var now = new Date();
       readAtEl.textContent = 'Read at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
         ' on ' + now.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
-      statusEl.textContent = 'Counts updated.';
+      statusEl.textContent = 'Counts read. Page views ' + views + '. Unique devices ' + devices +
+        '. Google sign-ins ' + signins + '. Browsers that have signed in ' + people + '.';
     }).catch(function () {
+      countsEl.setAttribute('aria-busy', 'false');
       statusEl.textContent = 'Could not read the counts right now. Try again in a moment.';
     });
   }

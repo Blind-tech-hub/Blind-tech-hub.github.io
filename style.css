@@ -587,8 +587,7 @@ html.text-xlarge { font-size: 175%; }
 /* ---------- the private visitor counter page ---------- */
 
 .counts { margin: 0 0 var(--space-4); }
-.counts dt { font-weight: 700; margin-top: var(--space-3); }
-.counts dd { margin: 0; font-size: 1.3rem; font-weight: 700; }
+.count { margin: 0 0 var(--space-3); font-size: 1.3rem; font-weight: 700; }
 .hint { color: var(--muted); }
 
 /* ---------- the team application form ----------
