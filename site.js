@@ -385,13 +385,6 @@
       line: 'Free and licensed, 6 AM to midnight, India time.',
       cta: 'Listen to Blind Tech Hub Radio'
     },
-    bth: {
-      href: '/app-blind-tech-hub/',
-      kicker: 'Blind Tech Hub app',
-      headline: 'One app that does many jobs',
-      line: 'Screen recording, PDFs read aloud, notes, a talking camera and more.',
-      cta: 'See the Blind Tech Hub app'
-    },
     recorder: {
       href: '/app-ultra-screen-recorder/',
       kicker: 'Ultra Screen Recorder',
@@ -427,8 +420,7 @@
   function houseAdKey(path) {
     if (path.indexOf('/easy-phone/') === 0) return 'eloquence';
     if (path.indexOf('/smart-eloquence/') === 0) return 'easyphone';
-    if (path.indexOf('/app-blind-tech-hub/') === 0 || path.indexOf('/app-blind-tech-hub.html') === 0) return 'recorder';
-    if (path.indexOf('/app-ultra-screen-recorder/') === 0 || path.indexOf('/app-ultra-screen-recorder.html') === 0) return 'bth';
+    if (path.indexOf('/app-ultra-screen-recorder/') === 0 || path.indexOf('/app-ultra-screen-recorder.html') === 0) return 'tools';
     if (path.indexOf('/apps/') === 0 || path.indexOf('/apps.html') === 0) return 'tools';
     if (path.indexOf('/install/') === 0 || path.indexOf('/install.html') === 0) return 'tools';
     if (path.indexOf('/tutorials/') === 0 || path.indexOf('/tutorials.html') === 0) return 'tools';
