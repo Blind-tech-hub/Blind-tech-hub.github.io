@@ -1,10 +1,14 @@
 https://blind-tech-hub.github.io/
 https://blind-tech-hub.github.io/apps.html
 https://blind-tech-hub.github.io/app-blind-launcher.html
-https://blind-tech-hub.github.io/app-blind-tech-hub.html
-https://blind-tech-hub.github.io/app-ultra-screen-recorder.html
 https://blind-tech-hub.github.io/smart-eloquence/
 https://blind-tech-hub.github.io/easy-phone/
+https://blind-tech-hub.github.io/tool-timer.html
+https://blind-tech-hub.github.io/tool-tone.html
+https://blind-tech-hub.github.io/tool-metronome.html
+https://blind-tech-hub.github.io/tool-units.html
+https://blind-tech-hub.github.io/tool-random.html
+https://blind-tech-hub.github.io/tool-colour.html
 https://blind-tech-hub.github.io/install.html
 https://blind-tech-hub.github.io/tutorials.html
 https://blind-tech-hub.github.io/tools.html

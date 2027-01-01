@@ -27,17 +27,37 @@ window.BTH_SEARCH = [
   {
     "title": "Apps",
     "url": "apps.html",
-    "text": "all apps list blind launcher blind tech hub ultra screen recorder smart eloquence easy phone version size download"
+    "text": "all apps list blind launcher smart eloquence easy phone version size download"
   },
   {
-    "title": "Blind Tech Hub",
-    "url": "app-blind-tech-hub.html",
-    "text": "Blind Tech Hub 1.0 25.8 MB Android 8.0 com.blindtechhub.blindtechhub One app that does many jobs: screen recording, voice recording, PDFs read aloud, text to speech, the time, notes, a talking camera and more. download install"
+    "title": "Timer and stopwatch",
+    "url": "tool-timer.html",
+    "text": "timer stopwatch countdown minutes seconds start pause reset lap elapsed announced screen reader"
   },
   {
-    "title": "Ultra Screen Recorder",
-    "url": "app-ultra-screen-recorder.html",
-    "text": "Ultra Screen Recorder 1.0 9.5 MB Android 8.0 com.blindtechhub.ultrascreenrecorder A screen recorder built for people who use a screen reader: tones and vibration instead of speech, and a floating control button. download install"
+    "title": "Tone generator",
+    "url": "tool-tone.html",
+    "text": "tone generator frequency hertz pitch sine square sawtooth volume speaker headphones hearing test"
+  },
+  {
+    "title": "Metronome",
+    "url": "tool-metronome.html",
+    "text": "metronome beat tempo beats per minute bpm bar accent practice music"
+  },
+  {
+    "title": "Unit converter",
+    "url": "tool-units.html",
+    "text": "unit converter length weight temperature volume speed time data size metres feet kilograms pounds celsius fahrenheit"
+  },
+  {
+    "title": "Random numbers",
+    "url": "tool-random.html",
+    "text": "random number generator pick numbers lottery dice between lowest highest repeats"
+  },
+  {
+    "title": "Colour reader",
+    "url": "tool-colour.html",
+    "text": "colour reader color name hex rgb contrast brightness photo sample slider identify colour blind low vision"
   },
   {
     "title": "Install help",
