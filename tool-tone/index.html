@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tone generator - Blind Tech Hub</title>
+<meta name="description" content="Play a steady tone at any pitch from 20 to 18000 hertz, with four wave shapes and a volume you set, to test a speaker or headphones. A free tool on Blind Tech Hub.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/tool-tone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Tone generator - Blind Tech Hub">
+<meta property="og:description" content="Play a steady tone at any pitch from 20 to 18000 hertz, with four wave shapes and a volume you set, to test a speaker or headphones. A free tool on Blind Tech Hub.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/tool-tone/">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tone generator - Blind Tech Hub">
+<meta name="twitter:description" content="Play a steady tone at any pitch from 20 to 18000 hertz, with four wave shapes and a volume you set, to test a speaker or headphones. A free tool on Blind Tech Hub.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="/style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://blind-tech-hub.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tone generator",
+      "item": "https://blind-tech-hub.github.io/tool-tone/"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="/">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/apps/">Apps</a></li>
+<li><a href="/tutorials/">Tutorials</a></li>
+<li><a href="/tools/" aria-current="page">Tools</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/join/">Join us</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<p class="meta"><a href="/tools/">All tools</a></p>
+<h1>Tone generator</h1>
+<p class="lede">Plays a steady tone at the pitch and volume you choose, so you can test a speaker, a hearing aid or a pair of headphones.</p>
+<noscript>
+<p class="empty"><strong>This tool needs JavaScript.</strong> It runs inside your browser, so with JavaScript turned off the controls will not do anything. <a href="/tools/">All tools</a> is still readable without it.</p>
+</noscript>
+<h2>The tone</h2>
+<div class="field">
+<label for="tone-frequency">Frequency in hertz</label>
+<input type="number" id="tone-frequency" min="20" max="18000" step="1" value="440" inputmode="numeric" aria-describedby="tone-frequency-help">
+<p id="tone-frequency-help" class="meta">440 hertz is the A above middle C. 20 is about as low as a person can hear and 18000 is near the top of hearing. Most phone speakers cannot play anything above about 15000.</p>
+</div>
+<div class="field">
+<label for="tone-wave">Wave shape</label>
+<select id="tone-wave">
+<option value="sine" selected>Sine, a pure tone</option>
+<option value="triangle">Triangle, a little brighter</option>
+<option value="square">Square, buzzy</option>
+<option value="sawtooth">Sawtooth, sharp</option>
+</select>
+</div>
+<div class="field">
+<label for="tone-volume">Volume, from 0 to 100</label>
+<input type="range" id="tone-volume" min="0" max="100" step="1" value="30" aria-describedby="tone-volume-help">
+<p id="tone-volume-help" class="meta">Start quiet. A tone held at a high volume is hard on the ears, and headphones make it worse.</p>
+</div>
+<div class="field">
+<label for="tone-length">How long it plays</label>
+<select id="tone-length">
+<option value="0" selected>Until I stop it</option>
+<option value="1">1 second</option>
+<option value="3">3 seconds</option>
+<option value="5">5 seconds</option>
+<option value="10">10 seconds</option>
+</select>
+</div>
+<p class="actions">
+<button type="button" id="tone-play">Play the tone</button>
+<button type="button" id="tone-stop" class="secondary">Stop</button>
+</p>
+<p id="tone-status" role="status" aria-live="polite" class="status"></p>
+<p class="meta"><a href="/tools/">All tools</a></p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="/install/">Install help</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="/cookies/">Cookies</a></li>
+<li><a href="/terms/">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/auth.js" defer></script>
+<script src="/tool-tone.js" defer></script>
+</body>
+</html>

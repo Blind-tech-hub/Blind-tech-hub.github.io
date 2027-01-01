@@ -105,42 +105,42 @@
      it advertises and where it goes, and it costs one tab stop. */
   var HOUSE_ADS = {
     radio: {
-      href: 'radio/index.html',
+      href: '/radio/',
       kicker: 'Blind Tech Hub Radio',
       headline: 'Music, stories and tech talk, on air now',
       line: 'Free and licensed, 6 AM to midnight, India time.',
       cta: 'Listen to Blind Tech Hub Radio'
     },
     bth: {
-      href: 'app-blind-tech-hub.html',
+      href: '/app-blind-tech-hub/',
       kicker: 'Blind Tech Hub app',
       headline: 'One app that does many jobs',
       line: 'Screen recording, PDFs read aloud, notes, a talking camera and more.',
       cta: 'See the Blind Tech Hub app'
     },
     recorder: {
-      href: 'app-ultra-screen-recorder.html',
+      href: '/app-ultra-screen-recorder/',
       kicker: 'Ultra Screen Recorder',
       headline: 'Record the screen without the chatter',
       line: 'Tones and vibration instead of speech, and a floating control button.',
       cta: 'See Ultra Screen Recorder'
     },
     easyphone: {
-      href: 'easy-phone/index.html',
+      href: '/easy-phone/',
       kicker: 'Easy Phone',
       headline: 'A phone app built for a screen reader',
       line: 'Dialling, contacts, recents and the keypad, every control named and spoken.',
       cta: 'See Easy Phone'
     },
     eloquence: {
-      href: 'smart-eloquence/index.html',
+      href: '/smart-eloquence/',
       kicker: 'Smart Eloquence',
       headline: 'A voice other apps can speak in',
       line: 'Choose it once in Android, then TalkBack speaks in it.',
       cta: 'See Smart Eloquence'
     },
     tools: {
-      href: 'tools.html',
+      href: '/tools/',
       kicker: 'Tools in the browser',
       headline: 'Tools that run in the browser',
       line: 'Clean text, count words, make a password, read a PDF. No install, nothing sent.',
@@ -153,11 +153,11 @@
   function houseAdKey(path) {
     if (path.indexOf('/easy-phone/') === 0) return 'eloquence';
     if (path.indexOf('/smart-eloquence/') === 0) return 'easyphone';
-    if (path.indexOf('/app-blind-tech-hub.html') === 0) return 'recorder';
-    if (path.indexOf('/app-ultra-screen-recorder.html') === 0) return 'bth';
-    if (path.indexOf('/apps.html') === 0) return 'tools';
-    if (path.indexOf('/install.html') === 0) return 'tools';
-    if (path.indexOf('/tutorials.html') === 0) return 'tools';
+    if (path.indexOf('/app-blind-tech-hub/') === 0 || path.indexOf('/app-blind-tech-hub.html') === 0) return 'recorder';
+    if (path.indexOf('/app-ultra-screen-recorder/') === 0 || path.indexOf('/app-ultra-screen-recorder.html') === 0) return 'bth';
+    if (path.indexOf('/apps/') === 0 || path.indexOf('/apps.html') === 0) return 'tools';
+    if (path.indexOf('/install/') === 0 || path.indexOf('/install.html') === 0) return 'tools';
+    if (path.indexOf('/tutorials/') === 0 || path.indexOf('/tutorials.html') === 0) return 'tools';
     return 'radio';
   }
 
@@ -196,8 +196,7 @@
 
   function setupAds() {
     if (!ADS.enabled) return;
-    var page = window.location.pathname.replace(/\/$/, '/index.html').split('/').pop();
-    if (ADS.skip.indexOf(page) !== -1) return;
+    if (/^\/(404|stats|rules)(\.html)?\/?$/i.test(window.location.pathname)) return;
     var main = document.getElementById('main');
     if (!main || !main.parentNode) return;
 
@@ -261,7 +260,7 @@
      the count never competes with the page itself for bandwidth or CPU. */
   function countVisit() {
       try {
-        if (/stats\.html$/i.test(window.location.pathname)) return;
+        if (/^\/stats(\/|\.html)?$/i.test(window.location.pathname)) return;
 
         var NS = 'blind-tech-hub';
 

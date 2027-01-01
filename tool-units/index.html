@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit converter - Blind Tech Hub</title>
+<meta name="description" content="Convert length, weight, temperature, volume, speed, time and data size, with the answer written out as a sentence. A free tool on Blind Tech Hub.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/tool-units/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Unit converter - Blind Tech Hub">
+<meta property="og:description" content="Convert length, weight, temperature, volume, speed, time and data size, with the answer written out as a sentence. A free tool on Blind Tech Hub.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/tool-units/">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unit converter - Blind Tech Hub">
+<meta name="twitter:description" content="Convert length, weight, temperature, volume, speed, time and data size, with the answer written out as a sentence. A free tool on Blind Tech Hub.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="/style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://blind-tech-hub.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Unit converter",
+      "item": "https://blind-tech-hub.github.io/tool-units/"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="/">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/apps/">Apps</a></li>
+<li><a href="/tutorials/">Tutorials</a></li>
+<li><a href="/tools/" aria-current="page">Tools</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/join/">Join us</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<p class="meta"><a href="/tools/">All tools</a></p>
+<h1>Unit converter</h1>
+<p class="lede">Changes a measurement from one unit to another: length, weight, temperature, volume, speed, time or data size.</p>
+<noscript>
+<p class="empty"><strong>This tool needs JavaScript.</strong> It runs inside your browser, so with JavaScript turned off the controls will not do anything. <a href="/tools/">All tools</a> is still readable without it.</p>
+</noscript>
+<h2>What to convert</h2>
+<div class="field">
+<label for="unit-kind">Kind of measurement</label>
+<select id="unit-kind">
+<option value="length" selected>Length</option>
+<option value="weight">Weight</option>
+<option value="temperature">Temperature</option>
+<option value="volume">Volume</option>
+<option value="speed">Speed</option>
+<option value="time">Time</option>
+<option value="data">Data size</option>
+</select>
+</div>
+<div class="field">
+<label for="unit-value">Amount</label>
+<input type="number" id="unit-value" step="any" value="1" inputmode="decimal" aria-describedby="unit-value-help">
+<p id="unit-value-help" class="meta">A whole number or a decimal, such as 2.5. A minus sign is allowed for temperature.</p>
+</div>
+<div class="field">
+<label for="unit-from">From</label>
+<select id="unit-from"></select>
+</div>
+<div class="field">
+<label for="unit-to">To</label>
+<select id="unit-to"></select>
+</div>
+<p class="actions">
+<button type="button" id="unit-convert">Convert</button>
+<button type="button" id="unit-swap" class="secondary">Swap the two units</button>
+</p>
+<p id="unit-status" role="status" aria-live="polite" class="status"></p>
+<p id="unit-result">The answer appears here.</p>
+<p class="meta">The answer is written as a sentence, so it can be read out and copied like any other text.</p>
+<p class="meta"><a href="/tools/">All tools</a></p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="/install/">Install help</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="/cookies/">Cookies</a></li>
+<li><a href="/terms/">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/auth.js" defer></script>
+<script src="/tool-units.js" defer></script>
+</body>
+</html>

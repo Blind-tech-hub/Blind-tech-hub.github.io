@@ -21,10 +21,11 @@
   var TERMS_VERSION = '2027-01-01';
 
   var path = (window.location.pathname || '').toLowerCase();
-  /* Pages that never ask for a sign-in. */
-  if (/\/(tutorials|stats)\.html$/.test(path)) return;
+  /* Pages that never ask for a sign-in. The old .html paths still match,
+     because they stay behind as redirect stubs. */
+  if (/\/(tutorials|stats)(\.html)?\/?$/.test(path)) return;
   /* The 404 page keeps its links usable. */
-  if (/\/404\.html$/.test(path)) return;
+  if (/\/404(\.html)?\/?$/.test(path)) return;
 
   function read(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -114,16 +115,9 @@
     if (!banner || document.getElementById('account-bar')) return;
     var bar = element('p', { class: 'account-bar', id: 'account-bar' });
     bar.appendChild(element('span', { class: 'account-name' }, 'Signed in as ' + (who.name || who.email) + '. '));
-    var profile = element('a', { href: 'profile.html' }, 'Your profile');
-    bar.appendChild(profile);
-    bar.appendChild(document.createTextNode(' '));
-    var out = element('button', { type: 'button', class: 'link-button', id: 'account-signout' }, 'Sign out');
-    bar.appendChild(out);
+    /* Signing out lives on the profile page only, by his instruction. */
+    bar.appendChild(element('a', { href: '/profile/' }, 'Your profile'));
     banner.appendChild(bar);
-    out.addEventListener('click', function () {
-      drop(STORE);
-      window.location.reload();
-    });
   }
 
   function buildGate(main, known) {
@@ -133,7 +127,7 @@
 
     var free = element('p', { class: 'note' });
     free.appendChild(document.createTextNode('The tutorials need no sign-in: '));
-    free.appendChild(element('a', { href: 'tutorials.html' }, 'read the tutorials without an account'));
+    free.appendChild(element('a', { href: '/tutorials/' }, 'read the tutorials without an account'));
     free.appendChild(document.createTextNode('.'));
     gate.appendChild(free);
 
@@ -145,9 +139,9 @@
     step1.appendChild(element('h3', {}, 'The terms'));
     var termsLine = element('p', {});
     termsLine.appendChild(document.createTextNode('Using the site means you accept the '));
-    termsLine.appendChild(element('a', { href: 'terms.html' }, 'terms of use'));
+    termsLine.appendChild(element('a', { href: '/terms/' }, 'terms of use'));
     termsLine.appendChild(document.createTextNode(' and the '));
-    termsLine.appendChild(element('a', { href: 'privacy.html' }, 'privacy notice'));
+    termsLine.appendChild(element('a', { href: '/privacy/' }, 'privacy notice'));
     termsLine.appendChild(document.createTextNode('. What the sign-in stores is written there in full.'));
     step1.appendChild(termsLine);
     var label = element('label', { for: 'gate-accept', class: 'check' });
