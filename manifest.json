@@ -1,0 +1,17 @@
+{
+  "name": "Blind Tech Hub",
+  "short_name": "Blind Tech",
+  "description": "Android apps, guides and browser tools for blind and low vision users, built with a screen reader from the first line.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b3d91",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

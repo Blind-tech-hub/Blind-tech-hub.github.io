@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcuts and reading options - Blind Tech Hub</title>
+<meta name="description" content="How the reading options work on Blind Tech Hub: text size, dark mode, wider spacing and reading a page aloud, plus the keyboard shortcuts and screen reader tips.">
+<meta name="google-site-verification" content="6765b1ddEeumHM75c6O1gFdeY_hrrX3iUEdEKha_zXg" />
+
+<!-- seo -->
+<link rel="canonical" href="https://blind-tech-hub.github.io/shortcuts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Tech Hub">
+<meta property="og:title" content="Keyboard shortcuts and reading options - Blind Tech Hub">
+<meta property="og:description" content="How the reading options work on Blind Tech Hub: text size, dark mode, wider spacing and reading a page aloud, plus the keyboard shortcuts and screen reader tips.">
+<meta property="og:url" content="https://blind-tech-hub.github.io/shortcuts/">
+<meta property="og:image" content="https://blind-tech-hub.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blind Tech Hub: apps and tools for blind and low vision Android users">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keyboard shortcuts and reading options - Blind Tech Hub">
+<meta name="twitter:description" content="How the reading options work on Blind Tech Hub: text size, dark mode, wider spacing and reading a page aloud, plus the keyboard shortcuts and screen reader tips.">
+<meta name="twitter:image" content="https://blind-tech-hub.github.io/og-image.png">
+<!-- /seo -->
+<link rel="stylesheet" href="/style.css">
+<script>
+try {
+  var t = window.localStorage.getItem('bth-text');
+  if (t === 'large' || t === 'xlarge') document.documentElement.className = 'text-' + t;
+  if (window.localStorage.getItem('bth-dark') === '1') document.documentElement.classList.add('dark');
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://blind-tech-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Keyboard shortcuts",
+      "item": "https://blind-tech-hub.github.io/shortcuts/"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand/bth-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<meta name="theme-color" content="#0b3d91">
+<link rel="manifest" href="/manifest.json">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="banner"><div class="banner-inner">
+<p class="site-name"><a href="/">Blind Tech Hub</a></p>
+</div></div>
+<nav class="site-nav" aria-label="Main">
+<ul class="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/apps/">Apps</a></li>
+<li><a href="/tutorials/">Tutorials</a></li>
+<li><a href="/tools/">Tools</a></li>
+<li><a href="/about/" aria-current="page">About</a></li>
+<li><a href="/join/">Join us</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="toolbar" aria-labelledby="reading-options" data-toolbar hidden>
+<p class="toolbar-label" id="reading-options">Reading options</p>
+<ul class="toolbar-list" aria-labelledby="reading-options">
+<li><button type="button" data-text-size="up">Increase font size</button></li>
+<li><button type="button" data-text-size="down">Decrease font size</button></li>
+<li><button type="button" data-text-size="reset">Normal text size</button></li>
+<li><button type="button" data-theme="toggle" aria-pressed="false">Dark mode</button></li>
+</ul>
+<p id="toolbar-status" role="status" aria-live="polite" class="status"></p>
+</section>
+<main id="main" tabindex="-1">
+<h1>Keyboard shortcuts and reading options</h1>
+<p class="lede">Every page on Blind Tech Hub can be made easier to read, and the choices are remembered in this browser.</p>
+
+<h2 id="reading-options">Reading options</h2>
+<p>The bar above the page, called Reading options, holds four controls. Each one says what it does, and each change is announced.</p>
+<ul>
+<li><strong>Increase font size</strong> and <strong>Decrease font size</strong> step the text through three sizes. <strong>Normal text size</strong> puts it back.</li>
+<li><strong>Dark mode</strong> switches between the light page and the dark page. The button says which mode you will get if you press it.</li>
+<li><strong>Wider spacing</strong> adds space between letters, words and lines, which some readers find calmer. Press it again for normal spacing.</li>
+<li><strong>Read this page aloud</strong> reads the main content of the page with your phone's own voice. The same button stops it. The voice and the speed are the ones set in your phone, so they are never changed here.</li>
+</ul>
+<p>All four choices stay set until you change them, on every page. If you have never chosen a light or dark page, the site follows your phone's own setting.</p>
+
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<p>These work when a keyboard is connected, and in a browser on a computer.</p>
+<dl class="shortcuts">
+<dt>Alt and 1</dt>
+<dd>Jump to the main content of the page, past the header and the reading options.</dd>
+<dt>Alt and 2</dt>
+<dd>Jump to the reading options bar.</dd>
+</dl>
+<p>Every page also starts with a "Skip to main content" link, which appears when you press Tab.</p>
+
+<h2 id="talkback">With TalkBack</h2>
+<ul>
+<li>Headings are real headings, so the TalkBack menu's heading list jumps between sections of a page.</li>
+<li>Navigation is one list with the name "Main", and the footer links are in two named lists, Site pages and Legal pages.</li>
+<li>Buttons say what they do, and changes are announced: a new text size, dark mode, or the page being read aloud.</li>
+<li>The Google sign-in step moves the reading position to its own heading, so you always hear where you are.</li>
+</ul>
+
+<h2 id="no-javascript">With JavaScript off</h2>
+<p>Every page, guide and download still works with JavaScript off. The reading options bar is hidden in that case, because the buttons could not do anything.</p>
+
+<p><a href="/tutorials/">Read the tutorials</a>, which need no sign-in.</p>
+</main>
+<footer class="site-footer">
+<p>Blind Tech Hub by Mezab Ali. Apps for blind and low vision Android users.</p>
+<nav class="footer-nav" aria-label="Site pages">
+<ul role="list">
+<li><a href="/install/">Install help</a></li>
+<li><a href="/shortcuts/">Keyboard shortcuts</a></li>
+</ul>
+</nav>
+<nav class="footer-legal" aria-label="Legal pages">
+<ul role="list">
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="/cookies/">Cookies</a></li>
+<li><a href="/terms/">Terms</a></li>
+</ul>
+</nav>
+<p>&copy; 2026 Blind Tech Hub.</p>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/auth.js" defer></script>
+</body>
+</html>

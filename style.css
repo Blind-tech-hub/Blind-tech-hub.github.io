@@ -423,6 +423,10 @@ textarea { min-height: 6rem; }
 html.text-large { font-size: 150%; }
 html.text-xlarge { font-size: 175%; }
 
+/* Wider letters, words and lines, also remembered. Off unless chosen. */
+html.spacing-wide body { letter-spacing: 0.035em; word-spacing: 0.08em; line-height: 1.9; }
+html.spacing-wide p, html.spacing-wide li { max-width: 60ch; }
+
 /* ---------- cards and lists of items ----------
    The template's card: a white panel, softly rounded, with a light edge and a
    soft shadow, on the blue-grey page. The same shape is used for a list item,

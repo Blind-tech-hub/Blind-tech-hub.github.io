@@ -48,14 +48,26 @@
     return 'normal';
   }
 
-  function applyTheme(dark) {
+  function applyTheme(dark, remember) {
     doc.classList.toggle('dark', dark);
     var button = document.querySelector('[data-theme="toggle"]');
     if (button) {
       button.setAttribute('aria-pressed', dark ? 'true' : 'false');
       button.textContent = dark ? 'Light mode' : 'Dark mode';
     }
-    write('bth-dark', dark ? '1' : '0');
+    if (remember !== false) write('bth-dark', dark ? '1' : '0');
+  }
+
+  /* Wider letters and lines. Helpful for low vision and for anyone who finds
+     the default spacing tight; off unless the visitor turns it on. */
+  function applySpacing(wide, remember) {
+    doc.classList.toggle('spacing-wide', wide);
+    var button = document.querySelector('[data-spacing="toggle"]');
+    if (button) {
+      button.setAttribute('aria-pressed', wide ? 'true' : 'false');
+      button.textContent = wide ? 'Normal spacing' : 'Wider spacing';
+    }
+    if (remember !== false) write('bth-spacing', wide ? '1' : '0');
   }
 
   /* ---------- speech ----------
@@ -63,6 +75,150 @@
      longer reads pages aloud. */
 
   var speech = window.speechSynthesis || null;
+
+  /* ---------- the reading options bar ----------
+     Font size, dark mode, spacing and reading the page aloud. The bar stays
+     hidden in the HTML and is shown here, so a visitor with JavaScript off is
+     never shown a button that cannot work. Every choice is remembered in this
+     browser, and every change is announced in the bar's status line. */
+
+  function setupReadingOptions() {
+    var bar = document.querySelector('[data-toolbar]');
+    if (!bar) return;
+    var list = bar.querySelector('.toolbar-list');
+    if (!list) return;
+
+    /* Stored choices first; with none, follow the phone's own light or dark
+       setting rather than forcing a theme on a first visit. */
+    var storedSize = read('bth-text', '');
+    if (storedSize) applyTextSize(storedSize);
+    var storedDark = read('bth-dark', '');
+    if (storedDark === '1') applyTheme(true, false);
+    else if (storedDark === '0') applyTheme(false, false);
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme(true, false);
+    if (read('bth-spacing', '') === '1') applySpacing(true, false);
+
+    /* The two extra controls are built here so every page gets them from one
+       file, and so they exist only when they work. */
+    function addItem(button) {
+      var li = document.createElement('li');
+      li.appendChild(button);
+      list.appendChild(li);
+      return button;
+    }
+
+    var spacingButton = addItem(Object.assign(document.createElement('button'), {
+      type: 'button',
+      textContent: doc.classList.contains('spacing-wide') ? 'Normal spacing' : 'Wider spacing'
+    }));
+    spacingButton.setAttribute('data-spacing', 'toggle');
+    spacingButton.setAttribute('aria-pressed', doc.classList.contains('spacing-wide') ? 'true' : 'false');
+
+    var readButton = addItem(Object.assign(document.createElement('button'), {
+      type: 'button',
+      textContent: 'Read this page aloud'
+    }));
+    readButton.setAttribute('data-read-page', '');
+    readButton.setAttribute('aria-pressed', 'false');
+
+    var shortcuts = addItem(document.createElement('a'));
+    shortcuts.href = '/shortcuts/';
+    shortcuts.textContent = 'Keyboard shortcuts';
+
+    bar.hidden = false;
+
+    list.addEventListener('click', function (event) {
+      var node = event.target;
+      while (node && node !== list && node.tagName !== 'BUTTON') node = node.parentNode;
+      if (!node || node.tagName !== 'BUTTON') return;
+      var how = node.getAttribute('data-text-size');
+      if (how) {
+        var steps = ['normal', 'large', 'xlarge'];
+        var at = steps.indexOf(currentTextSize());
+        if (how === 'up') at = Math.min(steps.length - 1, at + 1);
+        else if (how === 'down') at = Math.max(0, at - 1);
+        else at = 0;
+        applyTextSize(steps[at]);
+        status(at === 0 ? 'Normal text size.' : 'Text size ' + (at + 1) + ' of ' + steps.length + '.');
+        return;
+      }
+      if (node.hasAttribute('data-theme')) {
+        var dark = !doc.classList.contains('dark');
+        applyTheme(dark);
+        status(dark ? 'Dark mode on.' : 'Light mode on.');
+        return;
+      }
+      if (node.hasAttribute('data-spacing')) {
+        var wide = !doc.classList.contains('spacing-wide');
+        applySpacing(wide);
+        status(wide ? 'Wider spacing on.' : 'Normal spacing on.');
+        return;
+      }
+      if (node.hasAttribute('data-read-page')) readPageAloud(node);
+    });
+  }
+
+  /* ---------- reading a page aloud ----------
+     The browser's own speech, with the voice and speed left to the phone. It
+     only ever starts when the visitor presses the button, and the same button
+     stops it. */
+  var readingAloud = false;
+
+  function readPageAloud(button) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      status('This browser cannot read pages aloud.');
+      return;
+    }
+    if (readingAloud) {
+      window.speechSynthesis.cancel();
+      readingAloud = false;
+      button.textContent = 'Read this page aloud';
+      button.setAttribute('aria-pressed', 'false');
+      status('Stopped reading.');
+      return;
+    }
+    var main = document.getElementById('main') || document.body;
+    var text = (main.innerText || main.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) { status('There is nothing on this page to read.'); return; }
+    var spoken = new window.SpeechSynthesisUtterance(text);
+    spoken.lang = doc.lang || 'en';
+    spoken.onend = function () {
+      readingAloud = false;
+      button.textContent = 'Read this page aloud';
+      button.setAttribute('aria-pressed', 'false');
+      status('Finished reading the page.');
+    };
+    spoken.onerror = function () {
+      readingAloud = false;
+      button.textContent = 'Read this page aloud';
+      button.setAttribute('aria-pressed', 'false');
+      status('Reading stopped.');
+    };
+    window.speechSynthesis.speak(spoken);
+    readingAloud = true;
+    button.textContent = 'Stop reading';
+    button.setAttribute('aria-pressed', 'true');
+    status('Reading the page aloud. Press the same button to stop.');
+  }
+
+  window.addEventListener('pagehide', function () {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  });
+
+  /* ---------- keyboard shortcuts ----------
+     Alt with a number jumps to the parts of the page a keyboard user needs
+     most. The list is on the shortcuts page. */
+  document.addEventListener('keydown', function (event) {
+    if (!event.altKey || event.ctrlKey || event.metaKey) return;
+    var target = null;
+    if (event.key === '1') target = document.getElementById('main');
+    else if (event.key === '2') target = document.querySelector('[data-toolbar]');
+    if (!target) return;
+    event.preventDefault();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus();
+    target.scrollIntoView({ block: 'start' });
+  });
 
   /* ---------- ads ----------
      The switch for advertising, and the only code on the site that puts an ad
@@ -250,7 +406,21 @@
     document.head.appendChild(script);
   }
 
+  setupReadingOptions();
   setupAds();
+
+  /* ---------- installable app and offline pages ----------
+     The service worker keeps the stylesheet, scripts and icons on the phone and
+     serves a page you have already opened when the connection drops. It stores
+     nothing about the person using the site. Registering it is silent: no
+     prompt, no notification, and the site works the same without it. */
+  if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      } catch (e) {}
+    });
+  }
 
   /* ---------- private visitor counter ----------
      Nothing here is visible on the page. Two counts live on a free counter API:
