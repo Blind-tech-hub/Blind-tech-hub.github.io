@@ -88,6 +88,11 @@
     var list = bar.querySelector('.toolbar-list');
     if (!list) return;
 
+    /* Where announcements go. Until this runs, status() had nowhere to write,
+       so every change on the site was silent. */
+    var barStatus = document.getElementById('toolbar-status');
+    if (barStatus && statuses.indexOf(barStatus) === -1) statuses.push(barStatus);
+
     /* Stored choices first; with none, follow the phone's own light or dark
        setting rather than forcing a theme on a first visit. */
     var storedSize = read('bth-text', '');
