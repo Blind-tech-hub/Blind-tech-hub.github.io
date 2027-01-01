@@ -8,7 +8,7 @@
    Google sign-in or anything else on another domain, and it never stores
    anything about the person using the site. */
 
-var VERSION = 'bth-v1';
+var VERSION = 'bth-v2';
 var SHELL = [
   '/style.css',
   '/site.js',
@@ -87,8 +87,27 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* Styles, scripts and pictures: the copy on the phone first, refreshed in
-     the background for next time. */
+  /* Scripts, styles and data: the network first, so a fix is never held back
+     by a copy on the phone, with the stored copy as the fallback. */
+  if (/\.(js|css|json)$/.test(url.pathname)) {
+    event.respondWith(
+      timedFetch(request, 4000).then(function (response) {
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(VERSION).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(request).then(function (hit) {
+          return hit || Response.error();
+        });
+      })
+    );
+    return;
+  }
+
+  /* Pictures and icons: the copy on the phone first, refreshed in the
+     background for next time. */
   event.respondWith(
     caches.match(request).then(function (hit) {
       if (hit) {
@@ -100,7 +119,7 @@ self.addEventListener('fetch', function (event) {
         return hit;
       }
       return fetch(request).then(function (response) {
-        if (response && response.ok && url.pathname.match(/\.(css|js|png|svg|ico|woff2?)$/)) {
+        if (response && response.ok && url.pathname.match(/\.(png|svg|ico|woff2?)$/)) {
           var copy = response.clone();
           caches.open(VERSION).then(function (cache) { cache.put(request, copy); });
         }
