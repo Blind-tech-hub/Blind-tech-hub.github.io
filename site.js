@@ -64,115 +64,6 @@
 
   var speech = window.speechSynthesis || null;
 
-  /* ---------- search ---------- */
-
-  function setupSearch() {
-    var input = document.getElementById('q');
-    var results = document.getElementById('results');
-    var count = document.getElementById('count');
-    if (!input || !results || !count) return;
-    var entries = window.BTH_SEARCH || [];
-    var timer = null;
-
-    function run() {
-      var query = input.value.trim().toLowerCase();
-      results.textContent = '';
-      if (!query) {
-        count.textContent = 'Nothing searched yet';
-        status('Type a word to search this site.');
-        return;
-      }
-      var words = query.split(/\s+/).filter(Boolean);
-      var hits = entries.map(function (entry) {
-        var haystack = (entry.title + ' ' + entry.text).toLowerCase();
-        var score = 0;
-        words.forEach(function (word) {
-          if (entry.title.toLowerCase().indexOf(word) !== -1) score += 5;
-          if (haystack.indexOf(word) !== -1) score += 2;
-        });
-        return { entry: entry, score: score };
-      }).filter(function (hit) { return hit.score > 0; })
-        .sort(function (a, b) { return b.score - a.score; });
-
-      if (hits.length === 0) {
-        count.textContent = 'No results';
-        var none = document.createElement('li');
-        none.className = 'item';
-        none.textContent = 'Nothing on this site matches "' + input.value.trim() + '". Try a shorter word, or open the apps list.';
-        results.appendChild(none);
-        status('No results for ' + input.value.trim() + '.');
-        return;
-      }
-
-      hits.forEach(function (hit) {
-        var li = document.createElement('li');
-        li.className = 'item';
-        var heading = document.createElement('h3');
-        var link = document.createElement('a');
-        link.href = hit.entry.url;
-        link.textContent = hit.entry.title;
-        heading.appendChild(link);
-        li.appendChild(heading);
-        var p = document.createElement('p');
-        p.className = 'meta';
-        p.textContent = hit.entry.text.slice(0, 120);
-        li.appendChild(p);
-        results.appendChild(li);
-      });
-      count.textContent = hits.length + (hits.length === 1 ? ' result' : ' results');
-      status(hits.length + (hits.length === 1 ? ' result' : ' results') + ' for ' + input.value.trim() + '. First is ' + hits[0].entry.title + '.');
-    }
-
-    input.addEventListener('input', function () {
-      clearTimeout(timer);
-      timer = setTimeout(run, 150);
-    });
-    if (input.value) run();
-  }
-
-  function setup() {
-    started = true;
-    statuses = Array.prototype.slice.call(document.querySelectorAll('#toolbar-status, .status'));
-
-    Array.prototype.forEach.call(document.querySelectorAll('[data-toolbar]'), function (bar) {
-      bar.hidden = false;
-    });
-
-    applyTheme(doc.classList.contains('dark'));
-
-    Array.prototype.forEach.call(document.querySelectorAll('[data-text-size]'), function (button) {
-      button.addEventListener('click', function () {
-        var mode = button.getAttribute('data-text-size');
-        var current = currentTextSize();
-        var next = mode;
-        if (mode === 'up') next = sizes[Math.min(sizes.length - 1, sizes.indexOf(current) + 1)];
-        if (mode === 'down') next = sizes[Math.max(0, sizes.indexOf(current) - 1)];
-        // "Normal text size" is the same step as normal, and must say so when it is pressed.
-        if (mode === 'reset') next = 'normal';
-        applyTextSize(next);
-        var label = next === 'normal' ? 'normal' : next === 'large' ? 'larger' : 'largest';
-        status('Text size now ' + label + '.');
-      });
-    });
-
-    var themeButton = document.querySelector('[data-theme="toggle"]');
-    if (themeButton) {
-      themeButton.addEventListener('click', function () {
-        var dark = !doc.classList.contains('dark');
-        applyTheme(dark);
-        status(dark ? 'Dark mode on.' : 'Dark mode off.');
-      });
-    }
-
-    setupSearch();
-    ready.forEach(function (fn) {
-      try { fn(); } catch (e) { if (window.console) window.console.error(e); }
-    });
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
-  else setup();
-
   /* ---------- ads ----------
      The switch for advertising, and the only code on the site that puts an ad
      on a page.
@@ -205,7 +96,7 @@
     slot: '',
     /* Pages that never carry an ad: the error page, the visitor counter, the
        redirect and the search results. */
-    skip: ['404.html', 'stats.html', 'rules.html', 'search.html']
+    skip: ['404.html', 'stats.html', 'rules.html']
   };
 
   /* The house ads. The words follow the house ads already on Blind Tech Hub
