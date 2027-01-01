@@ -81,6 +81,19 @@
 
   var hidden = [];
 
+  /* A browser inside another app (WhatsApp, Instagram, a phone's own browser
+     shell) often cannot finish a Google sign-in. Knowing this lets the page
+     say so plainly instead of leaving the visitor at a dead end. */
+  var IN_APP = /(;\s*wv\b|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|MicroMessenger|Snapchat)/i.test(navigator.userAgent || '');
+
+  function chromeLink() {
+    return element('a', {
+      href: 'intent://blind-tech-hub.github.io/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+        encodeURIComponent('https://blind-tech-hub.github.io/') + ';end',
+      id: 'gate-chrome-link'
+    }, 'Open this page in Chrome');
+  }
+
   function hidePage(main) {
     Array.prototype.forEach.call(main.children, function (child) {
       if (child.tagName === 'H1') return;
@@ -148,31 +161,72 @@
 
     /* Step 2: Google. */
     var step2 = element('div', { id: 'gate-google', hidden: '' });
-    step2.appendChild(element('h3', {}, 'Sign in with Google'));
+    var googleTitle = element('h3', { id: 'gate-google-title', tabindex: '-1' }, 'Sign in with Google');
+    step2.appendChild(googleTitle);
     var holder = element('div', { id: 'gate-google-button' });
     step2.appendChild(holder);
+    var trouble = element('p', { class: 'note', id: 'gate-google-trouble', hidden: '' });
+    step2.appendChild(trouble);
     step2.appendChild(element('p', { class: 'meta' }, 'The site asks Google for your name, email address and profile picture. It does not ask for anything else, and it cannot post, read your mail or see your files.'));
     gate.appendChild(step2);
     gate.appendChild(status);
 
     main.insertBefore(gate, main.children[1] || null);
 
+    function showTrouble(why) {
+      trouble.textContent = '';
+      trouble.appendChild(document.createTextNode(why + ' '));
+      trouble.appendChild(chromeLink());
+      trouble.appendChild(document.createTextNode(' and try again.'));
+      var again = element('button', { type: 'button', id: 'gate-google-retry' }, 'Load the Google button again');
+      again.addEventListener('click', function () {
+        trouble.hidden = true;
+        holder.textContent = '';
+        startGoogle();
+      });
+      trouble.appendChild(document.createTextNode(' '));
+      trouble.appendChild(again);
+      trouble.hidden = false;
+      say(why);
+    }
+
     function startGoogle() {
+      var watchdog = window.setTimeout(function () {
+        if (holder.childElementCount) return;
+        showTrouble(IN_APP
+          ? 'The Google button has not loaded. This page is open in a browser inside another app, and Google often blocks sign-in there.'
+          : 'The Google button has not loaded. That is usually a connection problem.');
+      }, 8000);
       var script = document.getElementById('gsi-script');
       var run = function () {
-        if (!window.google || !window.google.accounts) { say('Google did not load. Check your connection and reload the page.'); return; }
-        window.google.accounts.id.initialize({
-          client_id: CLIENT_ID,
-          callback: onCredential,
-          ux_mode: 'popup',
-          auto_select: false
-        });
-        window.google.accounts.id.renderButton(holder, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill' });
+        if (!window.google || !window.google.accounts) {
+          window.clearTimeout(watchdog);
+          showTrouble('Google did not load.');
+          return;
+        }
+        try {
+          window.google.accounts.id.initialize({
+            client_id: CLIENT_ID,
+            callback: onCredential,
+            ux_mode: 'popup',
+            auto_select: false
+          });
+          window.google.accounts.id.renderButton(holder, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill' });
+        } catch (e) {
+          window.clearTimeout(watchdog);
+          showTrouble('Google\'s button could not be drawn.');
+          return;
+        }
+        window.clearTimeout(watchdog);
       };
       if (window.google && window.google.accounts) { run(); return; }
       if (!script) {
         script = element('script', { src: 'https://accounts.google.com/gsi/client', async: 'async', id: 'gsi-script' });
         script.addEventListener('load', run);
+        script.addEventListener('error', function () {
+          window.clearTimeout(watchdog);
+          showTrouble('Google did not load.');
+        });
         document.head.appendChild(script);
       } else {
         script.addEventListener('load', run);
@@ -199,14 +253,19 @@
       say('Signed in as ' + (who.name || who.email) + '.');
     }
 
+    function openGoogle() {
+      step1.hidden = true;
+      step2.hidden = false;
+      say('Now sign in with Google.');
+      googleTitle.focus();
+      startGoogle();
+    }
+
     agree.addEventListener('click', function () {
       if (!box.checked) { say('Tick the box to accept the terms first.'); box.focus(); return; }
       write(TERMS, TERMS_VERSION);
       if (known) { finish(known); return; }
-      step1.hidden = true;
-      step2.hidden = false;
-      say('Terms accepted. Now sign in with Google.');
-      startGoogle();
+      openGoogle();
     });
 
     function finish(who) {
@@ -215,6 +274,10 @@
       accountBar(who);
       document.body.classList.remove('gated');
     }
+
+    /* Terms accepted in this browser before but no account kept: go straight to
+       the Google step instead of asking for the same box again. */
+    if (termsAccepted()) { box.checked = true; openGoogle(); }
 
     return { finish: finish };
   }

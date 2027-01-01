@@ -91,6 +91,11 @@ html.dark {
 
 * { box-sizing: border-box; }
 
+/* The sign-in gate hides page content with the hidden attribute. An author rule
+   that sets display on the same element beats the browser's default for
+   [hidden], so this one has to win outright or gated content stays on screen. */
+[hidden] { display: none !important; }
+
 html { font-size: 125%; }
 
 body {
