@@ -12,7 +12,7 @@ window.BTH_SEARCH = [
   {
     "title": "Blind Launcher",
     "url": "app-blind-launcher.html",
-    "text": "Blind Launcher 1.0 45.3 KB Android 5.0 com.blindtechhub.blindlauncher home screen launcher app list search apps weather default home screen battery settings reset download install"
+    "text": "Blind Launcher 1.0 45.3 KB Android 5.0 com.blindtechhub.blindlauncher home screen launcher app dock folders search apps weather default home screen battery settings reset download install"
   },
   {
     "title": "Smart Eloquence",
